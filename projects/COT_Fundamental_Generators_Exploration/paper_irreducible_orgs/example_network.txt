@@ -1,0 +1,15 @@
+R1: => f;
+R2: a+f => 2a;
+R3: a => ;
+R4: m+a => a;
+R5: x+c => x+d+a;
+R6: d+z => c+z;
+R7: y => c+y;
+R8: p => q;
+R9: q => p+w;
+R10: s => t;
+R11: t => s+w;
+R12: a+p+s => a+p+s+e;
+R13: u+h => v+h;
+R14: 2v+h => u+h;
+R15: k => k+v;

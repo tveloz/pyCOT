@@ -1,0 +1,40 @@
+[closed] 109 networks to do; variants in C:\Users\hp\AppData\Local\Temp\cot_closed_medium
+  [1/109] BIOMD0000000183: ok inflows_removed=0 live=6 Irr=4 F=6 t_search=0.0015 same=True wall=2.0s
+  [2/109] iAB_RBC_283: ok inflows_removed=70 live=353 Irr=137 F=314 t_search=0.0649 same=True wall=4.7s
+  [3/109] iIT341: ok inflows_removed=20 live=399 Irr=275 F=806 t_search=0.2426 same=True wall=8.4s
+  [4/109] iIS312_Amastigote: ok inflows_removed=39 live=297 Irr=191 F=359 t_search=0.037 same=True wall=3.3s
+  [5/109] iIS312_Trypomastigote: ok inflows_removed=39 live=307 Irr=202 F=344 t_search=0.0456 same=True wall=4.0s
+  [6/109] iIS312_Epimastigote: ok inflows_removed=39 live=311 Irr=209 F=366 t_search=0.0452 same=True wall=5.1s
+  [7/109] iIS312: ok inflows_removed=39 live=311 Irr=210 F=364 t_search=0.0583 same=True wall=3.7s
+  [8/109] iLJ478: ok inflows_removed=17 live=371 Irr=362 F=1009 t_search=0.7316 same=True wall=15.5s
+  [9/109] iAF692: ok inflows_removed=15 live=512 Irr=522 F=1442 t_search=0.7477 same=True wall=14.3s
+  [10/109] iSB619: ok inflows_removed=11 live=465 Irr=632 F=3042 t_search=0.9862 same=True wall=29.9s
+  [11/109] iHN637: ok inflows_removed=22 live=539 Irr=416 F=1533 t_search=0.6669 same=True wall=16.3s
+  [12/109] iNF517: ok inflows_removed=37 live=512 Irr=306 F=1001 t_search=0.4158 same=True wall=14.6s
+  [13/109] iJB785: ok inflows_removed=36 live=688 Irr=248 F=941 t_search=0.4871 same=True wall=21.2s
+  [14/109] iJN678: ok inflows_removed=23 live=685 Irr=378 F=1082 t_search=0.7258 same=True wall=23.3s
+  [15/109] BMID000000141754_url_half: ok inflows_removed=0 live=315 Irr=419 F=1530 t_search=2.0462 same=True wall=64.8s
+  [16/109] iNJ661: ok inflows_removed=17 live=759 Irr=754 F=2499 t_search=2.0067 same=True wall=65.6s
+  [17/109] iJR904: ok inflows_removed=11 live=733 Irr=359 F=1657 t_search=1.1809 same=True wall=47.2s
+  [18/109] iSynCJ816: ok inflows_removed=21 live=798 Irr=634 F=1660 t_search=1.5211 same=True wall=49.8s
+  [19/109] iJN746: ok inflows_removed=20 live=828 Irr=848 F=5406 t_search=7.9205 same=True wall=121.8s
+  [20/109] iCN718: ok inflows_removed=121 live=604 Irr=2280 F=6618 t_search=21.5803 same=True wall=227.4s
+  [21/109] iAT_PLT_636: ok inflows_removed=121 live=832 Irr=392 F=1027 t_search=0.4613 same=True wall=20.3s
+  [22/109] iCN900: ok inflows_removed=23 live=800 Irr=444 F=2624 t_search=4.1084 same=True wall=76.2s
+  [23/109] iEK1008: ok inflows_removed=15 live=963 Irr=1000 F=3635 t_search=4.1251 same=True wall=80.0s
+  [24/109] iAM_Pb448: ok inflows_removed=94 live=779 Irr=372 F=1318 t_search=0.4083 same=True wall=18.5s
+  [25/109] iAM_Pc455: ok inflows_removed=96 live=785 Irr=377 F=1296 t_search=0.3581 same=True wall=19.4s
+  [26/109] iAM_Pv461: ok inflows_removed=99 live=786 Irr=377 F=1296 t_search=0.3459 same=True wall=18.4s
+  [27/109] iAM_Pk459: ok inflows_removed=99 live=787 Irr=377 F=1297 t_search=0.3978 same=True wall=20.7s
+  [28/109] iAM_Pf480: ok inflows_removed=99 live=790 Irr=377 F=1258 t_search=0.3601 same=True wall=19.5s
+  [29/109] iYO844: ok inflows_removed=13 live=728 Irr=728 F=3026 t_search=3.768 same=True wall=73.1s
+  [30/109] iAF987: ok inflows_removed=26 live=995 Irr=703 F=5359 t_search=4.5719 same=True wall=91.5s
+  [31/109] iND750: ok inflows_removed=6 live=869 Irr=1243 F=3534 t_search=3.0093 same=True wall=61.2s
+  [32/109] iYS854: ok inflows_removed=28 live=992 Irr=2181 F=7336 t_search=11.2089 same=True wall=192.8s
+  [33/109] iMM904: ok inflows_removed=10 live=1112 Irr=3089 F=7766 t_search=9.2079 same=True wall=149.1s
+  [34/109] BMID000000141754_url: ok inflows_removed=0 live=629 Irr=311 F=984 t_search=1.6687 same=True wall=73.5s
+  [35/109] iPC815: ok inflows_removed=21 live=1344 Irr=1046 F=3514 t_search=11.5392 same=True wall=184.5s
+  [36/109] iYL1228: ok inflows_removed=23 live=1574 Irr=830 F=4214 t_search=10.2128 same=True wall=262.9s
+  [37/109] iRC1080: ok inflows_removed=15 live=1642 Irr=1718 F=5156 t_search=13.6565 same=True wall=263.7s
+  [38/109] iAF1260b: timeout 3600s inflows_removed=22 live=None Irr=None F=None t_search=None same=None wall=22663.8s
+  [39/109] STM_v1_0: timeout 3600s inflows_removed=22 live=None Irr=None F=None t_search=None same=None wall=31.5s

@@ -1,0 +1,11 @@
+[1/8] iAB_RBC_283: {'same_min': True, 'same_states': True, 'same_irr': True} shared 0.0134->0.0134s irr 0.0035->0.0054s 
+[2/8] iAF1260: {'same_min': True, 'same_states': True, 'same_irr': True} shared 0.6514->0.5977s irr 1.3281->0.8794s 
+[3/8] iML1515: {'same_min': True, 'same_states': True, 'same_irr': True} shared 1.2468->1.3289s irr 1.8204->0.7322s 
+[4/8] RECON1: {'same_min': True, 'same_states': True, 'same_irr': True} shared 0.5746->0.3715s irr 0.5547->0.3838s 
+[5/8] iMM1415: {'same_min': True, 'same_states': True, 'same_irr': True} shared 2.3007->2.1993s irr 5.4639->2.0274s 
+[6/8] iCHOv1_DG44: {'same_min': True, 'same_states': True, 'same_irr': True} shared 4.4044->4.3423s irr 35.3178->21.0032s 
+[7/8] iYS1720: {'same_min': True, 'same_states': True, 'same_irr': True} shared 7.9715->7.4334s irr 3.2968->0.9761s 
+[8/8] Recon3D: {'same_min': True, 'same_states': True, 'same_irr': True} shared 0.0707->0.0674s irr 0.0541->0.0166s 
+
+8 networks; differing or failing: none
+wrote C:\Users\hp\Dropbox\Public\AcademicWork\Europe\CLEA\Postdocs\TempletonPostdoc\sftw\pyCOT\projects\COT_Fundamental_Generators_Exploration\paper_irreducible_orgs\benchmarks\closure_refactor_check_large.csv

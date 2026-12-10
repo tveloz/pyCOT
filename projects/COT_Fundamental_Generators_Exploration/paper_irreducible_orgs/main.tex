@@ -1,0 +1,1003 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{algorithm,algorithmic}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage[compact]{titlesec}
+\usepackage{tikz}
+
+% ---- marking of the revision: new or rewritten text is blue ---------------
+\newenvironment{new}{\par\color{blue}}{\par}
+\newcommand{\nw}[1]{\textcolor{blue}{#1}}
+
+% ---- notation (as in "Synergy and Complementarity" [5], same macros) ------
+\newcommand{\Ms}{{\cal M}}
+\newcommand{\Rs}{{\cal R}}
+\newcommand{\Es}{\boldsymbol{\mathcal E}}
+\newcommand{\Sos}{\boldsymbol{\mathcal{SO}}}
+\newcommand{\Jn}{\boldsymbol{\mathcal J}}
+\newcommand{\prods}{\mathrm{prod}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\clos}{\mathrm{clos}}
+\newcommand{\reqs}{\mathrm{req}}
+\newcommand{\ERCs}{\mathrm{ERC}}
+\newcommand{\js}{\vee}
+\newcommand{\minprod}{\operatorname{\mathbf{minprod}}}
+\newcommand{\mincons}{\operatorname{\mathbf{mincons}}}
+\newcommand{\EX}[1]{\Es(#1)}
+\newcommand{\down}{{\boldsymbol\downarrow}}
+\newcommand{\Irr}{\boldsymbol{\mathcal I}}
+\newcommand{\Ej}{E_\emptyset}
+\newcommand{\Nov}{\mathbf{N}}
+\newcommand{\Min}{\operatorname{\mathbf{Min}}}
+\newcommand{\Fam}{\boldsymbol{\mathcal F}}
+\newcommand{\Live}{\Es^{\mathrm{live}}}
+\newcommand{\Af}{\boldsymbol{\mathcal A}}
+\newcommand{\Bf}{\boldsymbol{\mathcal B}}
+\newcommand{\Sh}{\mathrm{Sh}}
+% name of the free joins whose shared species are only produced:
+\newcommand{\decoupled}{decoupled}
+\newcommand{\Decoupled}{Decoupled}
+
+% ---- numbers produced by the scripts of Appendix B -------------------------
+\input{bruteforce_numbers.tex}     % corpus_bruteforce.py, bruteforce_analysis.py
+\input{scaling_numbers.tex}        % corpus_scaling.py, scaling_analysis.py
+\input{single_numbers.tex}         % single_algorithm_outputs.py
+\input{bpm_numbers.tex}            % corpus_scaling.py bpm, bpm_analysis.py
+\input{largest_numbers.tex}        % largest_network_profile.py
+\input{preprocessing_numbers.tex}  % preprocessing_numbers.py
+\input{centler_numbers.tex}       % benchmarks/centler_analysis.py
+% iLB1027_lipid: over the per-network limit of corpus_scaling.py; one run of
+% the algorithm outside that script (2026-11-18)
+\newcommand{\nLipidRxn}{4{,}879}
+\newcommand{\nLipidLive}{3{,}703}
+\newcommand{\nLipidPre}{250}
+\newcommand{\nLipidErc}{516}
+\newcommand{\nLipidStErc}{187{,}538}
+\newcommand{\nLipidFam}{10{,}172}
+
+% compact bibliography
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{0pt}}
+
+\theoremstyle{plain}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newtheorem{lemA}{Lemma}[section]
+\theoremstyle{definition}
+\newtheorem{defi}{Definition}
+\newtheorem{ex}{Example}
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}
+
+\title{Computing Irreducible Organizations in Reaction Networks}
+\author{Tomas Veloz}
+\date{\vspace{-2em}}
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\begin{new}
+\noindent\textbf{Motivation:} Chemical Organization Theory (COT) identifies, from the stoichiometry of a reaction network, the sets of species that can sustainably self-produce through their reactions. Such sets form a hierarchy of the so-called organizations of the network. Self-production relies on a linear programming calculation, making COT complementary to other systems biology methods such as Flux Balance Analysis and Reflexive Autocatalytic Food-Generated Sets. Deciding whether a non-trivial organization exists is NP-hard, and the existing methods have not resolved combinatorial problems; hence they have been applied to networks of at most a few hundred reactions. In previous work we proved that semi-organizations can be generated from elementary reaction closures (ERCs) and that fundamental synergies and complementarities are sufficient to decide which ERCs combine. Here we provide an efficient algorithm to compute irreducible organizations applying such results.
+
+\noindent\textbf{Results:} We show that every semi-organization is the join of the irreducible semi-organizations it contains, so that the irreducibles are the smallest family that generates all semi-organizations, and that each irreducible semi-organization is minimal for some ERC. Hence the irreducibles can be computed directly, by an exact search that branches only on fundamental complementarities, explores the ERC hierarchy incrementally and builds only connected sets. The constructive algorithm of Centler et al., in contrast, enlarges semi-organizations species by species and derives all organizations from a basis of connected semi-organizations; this basis includes joins of its own members and sets on which no reaction fires, and obtaining it requires listing every connected semi-organization. We verify the search against brute-force enumeration on \nBFOk{} networks with at most 80 reactions. On genome-scale reconstructions of \emph{Escherichia coli}, the basis of Centler et al.\ is not obtained within the time limit, whereas the irreducibles are. Over \nCandNets{} genome-scale metabolic networks from BioModels and BiGG, with up to \nLargeMaxRxn{} reactions, the number of irreducibles grows sublinearly with the size of the network; on random binary polymer networks it grows quadratically.
+\end{new}
+
+\noindent\textbf{Availability and implementation:} Python implementation in pyCOT, \url{https://github.com/tveloz/pyCOT} (folder \texttt{projects/COT\_Fundamental\_Generators\_Exploration}); scripts reproduce every number, table and figure (Appendix~\ref{app:repro}).
+
+\noindent\textbf{Contact:} \texttt{tomas.velozg@utem.cl}
+
+\noindent\textbf{Supplementary information:} Proofs not given in the text are in Appendix~\ref{app:proofs}.
+
+\smallskip
+\noindent\nw{\emph{Revision note: new or rewritten text is in blue.}}
+\end{abstract}
+
+% =========================================================================
+\section{Introduction}
+\label{sec:intro}
+
+\begin{new}
+Chemical Organization Theory (COT)~\cite{seminal} relates the structure of a reaction network to its long-term dynamics by means of \emph{organizations}, sets of species that are closed (no reaction among them produces a species outside the set) and self-maintaining (some strictly positive flux through all their reactions produces every species at a non-negative net rate). The species present at a fixed point of the dynamics form an organization~\cite{seminal}, 
+%T: ADD limit sets research by Stephan Peter, and feasibility criteria veloz and peter 2010
+and organizations describe the persistent subspaces of reaction--diffusion systems~\cite{peter2021linking,peter2023computing}. Hence the organizations of a network contain every set of species that can coexist in the long term, and they are obtained from the stoichiometry alone. This independence from kinetics makes COT particularly valuable for genome-scale metabolic reconstructions, which describe thousands of reactions whose stoichiometry is known but whose rate laws and parameters mostly are not~\cite{king2016bigg}.
+
+However, computing the organizations of networks of this size remains an open problem. Deciding whether a network has a non-trivial organization is NP-hard~\cite{centler2008computing}, and the available algorithms construct the organizations themselves. The constructive algorithm~\cite{centler2008computing,centler2010parallel} enlarges known semi-organizations species by species, adds producers of every species that a closure consumes and does not produce, and obtains all organizations as unions of a basis of connected semi-organizations; the flux-based methods~\cite{centler2008computing,peter2023computing} enumerate extreme rays of the flux cone or solutions of integer programs. In each case most of the sets constructed carry no productive information beyond their parts, and these algorithms have been applied to networks of at most a few hundred reactions, an order of magnitude below the size of the reconstructions for which a kinetics-free analysis is most needed.
+
+In~\cite{synergy_complementarity} we analyzed the origin of this redundancy. Semi-organizations, the closed sets that produce every species they consume and whose species interact through their reactions, are generated by \emph{elementary reaction closures} (ERCs), the closures of the reactants of single reactions~\cite{veloz2019existence, peter2023computing}. ERCs are partially ordered by inclusion in the \emph{ERC hierarchy}, and a combination of ERCs yields something new only through \emph{synergy}, when together they trigger a reaction that none of them triggers alone, or through \emph{complementarity}, when one of them produces a species that another consumes. The \emph{fundamental} forms of these relations suffice to complete a generator to the next semi-organization~\cite[Theorem~1]{synergy_complementarity}.
+
+Consequently, a union of closed sets that triggers no new reaction and supplies no part with a species it consumes and does not produce inherits the self-maintenance of its parts, so that constructing it adds nothing. The analysis in~\cite{synergy_complementarity}, however, did not provide an algorithm.
+
+In this article we first show that the joins of connected semi-organizations form a finite lattice. On this basis the paper develops an algorithm to efficiently compute semi-organizations.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(1)] Every semi-organization is the join of the \emph{irreducible} semi-organizations it contains, those that are not the join of the semi-organizations they strictly contain. These are exactly the join-irreducible elements of the lattice, and the smallest family that generates all semi-organizations by joins.
+\item[(2)] Every irreducible semi-organization is, for some ERC $E$, a minimal semi-organization containing $E$, and a minimal semi-organization of an ERC fails to be irreducible exactly when it is a synergetic join of smaller ones.
+\item[(3)] These minimal semi-organizations are computed by an efficient search based on fundamental complementarities only. Moreover, every set built by the search is connected, so that joins of parts that do not interact are never constructed.
+\end{enumerate}
+\end{new}
+
+The irreducibles also indicate where analysis is needed: a join of semi-organizations that fires no new reaction is an organization whenever its parts are, so that linear programs, and closer study, are needed only for the irreducibles and for synergetic joins and joins whose parts share a consumed species. \nw{Empirically, the algorithm agrees with a brute-force enumeration on \nBFOk{} small networks and computes the irreducible semi-organizations of all \nCandNets{} genome-scale networks of our sample, with up to \nLargeMaxRxn{} reactions. On genome-scale reconstructions of \textit{E.~coli}, the basis of the constructive algorithm~\cite{centler2008computing} is not obtained within the time limit, whereas the irreducibles are (Section~\ref{sec:results-centler}).}
+
+\begin{table}[!p]
+\centering\scriptsize\color{blue}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{2.4cm}@{}}
+\toprule
+notion & notation & meaning & source\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Reaction networks}}\\
+reactions of $X$; support; products & $\Rs_X$, $\supp(X)$, $\prods(X)$ & reactions whose reactants lie in $X$; their reactants; their products & \cite{seminal}\\
+required species & $\reqs(X)$ & species consumed by $\Rs_X$ and produced by none of its reactions & \cite{synergy_complementarity}\\
+closure; join & $\clos(X)$; $X\js Y$, $\bigvee\Af$ & smallest closed superset; closure of a union & \cite{seminal,synergy_complementarity}\\
+inflow closure & $\Ej$ & $\clos(\emptyset)$: the species produced from nothing; in every closed set & \cite{synergy_complementarity}\\
+connected set & $\Gamma_X$ & reactive, and the graph of the species of $X\setminus\Ej$ linked by common reactions is connected & \cite[Def.~9]{synergy_complementarity}, $\Ej$ omitted\\
+semi-organization; organization & $\Sos$ & closed, semi-self-maintaining, connected; and self-maintaining & \cite{seminal}, \cite[Def.~10]{synergy_complementarity}\\
+joins of semi-organizations & $\Jn$ & closed, semi-self-maintaining, reactive sets ($\prods(X)=X$); a lattice & this paper\\
+separable set & & union of two smaller reactive closed sets that fire all its reactions & \cite[Def.~11]{veloz2019existence}\\
+\multicolumn{4}{@{}l}{\emph{ERCs and their relations}}\\
+ERC; P-ERC & $\ERCs(r)$, $\Es$ & $\clos(\supp(r))$; an ERC that requires nothing & \cite{veloz2019existence}, \cite[Def.~13]{synergy_complementarity}\\
+ERC hierarchy & $(\Es,\subseteq)$, $\down E$, $\EX{X}$ & ERCs ordered by inclusion; those strictly below $E$; those inside $X$ & \cite[\S3.2]{synergy_complementarity}\\
+generator & $\mathbf G$, $\bigvee\mathbf G$ & a set of ERCs and the set it generates & \cite[Defs.~11, 16]{synergy_complementarity}\\
+synergetic / free join & & some reaction fires in the join and in no part / none does & \cite[Defs.~18, 19]{synergy_complementarity}\\
+minimal producers, consumers & $\minprod(s)$, $\mincons(s)$ & minimal ERCs that produce $s$, that require $s$ & \cite[Def.~27]{synergy_complementarity}\\
+fundamental complementarity & $E'\overset{s}{\rightleftharpoons}E''$ & $E'\in\minprod(s)$, $E''\in\mincons(s)$ & \cite[Def.~28]{synergy_complementarity}\\
+elementary semi-organization & & minimal semi-organization ($\Sos_0$) & \cite[Def.~31]{synergy_complementarity}\\
+\multicolumn{4}{@{}l}{\emph{Introduced in this paper}}\\
+maximal join; live ERCs & $X^{\max}$, $\Live$ & greatest member of $\Jn$; the ERCs it contains & \\
+lower join & $X_*$ & join of the semi-organizations strictly inside $X$ & \\
+irreducible semi-organization & $\Irr$ & $X_*\neq X$; the join-irreducible elements of $\Jn$ & \\
+novelty & $\Nov(X)$ & ERCs in $X$ and not in $X_*$; lattice form of productive novelty~\cite{synergy_complementarity} & \\
+minimal semi-organizations of $E$ & $\Min(E)$, $\Fam$ & minimal semi-organizations containing $E\neq\Ej$; their union over $E$ & \\
+completion & $S\js E'$ & $E'\in\minprod(s)$ for some $s\in\reqs(S)$; a fundamental extension of~\cite[Def.~29]{synergy_complementarity} & \\
+state, seed, label & $S$, $\boldsymbol\Sigma$, $\mathbf L(S)$ & sets visited by the search; ERCs it starts from; seeds a state serves & \\
+coupled / \decoupled{} join & $\Sh(\Af)$ & free join whose shared species are consumed by some part / by none & \\
+\bottomrule
+\end{tabular}
+\caption{Glossary: the notions of~\cite{seminal,veloz2019existence,synergy_complementarity} used here and the notions introduced in this paper.}
+\label{tab:glossary}
+\end{table}
+
+\begin{new}
+Section~\ref{sec:methods} develops the theory and the algorithm, Section~\ref{sec:results} reports the computations on BioModels, genome-scale metabolic and random binary polymer networks, and Section~\ref{sec:discussion} discusses their implications. Table~\ref{tab:glossary} collects the notation, and Appendix~\ref{app:proofs} the proofs not given in the text.
+\end{new}
+
+% =========================================================================
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Reaction networks, semi-organizations and their joins}
+\label{sec:background}
+
+A reaction network $(\Ms,\Rs)$ consists of a finite set $\Ms$ of species and a finite set $\Rs$ of reactions. Each reaction $r$ has a set $\supp(r)\subseteq\Ms$ of reactants (its \emph{support}) and a set $\prods(r)\subseteq\Ms$ of products, with positive stoichiometric coefficients; a species may belong to both. A reaction with $\supp(r)=\emptyset$ is an \emph{inflow} reaction. For $X\subseteq\Ms$,
+\[
+\Rs_X=\{r\in\Rs:\ \supp(r)\subseteq X\},\qquad \supp(X)=\bigcup_{r\in\Rs_X}\supp(r),\qquad \prods(X)=\bigcup_{r\in\Rs_X}\prods(r),
+\]
+and $\reqs(X)=\supp(X)\setminus\prods(X)$: $\Rs_X$ is the set of reactions that can fire using species of $X$ only, and $\reqs(X)$ is the set of species that $X$ consumes and does not produce, its \emph{required} species. If $X\subseteq Y$ then $\Rs_X\subseteq\Rs_Y$, so $\supp(X)\subseteq\supp(Y)$ and $\prods(X)\subseteq\prods(Y)$.
+
+A set $X$ is \emph{closed} if $\prods(X)\subseteq X$. Its closure $\clos(X)$ is the smallest closed set that contains it; in metabolic network analysis, $\clos(X)$ is the scope of the seed set $X$ computed by network expansion~\cite{ebenhoh2004structural}. The \emph{join} of a family $\Af$ of sets of species is $\bigvee\Af=\clos(\bigcup\Af)$, and $X\js Y=\bigvee\{X,Y\}$.
+
+\begin{lem}[Closure]
+\label{lem:closure}
+\begin{enumerate}
+\item[(a)] The intersection of closed sets is closed. Every $X\subseteq\Ms$ has a smallest closed superset $\clos(X)$, and $X\subseteq Y$ implies $\clos(X)\subseteq\clos(Y)$.
+\item[(b)] $\clos(X)=X\cup\prods(\clos(X))$.
+\item[(c)] $\Ej:=\clos(\emptyset)$ is contained in every closed set, and $\prods(\Ej)=\Ej$.
+\item[(d)] If every member of a family $\Af$ is contained in a closed set $X$, then $\bigvee\Af\subseteq X$. If $\Af\subseteq\Bf$, then $\bigvee\Af\subseteq\bigvee\Bf$. For families $\Af_1,\dots,\Af_n$, $\bigvee\{\bigvee\Af_1,\dots,\bigvee\Af_n\}=\bigvee(\Af_1\cup\dots\cup\Af_n)$; and $\bigvee\emptyset=\Ej$.
+\end{enumerate}
+\end{lem}
+
+\nw{We call $\Ej$ the \emph{inflow closure}, the species produced from the inflow reactions; $\Ej=\emptyset$ if there are none.}
+
+A set $X$ is \emph{semi-self-maintaining} if $\reqs(X)=\emptyset$, and \emph{reactive} if $X\subseteq\supp(X)\cup\prods(X)$, that is, if every species of $X$ takes part in a reaction of $\Rs_X$. It is \emph{self-maintaining} if there is a flux vector $\mathbf v\in\mathbb R^{\Rs}$ with $\mathbf v_r>0$ for $r\in\Rs_X$, $\mathbf v_r=0$ otherwise, and $(\mathbf S\mathbf v)_s\geq0$ for every $s\in X$, where $\mathbf S$ is the stoichiometric matrix.
+
+\begin{new}
+\paragraph{Connectivity.} For a closed set $X$, let $\Gamma_X$ be the graph whose vertices are the species of $X\setminus\Ej$, two species being adjacent if both occur, as reactants or products, in a common reaction of $\Rs_X$. $X$ is \emph{connected} if it is reactive and $\Gamma_X$ is non-empty and connected. The species of $\Ej$ are excluded from the vertices because they belong to every closed set (Lemma~\ref{lem:closure}(c))\nw{; otherwise the reactions consuming them would link parts that do not interact.}
+
+\begin{defi}
+\label{defi:so}
+A \emph{semi-organization} is a set of species that is closed, semi-self-maintaining and connected; an \emph{organization} is a self-maintaining semi-organization. $\Sos$ denotes the set of semi-organizations.
+\end{defi}
+\end{new}
+
+\nw{Deciding whether a semi-organization is an organization is a linear program.}
+
+\begin{new}
+\paragraph{Why connectivity.} In~\cite{seminal}, a semi-organization is any closed, semi-self-maintaining set. Two kinds of such sets\nw{ carry no dynamical information beyond smaller sets.} First, if $X$ is closed and semi-self-maintaining, then $\clos(\supp(X))\subseteq X$ is closed, semi-self-maintaining and reactive, with the same reactions as $X$ (Appendix~\ref{app:proofs}); the other species of $X$ take part in no reaction, and adding them changes neither closure nor self-maintenance~\cite{veloz2019existence}. Second, a reactive set that is not connected consists of parts that do not interact: by Lemma~\ref{lem:components} below, it is the union of connected semi-organizations that share only species of $\Ej$, every reaction outside $\Rs_{\Ej}$ belongs to exactly one of them, and its organization status is that of its parts (Corollary~\ref{cor:orgcomp}). Combinations of both kinds multiply the number of closed semi-self-maintaining sets exponentially in the number of parts\nw{, so} Definition~\ref{defi:so} excludes both; it agrees with~\cite[Def.~10]{synergy_complementarity}, where connectivity~\cite[Def.~9]{synergy_complementarity} is defined on all species, when $\Ej=\emptyset$.
+
+\paragraph{Joins of semi-organizations.} \nw{Disconnected sets nevertheless arise whenever semi-organizations are combined: the} sets that remain when only the first kind is excluded are the joins of semi-organizations\nw{ (Proposition~\ref{prop:join})}. Let $\Jn$ denote the set of closed, semi-self-maintaining and reactive sets.
+
+\begin{lem}
+\label{lem:fixed}
+A set $X$ is closed, semi-self-maintaining and reactive, that is $X\in\Jn$, if and only if $\prods(X)=X$.
+\end{lem}
+\begin{proof}
+If $X$ is closed, semi-self-maintaining and reactive, then $X\subseteq\supp(X)\cup\prods(X)=\prods(X)\subseteq X$. Conversely, if $\prods(X)=X$, then $X$ is closed and reactive, and $\supp(X)\subseteq X=\prods(X)$ gives $\reqs(X)=\emptyset$.
+\end{proof}
+
+For $X\in\Jn$, the \emph{components} of $X$ are the sets $C\cup\Ej$, $C$ the vertex set of a connected component of $\Gamma_X$.
+
+\begin{lem}[Components]
+\label{lem:components}
+Let $X\in\Jn$ have components $X_1,\dots,X_m$. Every $X_i$ is a semi-organization, $X=\Ej\cup X_1\cup\dots\cup X_m$, distinct components share no species outside $\Ej$, and every reaction of $\Rs_X$ with a reactant outside $\Ej$ belongs to $\Rs_{X_i}$ for exactly one $i$. In particular $X\in\Sos$ if and only if $m=1$, and $X=\Ej$ if and only if $m=0$.
+\end{lem}
+
+\begin{prop}[Join property]
+\label{prop:join}
+\begin{enumerate}
+\item[(a)] For every family $\Af\subseteq\Jn$, $\bigvee\Af\in\Jn$. Hence $(\Jn,\subseteq)$ is a finite lattice in which $\bigvee\Af$ is the least upper bound of $\Af$, with least element $\Ej$.
+\item[(b)] Every member of $\Jn$ is the join of its components. Hence $\Jn=\{\bigvee\Af:\ \Af\subseteq\Sos\}$, and $\Sos$ is the set of connected members of $\Jn$.
+\item[(c)] If $X,Y\in\Sos$ share a species outside $\Ej$, then $X\js Y\in\Sos$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) Let $W=\bigvee\Af$. By Lemma~\ref{lem:closure}(b), $W=\bigcup\Af\cup\prods(W)$, and every $A\in\Af$ satisfies $A=\prods(A)\subseteq\prods(W)$ (Lemma~\ref{lem:fixed}); so $W\subseteq\prods(W)\subseteq W$, and $W\in\Jn$. Every member of $\Jn$ containing all members of $\Af$ contains $W$ by Lemma~\ref{lem:closure}(d). $\Ej\in\Jn$ by Lemma~\ref{lem:closure}(c), and it is contained in every closed set. A finite join-semilattice with a least element is a lattice~\cite[Ch.~2]{davey2002introduction}.
+(b) By Lemma~\ref{lem:components}, $X=\Ej\cup X_1\cup\dots\cup X_m\subseteq\bigvee\{X_1,\dots,X_m\}\subseteq X$, the last inclusion because $X$ is closed; for $m=0$ this reads $X=\Ej=\bigvee\emptyset$. Conversely $\bigvee\Af\in\Jn$ for $\Af\subseteq\Sos$ by (a). A member of $\Jn$ is reactive, so it is connected exactly when it is a semi-organization.
+(c) $X\js Y\in\Jn$ by (a), and it is connected by Lemma~\ref{lem:conn}(b) below.
+\end{proof}
+
+\nw{Hence a single lattice organizes all semi-organizations. They are not closed under joins, since the join of two semi-organizations that share no species outside $\Ej$ and fire no new reaction has two components, but they generate $\Jn$,} and every member of $\Jn$ is the union of uniquely determined semi-organizations, its components, which it contains as a free combination. The lattice $\Jn$ is the analogue of the closure of RAF sets under union~\cite{hordijk2004detecting}; lattices of organizations, with a different join, are studied in~\cite{seminal,speroni2015lattice}. \nw{$\Jn$ is an auxiliary structure: the algorithm never lists it,} and its disconnected members appear in the computation only implicitly, as lower joins (Definition~\ref{defi:irr}).
+\end{new}
+
+\paragraph{Notation for sets of sets.} Sets of species, such as $X$, $S$ or an ERC $E$, are written in italics. Sets whose elements are sets are written in bold: the set $\Es$ of ERCs and its subsets (generators $\mathbf G$, $\EX{X}$, $\minprod(s)$, seeds and labels of the search), families $\Af$ of sets of species, and sets of semi-organizations ($\Sos$, \nw{$\Jn$,} $\Min(E)$, $\Fam$, $\Irr$).
+
+\subsection{Elementary reaction closures, synergy and complementarity}
+\label{sec:erc}
+
+The \emph{elementary reaction closure} (ERC) of a reaction $r$ is $\ERCs(r)=\clos(\supp(r))$, and $\Es=\{\ERCs(r):r\in\Rs\}$~\cite{synergy_complementarity,veloz2019existence}. Distinct reactions may have the same ERC; $\ERCs(r)=\Ej$ for every reaction with $\supp(r)\subseteq\Ej$, inflow reactions included. An ERC $E$ is \emph{persistent} (a P-ERC\nw{~\cite[Def.~13]{synergy_complementarity}}) if $\reqs(E)=\emptyset$. Ordered by inclusion, $\Es$ is the \emph{ERC hierarchy}~\cite[\S3.2]{synergy_complementarity}, a finite partial order whose Hasse diagram consists of the direct containments of~\cite[Def.~15]{synergy_complementarity}. For $E\in\Es$, $\down E=\{E'\in\Es:\ E'\subsetneq E\}$, and for $X\subseteq\Ms$, $\EX{X}=\{E\in\Es:\ E\subseteq X\}$ is the set of ERCs contained in $X$. A set $\boldsymbol{\mathcal D}\subseteq\Es$ is a \emph{down-set} if $E'\subseteq E\in\boldsymbol{\mathcal D}$ and $E'\in\Es$ imply $E'\in\boldsymbol{\mathcal D}$, and an \emph{up-set} if its complement in $\Es$ is a down-set.
+
+\paragraph{Generators.} Following~\cite[Defs.~11, 16]{synergy_complementarity}, a \emph{generator} is a set $\mathbf G\subseteq\Es$; it generates the closed set $\bigvee\mathbf G$, and we call the sets generated in this way \emph{ERC-generated}. Two generators are equivalent if they generate the same set.
+
+\begin{lem}[ERCs]
+\label{lem:ercs}
+\begin{enumerate}
+\item[(a)] If $X$ is closed and $r\in\Rs_X$, then $\ERCs(r)\subseteq X$ and $\prods(r)\subseteq\prods(\ERCs(r))$. If $X$ is closed, $\ERCs(r)\subseteq X$ if and only if $\supp(r)\subseteq X$, and $\EX{X}$ is a down-set.
+\item[(b)] If $E=\ERCs(r)$, then $E=\supp(r)\cup\prods(E)$ and $\reqs(E)\subseteq\supp(r)$.
+\item[(c)] Every \nw{$X\in\Jn$} is the union of the ERCs it contains.
+\item[(d)] Every ERC-generated set is reactive; an ERC-generated set $W$ with $\reqs(W)=\emptyset$ \nw{belongs to $\Jn$. In particular every P-ERC belongs to $\Jn$, and every P-ERC other than $\Ej$ is a semi-organization.}
+\item[(e)] If $E_1\subseteq E_2$ are ERCs, then $\Rs_{E_1}\subseteq\Rs_{E_2}$ and $\prods(E_1)\subseteq\prods(E_2)$.
+\item[(f)] If $X$ is closed, then $\prods(X)=\bigcup_{E\in\EX{X}}\prods(E)$ and $\reqs(X)=\bigl(\bigcup_{E\in\EX{X}}\reqs(E)\bigr)\setminus\prods(X)$. If $X=\bigvee\mathbf G$ for a generator $\mathbf G$, then $\mathbf G\subseteq\EX{X}$ and $X=\bigcup\EX{X}=\bigvee\EX{X}$: $\EX{X}$ is the largest generator of $X$, its \emph{canonical generator}.
+\end{enumerate}
+\end{lem}
+
+By (f), an ERC-generated set and its canonical generator determine each other, and \nw{the species it requires can be read off its ERCs.} Every \nw{member of $\Jn$, in particular every} semi-organization, is ERC-generated, by (c) and (f).
+
+\paragraph{Synergy.} A set $\{E_1,\dots,E_k\}\subseteq\Es$, $k\geq2$, is \emph{synergetic}~\cite[Def.~19]{synergy_complementarity} if some reaction fires in $E_1\js\dots\js E_k$ and in the join of no proper subset; $k$ is the \emph{degree} of the synergy~\cite[Def.~20]{synergy_complementarity}. For closed sets we use the corresponding notion for joins~\cite[Def.~18]{synergy_complementarity}:
+
+\begin{defi}[Synergetic and free joins]
+\label{defi:syn}
+For a family $\Af$ of closed sets, the join $\bigvee\Af$ is \emph{synergetic} if $\Rs_{\bigvee\Af}\supsetneq\bigcup_{A\in\Af}\Rs_A$, that is, if some reaction fires in the join and in none of its members, and \emph{free} otherwise.
+\end{defi}
+
+\paragraph{Complementarity.} For a species $s$~\cite[Defs.~27, 28]{synergy_complementarity}, the \emph{minimal producers} of $s$, $\minprod(s)$, are the $\subseteq$-minimal elements of $\{E\in\Es:\ s\in\prods(E)\}$, and its \emph{minimal consumers}, $\mincons(s)$, the $\subseteq$-minimal elements of $\{E\in\Es:\ s\in\reqs(E)\}$. A \emph{fundamental complementarity} $E'\overset{s}{\rightleftharpoons}E''$ consists of $E'\in\minprod(s)$ and $E''\in\mincons(s)$: $E'$ produces $s$, $E''$ requires it, and no ERC strictly below $E'$ produces $s$, and none strictly below $E''$ requires it. \nw{These relations are fundamental in the sense of the hierarchy, since minimality is taken in $(\Es,\subseteq)$.}
+
+\begin{new}
+\paragraph{Connectivity of ERCs and their combinations.} \nw{ERCs, joins of overlapping connected sets and the completions of Section~\ref{sec:search} are connected (proofs in Appendix~\ref{app:proofs}).}
+
+\begin{lem}[Connectivity]
+\label{lem:conn}
+\begin{enumerate}
+\item[(a)] Every ERC $E\neq\Ej$ is connected.
+\item[(b)] If $X$ and $Y$ are closed and connected and share a species outside $\Ej$, then $X\js Y$ is connected.
+\item[(c)] If $S$ is closed and connected, $s\in\reqs(S)$ and $E'\in\minprod(s)$, then $S\js E'$ is connected.
+\end{enumerate}
+\end{lem}
+
+\begin{lem}[An ERC lies in one component]
+\label{lem:onecomp}
+Let $E\in\Es$, $E\neq\Ej$, and $X\in\Jn$ with $E\subseteq X$. Then $E$ is contained in exactly one component of $X$. Hence every $\subseteq$-minimal member of $\{X\in\Jn:\ E\subseteq X\}$ is a semi-organization.
+\end{lem}
+\begin{proof}
+Let $E=\ERCs(r)$. If $\supp(r)\subseteq\Ej$, then $E=\clos(\supp(r))\subseteq\Ej\subseteq E$; so $r$ has a reactant outside $\Ej$. As $r\in\Rs_X$, Lemma~\ref{lem:components} gives exactly one component $X_i$ with $r\in\Rs_{X_i}$, and $E\subseteq X_i$ by Lemma~\ref{lem:ercs}(a). No other component contains $E$, since $E$ has a species outside $\Ej$ and components share none. If $X$ is minimal, $X_i\in\Jn$ gives $X=X_i\in\Sos$.
+\end{proof}
+\end{new}
+
+% -------------------------------------------------------------------------
+\subsection{The irreducible semi-organizations}
+\label{sec:irr}
+
+\begin{new}
+
+
+\begin{cor}[Maximal semi-organizations]
+\label{cor:max}
+$X^{\max}:=\bigvee\Jn$ is the greatest member of $\Jn$. Every semi-organization is contained in exactly one component of $X^{\max}$, and the components of $X^{\max}$ are the maximal semi-organizations.
+\end{cor}
+\begin{proof}
+$X^{\max}\in\Jn$ by Proposition~\ref{prop:join}. Let $Y\in\Sos$. Then $Y\subseteq X^{\max}$ and $\Rs_Y\subseteq\Rs_{X^{\max}}$, so $\Gamma_Y$ is a connected, non-empty subgraph of $\Gamma_{X^{\max}}$, and its vertices lie in one connected component $C$: $Y\subseteq C\cup\Ej$, a component of $X^{\max}$. Components are semi-organizations (Lemma~\ref{lem:components}) and pairwise incomparable, since each has a species outside $\Ej$ that the others lack.
+\end{proof}
+\end{new}
+
+\begin{defi}[Live and dead ERCs]
+\label{defi:live}
+An ERC is \emph{live} if it is contained in $X^{\max}$ and \emph{dead} otherwise; $\Live=\EX{X^{\max}}$.
+\end{defi}
+
+\nw{No semi-organization contains a dead ERC.} The live ERCs form a down-set and the dead ones an up-set of the hierarchy (Lemma~\ref{lem:ercs}(a)), \nw{and both} are computed without search, by the analogue of the reduction algorithm for the maximal RAF set~\cite{hordijk2004detecting}:
+
+\begin{prop}[Computing $X^{\max}$]
+\label{prop:max}
+Let $\Es_0=\Es$ and $\Es_{k+1}=\{E\in\Es_k:\ \reqs(E)\subseteq\bigcup_{E'\in\Es_k}\prods(E')\}$. The sequence decreases and becomes stationary at some $\Es_\infty$. Then $\Es_\infty=\Live$ and $X^{\max}=\bigcup\Es_\infty$.
+\end{prop}
+
+\begin{new}
+\paragraph{Irreducibility.} Some semi-organizations are obtained by joining smaller ones. In the example of Section~\ref{sec:example}, $P\js S$ is the join of the semi-organizations $P$ and $S$, and it contains nothing that is not in one of them. Others contain a part that no combination of smaller semi-organizations accounts for. To distinguish the two cases, we compare a semi-organization with the join of all the semi-organizations it strictly contains.
+
+\begin{defi}[Lower join, irreducibility, novelty]
+\label{defi:irr}
+For $X\in\Sos$, the \emph{lower join} of $X$ is $X_*=\bigvee\{Y\in\Sos:\ Y\subsetneq X\}$, a member of $\Jn$. $X$ is \emph{reducible} if $X_*=X$, that is, if $X$ is the join of the semi-organizations it strictly contains, and \emph{irreducible} otherwise; $\Irr$ is the set of irreducible semi-organizations. The \emph{novelty} of $X$ is $\Nov(X)=\EX{X}\setminus\EX{X_*}$, the set of ERCs contained in $X$ and not in its lower join.
+\end{defi}
+
+Thus every semi-organization is either reducible or irreducible, and the irreducible ones are those that are not joins of smaller semi-organizations. It should be noted that the lower join of a semi-organization need not be a semi-organization; in the example of Section~\ref{sec:example}, for instance, $(X_y)_*=A\js C$ has two components. The next lemma characterizes both cases.
+
+\begin{lem}[Lower joins]
+\label{lem:low}
+Let $X\in\Sos$.
+\begin{enumerate}
+\item[(a)] $X_*\in\Jn$, $X_*\subseteq X$, and every member of $\Jn$ strictly contained in $X$ is contained in $X_*$; so $X_*=\bigvee\{Y\in\Jn:\ Y\subsetneq X\}$.
+\item[(b)] $X$ is irreducible if and only if $\Nov(X)\neq\emptyset$, and then $X_*$ is the greatest member of $\Jn$ strictly contained in $X$.
+\item[(c)] If $X$ is reducible, then $X=Y\js Z$ for some $Y,Z\in\Jn$ strictly contained in $X$.
+\item[(d)] The join-irreducible elements of the lattice $\Jn$ are exactly the irreducible semi-organizations.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) $X_*\in\Jn$ by Proposition~\ref{prop:join}(a) and $X_*\subseteq X$ by Lemma~\ref{lem:closure}(d). A member $Y$ of $\Jn$ with $Y\subsetneq X$ is the join of its components (Proposition~\ref{prop:join}(b)), semi-organizations strictly contained in $X$; so $Y\subseteq X_*$.
+(b) If $X_*=X$, every ERC contained in $X$ is contained in $X_*$, and $\Nov(X)=\emptyset$. If $\Nov(X)=\emptyset$, then $X=\bigcup\EX{X}\subseteq X_*$ by Lemma~\ref{lem:ercs}(c), so $X_*=X$. If $X$ is irreducible, $X_*$ is a member of $\Jn$ strictly contained in $X$, and by (a) it contains every other.
+(c) The members of $\Jn$ strictly contained in $X$ include $\Ej$, since $X$ has a species outside $\Ej$; let $Y$ be a maximal one. By (a) their join is $X\neq Y$, so one of them, $Z$, satisfies $Z\not\subseteq Y$. Then $Y\subsetneq Y\js Z\subseteq X$ and $Y\js Z\in\Jn$, so $Y\js Z=X$ by the maximality of $Y$.
+(d) In a finite lattice, an element other than the least one is join-irreducible ($x=y\js z$ implies $x\in\{y,z\}$) if and only if it differs from the join of the elements strictly below it~\cite[Ch.~2]{davey2002introduction}. For $X\in\Sos$ that join is $X_*$, by (a). A member of $\Jn$ that is not a semi-organization is either $\Ej$, the least element, or has two or more components, each strictly contained in it, whose join it is (Proposition~\ref{prop:join}(b)); neither is join-irreducible.
+\end{proof}
+
+Irreducibility is thus join-irreducibility in $\Jn$ in the classical sense~\cite{birkhoff1967lattice,davey2002introduction}, and the join-irreducible elements of $\Jn$ are connected. The novelty is the lattice form of the productive novelty of~\cite{synergy_complementarity}, namely the set of ERCs that a semi-organization contributes beyond the join of all the semi-organizations below it.
+
+\begin{rem}[Families, not pairs]
+\label{rem:families}
+In Lemma~\ref{lem:low}(c) the parts $Y,Z$ are members of $\Jn$, and they cannot always be chosen to be semi-organizations. With the reactions $a\to2a$, $b\to2b$, $c\to2c$ and $a+b+c\to a+b+c+e$, the semi-organizations are $\{a\}$, $\{b\}$, $\{c\}$ and $T=\{a,b,c,e\}$, the ERC of the last reaction. $T$ is reducible, $T=\{a\}\js\{b\}\js\{c\}$, but the join of any two of $\{a\},\{b\},\{c\}$ is a member of $\Jn$ with two components, not $T$. A reducible semi-organization is the join of a family of smaller semi-organizations, not necessarily of two; Section~\ref{sec:all} accordingly treats joins of families.
+\end{rem}
+
+\begin{thm}[Basis; classical]
+\label{thm:basis}
+\begin{enumerate}
+\item[(a)] Every member of $\Jn$, in particular every semi-organization, is the join of the irreducible semi-organizations it contains.
+\item[(b)] If every semi-organization is the join of some members of a family $\boldsymbol{\mathcal G}\subseteq\Sos$, then $\Irr\subseteq\boldsymbol{\mathcal G}$.
+\end{enumerate}
+Hence $\Irr$ is the least family of semi-organizations that generates $\Sos$, and $\Jn$, by joins.
+\end{thm}
+
+This is the representation of the elements of a finite lattice by its join-irreducible elements~\cite{birkhoff1967lattice}, \cite[Ch.~2]{davey2002introduction}; by Lemma~\ref{lem:low}(d), the join-irreducible elements of $\Jn$ are semi-organizations, so the basis of the lattice consists of semi-organizations. However, this representation is all that holds in general. Since $\Jn$ need not be distributive, a member of $\Jn$ is not determined by an arbitrary down-set of irreducibles, as the following remark shows.
+
+\begin{rem}[A non-distributive lattice]
+\label{rem:m3}
+The reactions $a\to2a$, $b\to2b$, $c\to2c$, $a+b\to c$, $a+c\to b$ and $b+c\to a$ have the semi-organizations $A=\{a\}$, $B=\{b\}$, $C=\{c\}$ and $T=\{a,b,c\}$, and $\Jn=\{\emptyset,A,B,C,T\}$: the join of any two of $A,B,C$ is $T$. The lattice is the diamond $M_3$: $A\wedge(B\js C)=A$ but $(A\wedge B)\js(A\wedge C)=\emptyset$. $T$ is reducible in three ways, and it is the ERC of $a+b\to c$, a P-ERC. Non-distributivity is a known feature of chemical organizations: it was shown in~\cite{veloz2019complexity}, for the lattice of organizations, with an example whose organizations form the pentagon $N_5$, and interpreted there as a non-classical structure of the network.
+\end{rem}
+
+The simplest irreducible semi-organizations are those with $X_*=\Ej$, that is, the minimal semi-organizations or atoms of $\Jn$, which are called \emph{elementary} ($\Sos_0$ in~\cite[Def.~31]{synergy_complementarity}). However, not every irreducible semi-organization is elementary, as the following example shows.
+\end{new}
+
+\begin{ex}
+\label{ex:nonelem}
+In the network $r_1:a\to b$, $r_2:b\to a$, $r_3:x+c\to x+d+a$, $r_4:d+z\to c+z$ of~\cite[\S6.4, Eq.~(6)]{synergy_complementarity}, $\Ej=\emptyset$, $E_0=\ERCs(r_1)=\{a,b\}$ is a P-ERC, $E_1=\ERCs(r_3)=\{a,b,c,d,x\}$ requires $c$ and $E_2=\ERCs(r_4)=\{c,d,z\}$ requires $d$. The semi-organizations are \nw{$E_0$ and $X=E_1\js E_2=\{a,b,c,d,x,z\}$.} So $X_*=E_0\neq X$, and $X$ is irreducible, not elementary, with $\Nov(X)=\{E_1,E_2\}$.
+\end{ex}
+
+\paragraph{\nw{Irreducible semi-organizations as minimal semi-organizations of ERCs.}}
+\nw{The relation is many-to-many: an irreducible semi-organization is minimal for every ERC of its novelty, and an ERC may have several minimal semi-organizations (Remark~\ref{rem:min}).}
+
+\begin{new}
+\begin{defi}[Minimal semi-organizations of an ERC]
+\label{defi:min}
+For $E\in\Es\setminus\{\Ej\}$, $\Min(E)$ is the set of $\subseteq$-minimal members of $\{X\in\Sos:\ E\subseteq X\}$, and $\Fam=\bigcup_{E\in\Es\setminus\{\Ej\}}\Min(E)$. By Lemma~\ref{lem:onecomp}, $\Min(E)$ is also the set of $\subseteq$-minimal members of $\{X\in\Jn:\ E\subseteq X\}$.
+\end{defi}
+
+\begin{rem}
+\label{rem:min}
+Let $E\in\Es\setminus\{\Ej\}$. (i)~$\Min(E)\neq\emptyset$ if and only if $E$ is live, by Corollary~\ref{cor:max}, and the members of $\Min(E)$ are pairwise incomparable. (ii)~$\Min(E)$ may have several members, and a semi-organization may belong to $\Min(E)$ for several ERCs $E$ (Section~\ref{sec:example}). (iii)~If $E$ is a P-ERC, $\Min(E)=\{E\}$ (Lemma~\ref{lem:ercs}(d)). (iv)~Two distinct members $X_1,X_2$ of $\Min(E)$ overlap in a closed set $W=X_1\cap X_2\supseteq E$ that is not semi-self-maintaining. Otherwise $\clos(\supp(W))\subseteq W$ would be a member of $\Jn$ (Section~\ref{sec:background}) containing $E$, since every reaction $r$ with $\ERCs(r)=E$ belongs to $\Rs_W$, and strictly contained in $X_1$; by Lemma~\ref{lem:onecomp}, one of its components would be a semi-organization containing $E$ strictly inside $X_1$.
+\end{rem}
+
+\begin{prop}
+\label{prop:novel-min}
+If $X\in\Irr$ and $E\in\Nov(X)$, then $E\neq\Ej$ and $X\in\Min(E)$.
+\end{prop}
+\begin{proof}
+$E\subseteq X$, and $E\neq\Ej$ because $\Ej\subseteq X_*$. A semi-organization $Y$ with $E\subseteq Y\subsetneq X$ would satisfy $Y\subseteq X_*$ (Lemma~\ref{lem:low}), hence $E\subseteq X_*$, contradicting $E\in\Nov(X)$.
+\end{proof}
+
+\begin{prop}[Minimality dichotomy]
+\label{prop:reducible}
+Let $E\in\Es\setminus\{\Ej\}$ and $X\in\Min(E)$. Exactly one of the following holds.
+\begin{enumerate}
+\item $X$ is irreducible, and $E\in\Nov(X)$.
+\item $X$ is reducible, and $X=\bigvee\{Y\in\Sos:\ Y\subsetneq X\}$ is a synergetic join: every reaction $r$ with $\ERCs(r)=E$ fires in $X$ and in no semi-organization strictly contained in $X$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) If $X$ is irreducible, $X_*$ is a member of $\Jn$ strictly inside $X$ (Lemma~\ref{lem:low}). If $E\subseteq X_*$, then by Lemma~\ref{lem:onecomp} a component of $X_*$, a semi-organization strictly inside $X$, contains $E$, contradicting $X\in\Min(E)$. So $E\in\Nov(X)$. (2) Let $X=X_*$ and $\ERCs(r)=E$. Then $\supp(r)\subseteq E\subseteq X$. If $r\in\Rs_Y$ for a semi-organization $Y\subsetneq X$, then $E\subseteq Y$ by Lemma~\ref{lem:ercs}(a), contradicting $X\in\Min(E)$.
+\end{proof}
+\end{new}
+
+\nw{To illustrate case (2), consider} the reactions $a\to b$, $b\to a$, $c\to d$, $d\to c$ and $r:a+c\to a+c+e$. The ERC $E=\ERCs(r)=\{a,b,c,d,e\}$ is persistent, so $\Min(E)=\{E\}$, \nw{and yet} $E=\{a,b\}\js\{c,d\}$ is reducible, \nw{because} $r$ fires in neither part.
+
+\begin{cor}[Irreducibles from minimal semi-organizations]
+\label{cor:irr-from-min}
+For every $E\in\Es\nw{{}\setminus\{\Ej\}}$, $\{X\in\Irr:\ E\in\Nov(X)\}=\Min(E)\cap\Irr$. Moreover $\Irr\subseteq\Fam$, and $\Irr=\{X\in\Fam:\ X_*\neq X\}$.
+\end{cor}
+\begin{proof}
+The first equality is Propositions~\ref{prop:novel-min} and~\ref{prop:reducible}(1). An irreducible $X$ has some $E\in\Nov(X)$ (Lemma~\ref{lem:low}), \nw{$E\neq\Ej$,} and then $X\in\Min(E)\subseteq\Fam$.
+\end{proof}
+
+\nw{Moreover, the lower join of a member of $\Fam$ can be computed from $\Fam$ alone.}
+
+\begin{lem}[Lower joins from $\Fam$]
+\label{lem:restrict}
+For every $X\in\Sos$, $X_*=\bigvee\{Y\in\Fam:\ Y\subsetneq X\}=\bigvee\{Y\in\Min(E):\ E\in\EX{X}\nw{{}\setminus\{\Ej\}},\ Y\subsetneq X\}$.
+\end{lem}
+\begin{proof}
+The right-hand sides are contained in $X_*$ (Lemma~\ref{lem:closure}(d)), and they are equal, because a member $Y$ of $\Fam$ belongs to $\Min(E)$ for an ERC $E\subseteq Y$, \nw{$E\neq\Ej$,} and $Y\subsetneq X$ gives $E\in\EX{X}$. Conversely, every $Y\in\Sos$ with $Y\subsetneq X$ is the join of irreducibles contained in it (Theorem~\ref{thm:basis}(a)), which belong to $\Fam$ (Corollary~\ref{cor:irr-from-min}) and are strictly contained in $X$; so $Y$ is contained in the middle term, and so is $X_*$.
+\end{proof}
+
+Computing $\Irr$ thus reduces to computing $\Min(E)$ for every live ERC $E\nw{{}\neq\Ej}$: the irreducibles are the members $X$ of $\Fam$ whose lower join, computed from the sets $\Min(E)$ of the ERCs contained in $X$, differs from $X$. Testing only the members of $\Min(E)$ for $E\in\EX{X}$, instead of all of $\Fam$, makes this step proportional to the number of pairs $(X,Y)$ with $Y\in\Min(E)$ and $E\subseteq X$.
+
+% -------------------------------------------------------------------------
+\begin{new}
+\subsection{Irreducibility and separability}
+\label{sec:sep}
+
+In~\cite{veloz2019existence}, closed sets are decomposed by \emph{separability}: a reactive closed set $X$ is \emph{separable} if $X=X_1\cup X_2$ for two distinct reactive closed sets $X_1,X_2\subsetneq X$ with $\Rs_X=\Rs_{X_1}\cup\Rs_{X_2}$~\cite[Def.~11]{veloz2019existence}, so that every reaction of $X$ fires in one of the parts; otherwise $X$ is \emph{non-separable}. Separability and irreducibility both ask whether a set is made of smaller ones, but they differ in the parts they admit. Separability asks for closed parts that fire all the reactions of $X$ without synergy, whereas irreducibility asks for semi-self-maintaining parts whose join is $X$, with or without synergy.
+
+\begin{prop}[Irreducibility and separability]
+\label{prop:sep}
+\begin{enumerate}
+\item[(a)] Every ERC is non-separable.
+\item[(b)] If $X\in\Jn$ is a free join $Y\js Z$ of two members of $\Jn$ strictly contained in $X$, then $X$ is separable. Hence, if $X\in\Jn$ is non-separable, every decomposition $X=Y\js Z$ with $Y,Z\in\Jn$ strictly contained in $X$ is synergetic. In particular every member of $\Jn$ with two or more components is separable.
+\item[(c)] Neither property implies the other: the irreducible semi-organization $X$ of Example~\ref{ex:nonelem} is separable, and the reducible P-ERC $E=\{a,b\}\js\{c,d\}$ after Proposition~\ref{prop:reducible} is non-separable.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(a) Let $E=\ERCs(r)=X_1\cup X_2$ with $\Rs_E=\Rs_{X_1}\cup\Rs_{X_2}$ and $X_1,X_2\subsetneq E$ closed. As $r\in\Rs_E$, $r\in\Rs_{X_i}$ for some $i$, so $\supp(r)\subseteq X_i$ and $E=\clos(\supp(r))\subseteq X_i$, a contradiction.
+(b) As the join is free, $\Rs_X=\Rs_Y\cup\Rs_Z$, and $X=Y\cup Z\cup\prods(X)=Y\cup Z$ by Lemma~\ref{lem:closure}(b), since every product of a reaction of $\Rs_Y$ lies in the closed set $Y$, and likewise for $Z$. $Y$ and $Z$ are reactive and closed, and distinct, since $Y\cup Z=X\neq Y$. For a member $X$ of $\Jn$ with components $X_1,\dots,X_m$, $m\geq2$, take $Y=X_1$ and $Z=X_2\js\dots\js X_m=\Ej\cup X_2\cup\dots\cup X_m$: by Lemma~\ref{lem:components}, every reaction of $\Rs_X$ lies in $\Rs_{\Ej}\subseteq\Rs_Y\cap\Rs_Z$ or in exactly one $\Rs_{X_i}$, so the join is free.
+(c) In Example~\ref{ex:nonelem}, $X=E_1\cup E_2$, the ERCs $E_1,E_2$ are reactive and closed (Lemma~\ref{lem:ercs}(d)), and $\Rs_X=\{r_1,r_2,r_3,r_4\}=\Rs_{E_1}\cup\Rs_{E_2}$, with $\Rs_{E_1}=\{r_1,r_2,r_3\}$ and $\Rs_{E_2}=\{r_4\}$. The P-ERC $E$ is reducible (example after Proposition~\ref{prop:reducible}) and non-separable by (a).
+\end{proof}
+
+Part (b) is the counterpart in $\Jn$ of~\cite[Theorem~2]{veloz2019existence}, by which a non-separable closed set is either an ERC (a \emph{basic set}) or a set every decomposition of which into two closed sets is synergetic. Separability is a property of closure alone, whereas irreducibility involves semi-self-maintenance: the reactions of $X$ in Example~\ref{ex:nonelem} split between $E_1$ and $E_2$, but each requires a species that only the other produces, so $X$ is not a join of smaller semi-organizations. Conversely, ERCs such as $E$ above, $T$ in Remark~\ref{rem:families} and $B$ in Section~\ref{sec:example} are non-separable but reducible.
+\end{new}
+
+% -------------------------------------------------------------------------
+\subsection{\nw{Computing the minimal semi-organizations}}
+\label{sec:search}
+
+\begin{new}
+By Corollary~\ref{cor:irr-from-min}, the irreducible semi-organizations are found among the sets $\Min(E)$, $E$ a live ERC other than $\Ej$. We compute $\Min(E)$ by a search that starts from $E$ and enlarges it until it becomes a semi-organization. The sets the search visits, its \emph{states}, are ERC-generated. A state $S$ that is not a semi-organization requires a species $s$: some reaction of $S$ consumes $s$ and none produces it. Every semi-organization that contains $S$ produces $s$, and it then contains a \emph{minimal} producer of $s$ (Lemma~\ref{lem:inside} below). The search therefore replaces $S$ by $S\js E'$ for each minimal producer $E'$ of one required species $s$, and continues from each of these sets. Closing $S\cup E'$ fires every reaction whose reactants are now present, including reactions that take their reactants from several ERCs of $S$ and from $E'$; so synergies, of any degree, are applied by the closure and are never a choice of the search.
+
+The next lemma makes this precise. When an ERC $E$ is added to an ERC-generated set $S$, a species required by $S$ stops being required in only two ways: either $E$ produces it, which is a complementarity, or a reaction that fires in $S\js E$, but in neither $S$ nor $E$, produces it, which is a synergy.
+\end{new}
+
+\begin{lem}[Requirement of a join]
+\label{lem:req}
+Let $S$ be ERC-generated, $E\in\Es$ with $E\not\subseteq S$, and $T=S\js E$.
+\begin{enumerate}
+\item[(a)] $\reqs(T)\subseteq\reqs(S)\cup\reqs(E)$.
+\item[(b)] If $s\in\reqs(S)\cap\prods(E)$, then $s\notin\reqs(T)$ \emph{(complementarity)}.
+\item[(c)] If $s\in\reqs(S)\setminus\reqs(T)$ and $s\notin\prods(E)$, then $s$ is produced by a reaction of $\Rs_T\setminus(\Rs_S\cup\Rs_E)$, which fires in $T$ and in neither $S$ nor $E$ \emph{(synergy)}.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) Let $w\in\reqs(T)$. By Lemma~\ref{lem:closure}(b), $T=S\cup E\cup\prods(T)$, and $w\notin\prods(T)$, so $w\in S\cup E$. If $w\in S$, then $w\in\supp(S)\cup\prods(S)$ since $S$ is reactive (Lemma~\ref{lem:ercs}(d)), and $w\notin\prods(S)\subseteq\prods(T)$; so $w\in\reqs(S)$. The case $w\in E$ is the same. (b) $s\in\prods(E)\subseteq\prods(T)$. (c) $s\in\supp(S)\subseteq\supp(T)$ and $s\notin\reqs(T)$, so $s\in\prods(r)$ for some $r\in\Rs_T$; $r\in\Rs_S$ would give $s\in\prods(S)$, and $r\in\Rs_E$ would give $s\in\prods(E)$.
+\end{proof}
+
+\nw{The search chooses only the first kind; the second needs no choice, as it occurs inside the closure that computes $S\js E$.}
+
+\begin{defi}[Completion]
+\label{defi:completion}
+Let $S$ be ERC-generated, $s\in\reqs(S)$ and $E'\in\minprod(s)$. The set $S\js E'$ is the \emph{completion} of $S$ on $s$ by $E'$.
+\end{defi}
+
+Since $s\in\prods(E')$ and $s\notin\prods(S)$, $E'\not\subseteq S$ and $S\subsetneq S\js E'$. If $\mathbf G$ generates $S$, the completion is generated by the extension $\mathbf G\cup\{E'\}$ of~\cite{synergy_complementarity}\nw{; moreover, it adds the producer of a fundamental complementarity whose consumer already lies in $S$, as the next lemma shows.}
+
+\begin{lem}[Completions are fundamental complementarities]
+\label{lem:fundcomp}
+Let $S$ be closed and $s\in\reqs(S)$. There is $E''\in\mincons(s)$ with $E''\subseteq S$; hence for every $E'\in\minprod(s)$, $E'\overset{s}{\rightleftharpoons}E''$ is a fundamental complementarity whose producer is added by the completion and whose consumer lies in $S$. Conversely, if $E'\overset{s}{\rightleftharpoons}E''$ is a fundamental complementarity with $E''\subseteq S$, then $s\in\reqs(S)$ if and only if $s\notin\prods(S)$.
+\end{lem}
+\begin{proof}
+As $s\in\supp(S)$, some $r\in\Rs_S$ has $s\in\supp(r)$. Let $E=\ERCs(r)$; $E\subseteq S$ (Lemma~\ref{lem:ercs}(a)), $s\in\supp(E)$, and $s\notin\prods(E)\subseteq\prods(S)$; so $s\in\reqs(E)$, and a $\subseteq$-minimal ERC $E''\subseteq E$ with $s\in\reqs(E'')$ belongs to $\mincons(s)$. Conversely, $s\in\reqs(E'')\subseteq\supp(E'')\subseteq\supp(S)$.
+\end{proof}
+
+\nw{Completions suffice to reach every semi-organization containing a given set:}
+
+\begin{lem}[Completion stays inside]
+\label{lem:inside}
+Let $X\in\Sos$, let $S\subseteq X$ be ERC-generated, and let $s\in\reqs(S)$. Then some $E'\in\minprod(s)$ satisfies $E'\subseteq X$. Every such $E'$ is live, and $S\subsetneq S\js E'\subseteq X$.
+\end{lem}
+\begin{proof}
+$s\in\supp(S)\subseteq\supp(X)\subseteq X=\prods(X)$ (Lemma~\ref{lem:fixed}), so $s\in\prods(r)$ for some $r\in\Rs_X$. By Lemma~\ref{lem:ercs}(a), $\ERCs(r)\subseteq X$ and $s\in\prods(\ERCs(r))$, and a $\subseteq$-minimal ERC $E'\subseteq\ERCs(r)$ with $s\in\prods(E')$ belongs to $\minprod(s)$ and is contained in $X$. For any such $E'$: $E'\subseteq X\subseteq X^{\max}$, so $E'$ is live, and $S\js E'\subseteq X$ by Lemma~\ref{lem:closure}(d).
+\end{proof}
+
+\begin{new}
+\begin{rem}[Origin of Lemmas~\ref{lem:req}--\ref{lem:inside}]
+Lemma~\ref{lem:req}(a) is~\cite[Lemma~8]{synergy_complementarity}, Lemma~\ref{lem:fundcomp} specializes~\cite[Lemmas~9 and~11]{synergy_complementarity}, and Lemma~\ref{lem:inside} is the completion step behind~\cite[Theorem~1]{synergy_complementarity}. What is new is their use: since Lemma~\ref{lem:inside} holds for every required species, the search may choose one freely.
+\end{rem}
+
+Hence, to reach the semi-organizations above $S$, it suffices to complete $S$ on one required species $s$ by each of its live minimal producers. The branching factor is $|\minprod(s)\cap\Live|$, and the search chooses the $s$ that minimizes it; if it is $0$, no semi-organization contains $S$, and if it is $1$, the completion is forced. By Lemma~\ref{lem:conn}, the seeds and all completions are connected, so the search never builds a disconnected set, and the connectivity required by Definition~\ref{defi:so} is maintained without being tested.
+\end{new}
+
+\paragraph{Closures along the hierarchy.} \nw{The hierarchy makes each closure incremental.}
+
+\begin{prop}[Incremental completion]
+\label{prop:incremental}
+Let $S$ be ERC-generated, $E'\in\Es$ and $T=S\js E'$.
+\begin{enumerate}
+\item[(a)] $\EX{T}$ is the smallest down-set $\boldsymbol{\mathcal D}$ of $\Es$ that contains $\EX{S}\cup\{E'\}$ and contains $\ERCs(r)$ for every reaction $r$ with $\supp(r)\subseteq\bigcup\boldsymbol{\mathcal D}$; and $T=\bigcup\EX{T}$.
+\item[(b)] Every $E\in\EX{T}\setminus\EX{S}$ is $\ERCs(r)$ for a reaction $r$ with $\supp(r)\subseteq T$ and $\supp(r)\cap(T\setminus S)\neq\emptyset$.
+\item[(c)] $\prods(T)=\prods(S)\cup\bigcup_{E\in\EX{T}\setminus\EX{S}}\prods(E)$ and $\reqs(T)=\bigl(\rho(S)\cup\bigcup_{E\in\EX{T}\setminus\EX{S}}\reqs(E)\bigr)\setminus\prods(T)$, where $\rho(S)=\bigcup_{E\in\EX{S}}\reqs(E)$.
+\end{enumerate}
+\end{prop}
+
+A state $S$ is therefore stored as its canonical generator $\EX{S}$ together with $S$, $\rho(S)$ and $\prods(S)$, so that \nw{$\reqs(S)=\rho(S)\setminus\prods(S)$ is obtained by a single set difference.} To compute a completion $S\js E'$, add $E'$ and $\down E'$ to $\EX{S}$, read off the hierarchy without any test; then, for each species $x$ that enters the set, test only the reactions whose support contains $x$ (part (b)), and add each ERC so obtained together with the ERCs below it. Each test is one inclusion $\supp(r)\subseteq T$, every ERC enters once, and the cost of a completion does not depend on $|\EX{S}|$. This is forward chaining on Horn clauses~\cite{dowling1984linear} in which the hierarchy supplies the ERCs below each new ERC \nw{without any further test}. Contrary to the expectation of~\cite[\S6.4]{synergy_complementarity}, this inheritance along the hierarchy lowers the cost of a completion.
+
+\begin{new}
+\paragraph{Exactness of the closure.} A reaction may need reactants from three or more ERCs, no two of which contain all of them: $r_{12}:a+p+s\to a+p+s+e$ in Section~\ref{sec:example} fires in $A\js P\js S$ but in none of $A\js P$, $A\js S$ and $P\js S$. A procedure that adds only the products of pairwise synergies, the cheapest to precompute, never fires $r_{12}$ and returns the non-closed set $A\cup P\cup S$ as a semi-organization. The closure of Proposition~\ref{prop:incremental} tests a reaction when its last missing reactant enters the set, whichever ERCs supplied the others. Such synergies occur in real networks, for instance in BIOMD0000000602.
+
+\paragraph{The search.} Algorithm~\ref{alg:search} computes $\Min(E)$ for all live ERCs $E\neq\Ej$, the \emph{seeds}, in one search. Its states are shared, in the sense that a state reached from several seeds is stored once and carries a \emph{label} $\mathbf L(S)$, the set of seeds whose search it belongs to. $\mathbf K$ is the set of semi-organizations found so far.
+
+\begin{algorithm}[!htb]
+\color{blue}
+\caption{Completion search for the minimal semi-organizations of the live ERCs}
+\label{alg:search}
+\begin{algorithmic}[1]
+\REQUIRE the live ERCs $\Live$, the sets $\minprod(s)\cap\Live$
+\ENSURE $\mathbf F_E=\Min(E)$ for every seed $E\in\boldsymbol\Sigma=\Live\setminus\{\Ej\}$
+\STATE $\mathbf Q\leftarrow\boldsymbol\Sigma$, each seed $E$ a state with $\mathbf L(E)=\{E\}$;\quad $\mathbf K\leftarrow\emptyset$;\quad $\mathbf F_E\leftarrow\emptyset$ for $E\in\boldsymbol\Sigma$
+\WHILE{$\mathbf Q\neq\emptyset$}
+  \STATE remove from $\mathbf Q$ a state $S$ with the fewest species
+  \STATE $\mathbf L(S)\leftarrow\mathbf L(S)\setminus\bigcup\{\EX{Y}:\ Y\in\mathbf K,\ Y\subsetneq S\}$ \hfill(pruning)
+  \IF{$\reqs(S)=\emptyset$}
+    \STATE $\mathbf K\leftarrow\mathbf K\cup\{S\}$;\quad $\mathbf F_E\leftarrow\mathbf F_E\cup\{S\}$ for every $E\in\mathbf L(S)$
+  \ELSIF{$\mathbf L(S)\neq\emptyset$}
+    \STATE choose $s\in\reqs(S)$ minimizing $|\minprod(s)\cap\Live|$ \hfill(complementarity)
+    \STATE $\mathbf C\leftarrow$ the $\subseteq$-minimal sets among $S\js E'$, $E'\in\minprod(s)\cap\Live$ \hfill(synergy: closure)
+    \FOR{each $T\in\mathbf C$}
+      \STATE if $T\notin\mathbf Q$, insert $T$ into $\mathbf Q$ with $\mathbf L(T)=\emptyset$; then $\mathbf L(T)\leftarrow\mathbf L(T)\cup\mathbf L(S)$
+    \ENDFOR
+  \ENDIF
+\ENDWHILE
+\end{algorithmic}
+\end{algorithm}
+
+Line~4 removes from the label every seed contained in a known semi-organization strictly inside $S$, whichever seed that semi-organization was found from, since no semi-organization reached from $S$ would then be minimal for it; sharing the states thus lets a semi-organization found from one seed prune the searches of all the others. Line~9 keeps only the $\subseteq$-minimal completions (\emph{sibling dominance}), and ties in line~3 are broken by a fixed order of the sets, which makes every run deterministic.
+
+\begin{thm}[Correctness]
+\label{thm:search}
+Algorithm~\ref{alg:search} terminates, removes every closed set from $\mathbf Q$ at most once, visits only connected states, and returns $\mathbf F_E=\Min(E)$ for every $E\in\boldsymbol\Sigma$.
+\end{thm}
+
+Once $\Min(E)$ is known for every seed, $\Irr$ follows from Corollary~\ref{cor:irr-from-min} and Lemma~\ref{lem:restrict}. The proof of Theorem~\ref{thm:search} is in Appendix~\ref{app:proofs}.
+\end{new}
+
+% -------------------------------------------------------------------------
+\subsection{From the irreducibles to all semi-organizations and organizations}
+\label{sec:all}
+
+\paragraph{Enumeration.} \nw{The members of $\Jn$, joins of irreducibles, can be listed without search.} For $\Af\subseteq\Irr$ let $\boldsymbol\varphi(\Af)=\{Z\in\Irr:\ Z\subseteq\bigvee\Af\}$, and for $X\in\nw{\Jn}$ let $\Irr(X)=\{Z\in\Irr:\ Z\subseteq X\}$.
+
+\begin{prop}[\nw{Joins} as closed sets of irreducibles]
+\label{prop:enum}
+$\boldsymbol\varphi$ is a closure operator on $\Irr$, and $\Af\mapsto\bigvee\Af$ and $X\mapsto\Irr(X)$ are mutually inverse, inclusion-preserving bijections between the $\boldsymbol\varphi$-closed subsets of $\Irr$ and \nw{$\Jn$}.
+\end{prop}
+
+\begin{cor}[Enumeration with polynomial delay]
+\label{cor:nextclosure}
+For a linear order $Z_1,\dots,Z_m$ of $\Irr$, Ganter's NextClosure algorithm~\cite{ganter2010two} applied to $\boldsymbol\varphi$ lists every \nw{member of $\Jn$} exactly once; between two consecutive outputs it evaluates $\boldsymbol\varphi$ at most $m$ times, each evaluation costing one closure and $m$ inclusion tests, and it stores only the current set.
+\end{cor}
+
+This is the classical representation of a finite lattice by the closed sets of its join-irreducible elements~\cite[Ch.~1]{ganter1999formal}. The total cost is proportional to \nw{$|\Jn|$}, which can be exponential in $m$\nw{. For instance,} if the irreducibles are pairwise disjoint outside $\Ej$ and all their joins are free, the $2^m$ subsets of $\Irr$ have distinct joins\nw{, and none of them except the irreducibles is a semi-organization. When only the semi-organizations are of interest, they can instead be generated from $\Fam$ by joining overlapping sets.}
+
+\begin{prop}[\nw{Semi-organizations from $\Fam$}]
+\label{prop:connected}
+Let $\boldsymbol{\mathcal C}$ be the smallest family that contains every member of $\Fam$ and contains $X\js Y$ whenever $X,Y\in\boldsymbol{\mathcal C}$ share a species outside $\Ej$. Then $\boldsymbol{\mathcal C}=\nw{\Sos}$.
+\end{prop}
+
+\nw{It should be noted that the irreducibles alone do not suffice as a starting point. In the example of Section~\ref{sec:example}, for instance,} the reducible member $B$ of $\Fam$ is needed, because the irreducibles whose join it is share no species.
+
+\begin{new}
+\paragraph{Organizations.} Self-maintenance is decided by solving one linear program per semi-organization. However, many of these programs can be avoided, because self-maintenance is inherited through joins that fire no new reaction. Since a reducible semi-organization need not be the join of two smaller ones (Remark~\ref{rem:families}), we state this property for families.
+
+\begin{defi}[Coupled and \decoupled{} joins]
+\label{defi:coupled}
+Let $\Af$ be a non-empty family of members of $\Jn$ whose join is free, and let $\Sh(\Af)$ be the set of species outside $\Ej$ that belong to at least two members of $\Af$. The join is \emph{coupled} if some member consumes a shared species, $\supp(A)\cap\Sh(\Af)\neq\emptyset$ for some $A\in\Af$, and \emph{\decoupled} otherwise, in particular if $\Sh(\Af)=\emptyset$.
+\end{defi}
+
+\begin{prop}[Organization status across joins]
+\label{prop:org}
+Let $\Af$ be a finite non-empty family of members of $\Jn$.
+\begin{enumerate}
+\item If $\bigvee\Af$ is free and every member of $\Af$ is self-maintaining, then $\bigvee\Af$ is self-maintaining.
+\item If $\bigvee\Af$ is \decoupled, then $\bigvee\Af$ is self-maintaining if and only if every member of $\Af$ is.
+\item If $\bigvee\Af$ is synergetic, neither implication holds in general.
+\end{enumerate}
+\end{prop}
+
+\begin{cor}[Organization status of components]
+\label{cor:orgcomp}
+A member of $\Jn$ is self-maintaining if and only if each of its components is.
+\end{cor}
+\begin{proof}
+Let $X\in\Jn$ have components $X_1,\dots,X_m$. If $m=0$, $X=\Ej$ is self-maintaining (Lemma~\ref{lem:inflow} in Appendix~\ref{app:proofs}). Otherwise $X=\bigvee\{X_1,\dots,X_m\}$ (Proposition~\ref{prop:join}(b)); the join is free, because every reaction of $\Rs_X$ lies in $\Rs_{\Ej}\subseteq\Rs_{X_1}$ or in some $\Rs_{X_i}$ (Lemma~\ref{lem:components}), and \decoupled, because components share no species outside $\Ej$. Apply Proposition~\ref{prop:org}(2).
+\end{proof}
+
+A self-maintaining closed set is semi-self-maintaining, so the reactive organizations of~\cite{seminal} are the members of $\Jn$ whose components are organizations. The converse of (1) fails for coupled joins, since a part that is not self-maintaining can be rescued when another part produces a shared species it consumes, a form of \emph{cooperation} (Section~\ref{sec:example}). As every reducible semi-organization is the join of the semi-organizations strictly inside it and $\Ej$ is self-maintaining, statuses can be assigned in order of size, and a linear program is needed only for the irreducibles and for the reducible semi-organizations $X$ for which no family of semi-organizations strictly inside $X$ with join $X$ is \decoupled, or free with organizations as members.
+\end{new}
+
+% -------------------------------------------------------------------------
+\subsection{A worked example}
+\label{sec:example}
+
+\nw{We illustrate the notions and the algorithm of this section with a small network, chosen so that each of the cases discussed above occurs.} The network of Table~\ref{tab:example} has 15 reactions. Its inflow closure is $\Ej=\{f\}$, which we omit from all sets below. Every statement in this section is reproduced by \texttt{analyze\_example.py}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+module & reactions & ERCs (requirement)\\
+\midrule
+inflow, autocatalysis & $r_1:\ \emptyset\to f$,\ \ $r_2:\ a+f\to 2a$,\ \ $r_3:\ a\to\emptyset$ & $A=\{a\}$ (P-ERC)\\
+decay & $r_4:\ m+a\to a$ & $M=\{a,m\}$ ($\{m\}$)\\
+$c/d$ exchange & $r_5:\ x+c\to x+d+a$ & $D_x=\{a,c,d,x\}$ ($\{c\}$)\\
+ & $r_6:\ d+z\to c+z$ & $D_z=\{c,d,z\}$ ($\{d\}$)\\
+ & $r_7:\ y\to c+y$ & $C=\{c,y\}$ (P-ERC)\\
+two cycles & $r_8:\ p\to q$,\ \ $r_9:\ q\to p+w$ & $P=\{p,q,w\}$ (P-ERC)\\
+ & $r_{10}:\ s\to t$,\ \ $r_{11}:\ t\to s+w$ & $S=\{s,t,w\}$ (P-ERC)\\
+bridge & $r_{12}:\ a+p+s\to a+p+s+e$ & $B=\{a,e,p,q,s,t,w\}$ (P-ERC)\\
+$v$-loop & $r_{13}:\ u+h\to v+h$,\ \ $r_{14}:\ 2v+h\to u+h$ & $H=\{h,u,v\}$ (P-ERC)\\
+ & $r_{15}:\ k\to k+v$ & $K=\{k,v\}$ (P-ERC)\\
+\bottomrule
+\end{tabular}
+\caption{Example network, grouped by module, with its ERCs other than $\Ej$.}
+\label{tab:example}
+\end{table}
+
+\paragraph{Live ERCs.} \nw{No ERC produces $m$, so the iteration of Proposition~\ref{prop:max} removes only $M$, and $X^{\max}$ contains every species except $m$. Its two components are the two maximal semi-organizations (Corollary~\ref{cor:max}) of Figure~\ref{fig:example}.}
+
+\begin{new}
+\paragraph{Search.} The seeds are the nine live ERCs other than $\Ej$. The required species of live ERCs are $c$, with $\minprod(c)=\{D_z,C\}$, and $d$, with $\minprod(d)=\{D_x\}$. The P-ERCs $A,C,P,S,B,H,K$ are semi-organizations from the start. The ERC $D_x$ requires $c$, and the search branches into the completions $X_z=D_x\js D_z=\{a,c,d,x,z\}$ and $X_y=D_x\js C=\{a,c,d,x,y\}$, both of which are semi-organizations; hence $\Min(D_x)=\{X_y,X_z\}$. The ERC $D_z$ requires $d$, which has a single minimal producer, so that the completion is forced and $\Min(D_z)=\{X_z\}$. Algorithm~\ref{alg:search} removes 11 states from the queue, namely the nine seeds, $X_y$ and $X_z$; the set $X_z$ is reached from two seeds and is stored as a single state (Figure~\ref{fig:search}). The overlap $X_y\cap X_z=D_x$ requires $c$, in agreement with Remark~\ref{rem:min}(iv). Altogether $\Fam=\{A,C,P,S,H,K,B,X_y,X_z\}$.
+\end{new}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  st/.style={draw,rounded corners,inner sep=3pt,align=center},
+  so/.style={draw,rounded corners,double,inner sep=3pt,align=center}]
+\node[st] (Dx) at (0,2.1) {$D_x=\{a,c,d,x\}$\\ requires $c$};
+\node[st] (Dz) at (5.2,2.1) {$D_z=\{c,d,z\}$\\ requires $d$};
+\node[so] (Xy) at (-1.6,0) {$X_y=D_x\js C$\\ $\mathbf L=\{D_x\}$};
+\node[so] (Xz) at (2.8,0) {$X_z=D_x\js D_z$\\ $\mathbf L=\{D_x,D_z\}$};
+\draw[->] (Dx) -- node[sloped,above] {$c$: $C$} (Xy);
+\draw[->] (Dx) -- node[sloped,above] {$c$: $D_z$} (Xz);
+\draw[->] (Dz) -- node[sloped,above] {$d$: $D_x$} (Xz);
+\node[so,align=left] at (9.3,1.05) {$A,C,P,S,B,H,K$:\\ P-ERCs, semi-organizations\\ at their first state};
+\end{tikzpicture}
+\caption{\nw{Algorithm~\ref{alg:search}} on the example. Each arrow is a completion, labelled by the required species and the minimal producer added; double frames mark semi-organizations. $X_z$ is reached from the seeds $D_x$ and $D_z$ and is one state, labelled by both.}
+\label{fig:search}
+\end{figure}
+
+\paragraph{Irreducibles.} $A,C,P,S,H,K$ are elementary. $X_z$ is irreducible \nw{but} not elementary, \nw{since} $(X_z)_*=A$ and \nw{its novelty} $\Nov(X_z)=\{D_x,D_z\}$ \nw{consists of} two ERCs\nw{,} each of which produces what the other requires. $X_y$ is irreducible with $(X_y)_*=A\js C=\{a,c,y\}$ and $\Nov(X_y)=\{D_x\}$\nw{; its lower join is a member of $\Jn$ with the two components $A$ and $C$, not a semi-organization.} The P-ERC $B=\ERCs(r_{12})$ is reducible, \nw{since} $B=A\js P\js S$ is a synergetic join \nw{in which} $r_{12}$ needs one reactant from each of three irreducibles, no two of which fire it (Proposition~\ref{prop:reducible}(2)). Hence $\Irr=\{A,C,P,S,H,K,X_y,X_z\}$. \nw{As in Proposition~\ref{prop:sep}, $X_z=D_x\cup D_z$ is irreducible but separable, and $B$, an ERC, is reducible but non-separable.}
+
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}[x=1.45cm,y=0.64cm,font=\small,
+  elem/.style={draw,rounded corners,fill=gray!30,inner sep=2.5pt},
+  irr/.style={draw,rounded corners,double,inner sep=2.5pt},
+  jn/.style={inner sep=2pt},
+  nonorg/.style={dashed}]
+\node[elem] (C) at (-0.2,0) {$C$};
+\node[elem] (A) at (0.9,0) {$A$};
+\node[elem] (P) at (2.4,0) {$P$};
+\node[elem] (S) at (3.4,0) {$S$};
+\node[elem,nonorg] (H) at (4.8,0) {$H$};
+\node[elem] (K) at (5.8,0) {$K$};
+\node[irr] (Xy) at (0.1,1.2) {$X_y$};
+\node[irr] (Xz) at (1.1,1.2) {$X_z$};
+\node[jn] (PS) at (2.9,1.2) {$P\js S$ \textit{(dec.)}};
+\node[jn] (HK) at (5.3,1.2) {$H\js K$ \textit{(coup.)}};
+\node[jn] (XX) at (0.75,2.4) {$X_y\js X_z$};
+\node[jn] (B) at (2.5,2.4) {$B$ \textit{(syn.)}};
+\node[jn] (BXy) at (0.1,3.6) {$B\js X_y$};
+\node[jn] (BXz) at (2.0,3.6) {$B\js X_z$};
+\node[jn] (T) at (1.1,4.8) {$B\js X_y\js X_z$};
+\foreach \u/\v in {C/Xy,A/Xy,A/Xz,A/B,P/PS,S/PS,PS/B,H/HK,K/HK,Xy/XX,Xz/XX,Xy/BXy,Xz/BXz,B/BXy,B/BXz,XX/T,BXy/T,BXz/T}
+  \draw (\u) -- (\v);
+\end{tikzpicture}
+\caption{The 15 semi-organizations of the example (Hasse diagram). Shaded: elementary; double frame: non-elementary irreducible; plain: reducible. Dashed: $H$, the only one that is not an organization.}
+\label{fig:example}
+\end{figure}
+
+\paragraph{Joins and organizations.} \nw{The 8 irreducibles generate the 112 members of $\Jn$; 15 of them are connected, the semi-organizations (Figure~\ref{fig:example}), and the other 97 are $\Ej$ and unions of semi-organizations with no species in common outside $\Ej$. All types of join occur.}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\item $P\js S$ is \decoupled, \nw{since the shared species $w$ is never consumed; accordingly, both parts and their join} are organizations, as Proposition~\ref{prop:org}(2) requires.
+\item $H\js K$ is coupled through $v$, which $r_{14}$ consumes. $H$ is not self-maintaining, \nw{since} fluxes $\alpha,\beta$ on $r_{13},r_{14}$ would need $\beta\geq\alpha$ (for $u$) and $\alpha\geq2\beta$ (for $v$). \nw{However,} $K$ supplies $v$, and $H\js K$ is an organization ($\alpha=\beta=\gamma$, with $\gamma$ on $r_{15}$)\nw{, which is an instance of cooperation}.
+\item $A\js(P\js S)=B$ is synergetic\nw{, since} it bridges two semi-organizations that share no species.
+\item $X_y\js X_z$, $B\js X_y$, $B\js X_z$ and $B\js X_y\js X_z$ are coupled joins of organizations, hence organizations by Proposition~\ref{prop:org}(1).
+\end{itemize}
+\nw{Linear programs are needed only for the 9 members of $\Fam$ and for $H\js K$.} Proposition~\ref{prop:connected} builds the semi-organizations from $\Fam$\nw{, and it needs $B$ for this purpose}, since $A$ shares no species with $P$ or $S$.
+
+% =========================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Implementation and data}
+\label{sec:impl}
+
+The algorithm is implemented in Python. Sets of species and of ERCs are bit vectors\nw{, and} the closure of Proposition~\ref{prop:incremental} uses an index from each species to the ERCs that have a reaction whose support contains it. All computations ran on one core of a laptop (Intel Core i7-1185G7, 3.0\,GHz, 32\,GB RAM, Windows 11, Python 3.14). Times are minima over three interleaved runs.
+% TODO (T): rerun the timings overnight on an idle machine and update the
+% numbers produced by corpus_scaling.py / scaling_analysis.py /
+% single_algorithm_outputs.py.
+
+\nw{We use three corpora: (i)~the \nBFBioAll{} networks with at most 80 reactions of our sample of BioModels~\cite{malik2020biomodels}, for correctness; (ii)~the \nCandNets{} networks with at least 300 reactions of our samples of BioModels and BiGG~\cite{king2016bigg}, genome-scale metabolic reconstructions, for scaling; and (iii)~a database of 1{,}000 random binary polymer networks, whose networks with at most 80 reactions also enter the correctness checks.}
+
+\nw{In the binary polymer model~\cite{kauffman1986autocatalytic,hordijk2004detecting}, the species are the binary strings of length 1 to $L$, the six strings of length at most 2 are food species with inflow reactions, and the reactions are ligations $A+B+c\to AB+c$ and the reverse cleavages, each ligation catalyzed by $1+k$ strings $c$ of length at least 3 other than $A$, $B$, $AB$ ($k$ Poisson with mean $\lambda$) and each cleavage by the catalysts of its ligation; since food species do not catalyze, $\Ej$ is the food set. A network with $T$ reactions has $\lceil (T-6)/1.5\rceil$ ligations drawn uniformly among those with $|AB|\leq L$, the other reactions being cleavages of drawn ligations. Per network, $T$ is drawn log-uniformly in $[20,5000]$, $\lambda$ uniformly in $[0,1]$ and the catalysis level $f$~\cite{hordijk2004detecting} uniformly in $[0.5,2]$, and $L$ is the smallest length with enough ligations and at least $(T-6)(1+\lambda)/f$ strings of length 3 to $L$.}
+
+\subsection{Correctness}
+\label{sec:results-correct}
+
+\emph{Brute-force reference.} The reference computes \nw{$\Jn$} from the reactions alone, without minimal producers, the ERC hierarchy or $X^{\max}$. Every \nw{member of $\Jn$} is the join of the ERCs it contains (Lemma~\ref{lem:ercs}(c),(f)), and a join $X$ of ERCs \nw{belongs to $\Jn$} if and only if $\prods(X)=X$ (Lemma~\ref{lem:fixed}). The reference lists every join of ERCs exactly once, by Close-by-One~\cite{kuznetsov1993fast} over the ERCs ordered by size, with incremental closures, and keeps the joins with $\prods(X)=X$\nw{; the semi-organizations are the connected ones among them}.
+
+\emph{Checks.} With a budget of 60\,s per network, the reference finishes on \nBFBioOk{} BioModels networks (up to \nBFBioMaxRxn{} reactions; \nBFBioNoErc{} of the \nBFBioAll{} have no ERC other than $\Ej$) and on \nBFBpmOk{} of the \nBFBpmAll{} binary polymer networks with at most 80 reactions (up to \nBFBpmMaxRxn{} reactions). It exceeds the budget on \nBFBioTimeout{} BioModels networks, from \nBFBioTimeoutMinRxn{} reactions on, and on \nBFBpmTimeout{} binary polymer networks, from \nBFBpmTimeoutMinRxn{} reactions on, after listing between $3\times10^5$ and $4.5\times10^6$ joins of ERCs. On each of the \nBFOk{} networks on which it finishes:
+\begin{new}
+(i)~for every ERC $E\neq\Ej$, Algorithm~\ref{alg:search} returns as $\Min(E)$ the $\subseteq$-minimal members of $\Jn$ that contain $E$; (ii)~$\Irr$, computed from $\Fam$ by Corollary~\ref{cor:irr-from-min}, is the set of join-irreducible members of $\Jn$ (on the \nBFBioIrrChecked{} BioModels and \nBFBpmIrrChecked{} binary polymer networks with $|\Jn|\leq5{,}000$, where the pairwise test is affordable); (iii)~NextClosure over $\Irr$ (Corollary~\ref{cor:nextclosure}) lists exactly $\Jn$; (iv)~the overlapping joins of Proposition~\ref{prop:connected} give exactly the connected members of $\Jn$, the semi-organizations; (v)~the organization status assigned by Proposition~\ref{prop:org} to the joins of two semi-organizations formed in (iv), with a linear program only where the proposition does not decide it, equals the status given by a linear program, for every semi-organization (on the \nBFBioLPnets{} BioModels and \nBFBpmLPnets{} binary polymer networks with at most 2{,}000 of them). For larger networks, the correctness of the algorithm rests on Theorem~\ref{thm:search}.
+\end{new}
+
+\begin{table}[h]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\input{tab_bruteforce.tex}
+\caption{Correctness corpus, networks on which the brute-force reference finishes, by source and number of reactions: number of networks; total numbers of \nw{members of $\Jn$ other than $\Ej$ (joins), of semi-organizations, and of irreducible and elementary semi-organizations; largest number of states removed from the queue by Algorithm~\ref{alg:search} on a network.}}
+\label{tab:results}
+\end{table}
+
+\emph{Size of the basis.} On the BioModels networks, \nBFBioIrr{} irreducibles generate \nBFBioSos{} \nw{members of $\Jn$, \nBFBioConn{} of them semi-organizations}; on the binary polymer networks, \nBFBpmIrr{} irreducibles generate \nBFBpmSos{}, \nBFBpmConn{} of them \nw{semi-organizations} (Table~\ref{tab:results}). A BioModels network with at most 80 reactions has up to \nBFBioMaxSos{} \nw{members of $\Jn$}. Non-elementary irreducibles occur in \nBFBioIrrGtElem{} BioModels and \nBFBpmIrrGtElem{} binary polymer networks, \nw{which shows that the elementary semi-organizations do not, in general, generate $\Sos$.} Cooperation, a coupled join of two members of $\Fam$ that is an organization although a part is not, occurs \nBFBioCoop{} times in the BioModels and \nBFBpmCoop{} times in the binary polymer networks of check~(v). A \decoupled{} join of two organizations of $\Fam$ occurs \nBFBpmDecOrg{} times in the binary polymer networks and never in the BioModels networks.
+
+
+\subsection{Genome-scale metabolic networks}
+\label{sec:results-large}
+
+\begin{new}
+\emph{Corpus.} Each network of corpus~(ii) is processed in a separate process with a limit of 3{,}600\,s for the whole computation: the ERCs and their hierarchy, the fundamental synergies and complementarities (for descriptive statistics), $X^{\max}$, and repeated timed runs of the search. One network, iLB1027\_lipid (\nLipidRxn{} reactions, \nLipidLive{} live ERCs), exceeds the limit. Run once outside the batch, Algorithm~\ref{alg:search} finishes on it in \nLipidErc{}\,s (\nLipidStErc{} states, $|\Fam|=\nLipidFam$), after \nLipidPre{}\,s of preprocessing. It has the most live ERCs and the largest $|\Fam|$ of the corpus, and it is not included in the statistics below. A further network has only 6 live ERCs, too few for the binned statistics, and we report the remaining \nLargeNets{} networks, all of which have at least 128 live ERCs; \nLargeOverK{} of them have more than 1{,}500 reactions.
+
+\emph{Size.} We measure the size of a network by $n_{\mathrm{live}}=|\Live\setminus\{\Ej\}|$, the number of seeds of the search. This measure is more appropriate than the number of reactions, because dead ERCs belong to no semi-organization and the search takes its seeds and completions from $\Live$. Networks are grouped in bins of $n_{\mathrm{live}}$ (128--255, 256--511, 512--1023, 1024--2047, 2048 or more), every quantity is reported per bin as a median with interquartile range, and every power law is fitted twice, on all networks and on the five bin medians. The bin 1024--2047 contains \nBinEcoli{} networks, most of them reconstructions of strains of \textit{Escherichia coli} and \textit{Shigella}; fitting on the bin medians prevents this group from determining the exponents.
+\end{new}
+
+\begin{table}[h]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\input{tab_scaling_single.tex}
+\caption{\nw{Genome-scale metabolic networks by number of live ERCs ($\Ej$ excluded): number of networks, and medians of the number of reactions, of $|\Irr|$, of $|\Fam|$, of the number of states removed from the queue, and of the time of Algorithm~\ref{alg:search}.}}
+\label{tab:scaling}
+\end{table}
+
+\begin{new}
+\emph{Time.} Algorithm~\ref{alg:search} finishes on every network, in at most \nTSearchMax{}\,s (Table~\ref{tab:scaling}, Figure~\ref{fig:scaling}). In most networks, moreover, the search is the smaller part of the computation. Computing the ERCs takes a median of \nTErcMedian{}\,s and up to \nTErcMax{}\,s, and the search takes a median of \nShareErcMedian{} (at most \nShareErcMax) of the time of the ERCs and the search together. The algorithm computes no synergies, since they are applied by the closure; computing the fundamental synergies of~\cite{synergy_complementarity}, as our pipeline does for descriptive purposes, takes a median of \nTSynMedian{}\,s and up to \nTSynMax{}\,s on these networks.
+
+\emph{The network with the most reactions.} \nLargeBiggest{} (\nLargeBiggestRxn{} reactions, \nLargeBiggestSp{} species) has \nBigInflow{} inflow reactions and an inflow closure of \nBigEzero{} species. Its \nBigInEzero{} reactions with $\supp(r)\subseteq\Ej$ all have the ERC $\Ej$, and the remaining \nBigOutEzero{} form only \nLargeBiggestLive{} ERCs, all live, in \nBigLevels{} levels; the algorithm takes \nLargeBiggestErc{}\,s and returns \nLargeBiggestIrr{} irreducibles. Hence the number of reactions says little about the size of the search, which ranges over the live ERCs other than $\Ej$, up to \nLargeMaxLive{} in the corpus (\nMostLiveNet).
+\end{new}
+
+
+
+\emph{Growth.} The fitted exponents of $n_{\mathrm{live}}$, on all networks and on the bin medians respectively, are \nFitIrrAll{} and \nFitIrrBins{} for $|\Irr|$; \nFitGensAll{} and \nFitGensBins{} for $|\Fam|$; \nw{\nFitStErcAll{} and \nFitStErcBins{} for the number of states; and \nFitTErcAll{} and \nFitTErcBins{} for the time} (Figure~\ref{fig:scaling}). The median of $|\Irr|/n_{\mathrm{live}}$ lies between \nIrrPerLiveBinMin{} and \nIrrPerLiveBinMax{} in every bin, and reaches \nIrrPerLiveMax{} on single networks. The time grows faster than the number of states because the cost of a state grows with the network: a state carries bit vectors over the species and the ERCs, and the pruning of line~4 of Algorithm~\ref{alg:search} scans the known semi-organizations that contain each seed of the label. \nw{It should be noted that these exponents describe the networks measured and are not bounds,} since the number of states can grow exponentially in the worst case.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.49\textwidth]{figures/scaling_time_single.png}\hfill
+\includegraphics[width=0.49\textwidth]{figures/scaling_basis.png}
+\caption{Genome-scale metabolic networks, against the number of live ERCs ($\Ej$ excluded), log-log: \nw{(left) time of Algorithm~\ref{alg:search}; (right)} $|\Irr|$ and $|\Fam|$, with power laws fitted on the bin medians (dashed). Points per network, and bin medians with interquartile ranges.}
+\label{fig:scaling}
+\end{figure}
+
+\subsection{Comparison with the constructive algorithm}
+\label{sec:results-centler}
+
+\begin{new}
+\emph{Rationale of the constructive algorithm.} The algorithm of~\cite{centler2008computing} starts from $\Ej$ and takes the semi-organizations found in increasing order of size. To each it adds a species (for the connected variant, the missing reactants of a reaction that involves it) and closes; while the closure consumes a species that it does not produce, it adds the reactants of a reaction producing that species, in every combination. Every closed semi-self-maintaining set is reached in this way. All organizations are then obtained from a basis, the connected semi-organizations of the network and of the network without its inflow reactions, by testing the unions of its members~\cite[Supplementary Material]{centler2008computing}.
+
+\emph{Critique.} The basis plays the role of $\Irr$, and three features of its construction make it expensive; each is avoided by computing $\Irr$. (i)~The basis is obtained by listing every connected semi-organization, a family that can be exponentially larger than $\Irr$ (in the network of~\cite[Supplementary Material, Section~2]{centler2008computing} with the reactions $s_i+s_j\to 2s_i+2s_j$ for $i,j=1,\dots,n$, each of the $2^n-1$ non-empty sets of species is a connected semi-organization, and the $n$ single species are the irreducibles), whereas Algorithm~\ref{alg:search} lists only minimal semi-organizations of ERCs, which suffice by Proposition~\ref{prop:novel-min}. (ii)~The basis is not minimal: it contains joins of its own members, as noted in~\cite{centler2008computing}, and, since a set on which no reaction fires is closed and semi-self-maintaining, sets that are not reactive; $\Irr$ is the smallest family that generates $\Jn$ by joins (Theorem~\ref{thm:basis}). (iii)~The input species are taken to be connected to each other, so that, in the presence of inflow, sets whose parts are linked only through $\Ej$ count as connected and are listed; with connectivity taken outside $\Ej$ (Definition~\ref{defi:so}), such sets are free joins of their components and are never constructed.
+
+\emph{Measurement.} We reimplemented the algorithm and its supplementary procedures on the bit vectors of Section~\ref{sec:impl}, with our closure and our convention for consumed and produced species. The reimplementation lists exactly $\Jn$ on the \nCentValAll{} correctness networks checked, and on the central metabolism of \textit{E.~coli} of~\cite{centler2008computing} it returns the \nCentTabOrgs{} organizations, \nCentTabOrgsConn{} of them connected, reported there. With a budget of 300\,s (Table~\ref{tab:centler}), neither its connected semi-organizations nor its basis is obtained on the two genome-scale reconstructions, whereas $\Irr$ is obtained in at most \nCentBigTOursMax{}\,s, of which the search takes at most \nCentBigTSearchMax{}\,s. On e\_coli\_core the basis is obtained and has \nCentCoreBasis{} sets, against \nCentCoreIrr{} irreducibles, all of which it contains. Only on the small central metabolism network are the connected semi-organizations obtained faster than $\Irr$; the basis, which also requires those of the network without inflow, is not obtained there either.
+\end{new}
+
+\begin{table}[h]
+\centering\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\input{tab_centler.tex}
+\caption{\nw{\textit{E.~coli} networks, budget 300\,s per computation: time from the reactions to $\Irr$ and $|\Irr|$; time to the connected semi-organizations and to the basis of~\cite{centler2008computing} (reimplemented), and their numbers; $>300$\,s: not completed. Live ERCs exclude $\Ej$; times below 1\,s are minima over three runs.}}
+\label{tab:centler}
+\end{table}
+
+\subsection{Binary polymer networks}
+\label{sec:results-bpm}
+
+The binary polymer networks test the algorithm on networks whose structure differs from that of metabolic networks. The networks of corpus~\nw{(iii)} were processed in increasing order of the number of reactions, with a budget of 1\,s per reaction for \nw{the search}, \nw{until the search had exceeded its budget (a \emph{search timeout}) on 20 consecutive networks.} \nBpmRun{} networks were run, with up to \nBpmRunMaxRxn{} reactions. \nw{The search finishes on \nBpmOk{} of them,} with up to \nBpmOkMaxRxn{} reactions and \nBpmOkMaxLive{} live ERCs; the other \nBpmSearchTO{} are search timeouts.\footnote{\nw{\nBpmWall{} networks exceeded the limit on the whole computation in the batch run; rerun alone, \nBpmWallRerunOkPlain{} finish, \nBpmWallRerunOkIdx{} more finish with lower joins computed by Lemma~\ref{lem:restrict}, and \nBpmWallRerunSearchTO{} are search timeouts.}} Of the networks with at most 400 reactions, \nBpmFinUptoFour{} finish. Above 400 reactions, completion depends on the \emph{realized catalysis level} $\hat f$, the number of pairs $(r,c)$ with $c$ a catalyst of $r$\nw{,} divided by the number of strings of length 3 to $L$: of the networks with $\hat f\leq\nBpmFLow$ and at most 1{,}200 reactions, \nBpmLowFFinUpto{} finish, and of those with $\hat f>\nBpmFHigh$ and more than 800 reactions, \nBpmHighFFinAbove.
+
+\emph{\nw{Cost of the search.}} \nw{On these networks the cost of the search is governed by the size of its output.} On the finished networks with $|\Fam|\geq100$, the number of states removed from the queue by \nw{the search} grows with exponent \nBpmFitStFam{} in $|\Fam|$ ($R^2=\nBpmFitStFamR$), with a median of \nBpmStPerFamOk{} states per member of $\Fam$; on the search timeouts, the median number of states per minimal semi-organization found is \nBpmStPerFamTO. When their budget ran out, the search timeouts had found between \nBpmTOFoundMin{} and \nBpmTOFoundMax{} minimal semi-organizations, and \nBpmTOOverMaxFam{} of the \nBpmSearchTO{} had found more than the largest $|\Fam|$ of a finished network, \nBpmOkMaxFam. Which networks time out is predicted before the search by the branching factor of the completions, the mean number of live minimal producers per required species (area under the ROC curve \nBpmAucMinprod{} on the networks with more than \nBpmClsSplit{} reactions).
+
+\emph{Structure.} Over the \nCmpMetNets{} metabolic networks and the \nCmpBpmNets{} binary polymer networks with at least 128 live ERCs that finished or timed out, the median number of levels of the live hierarchy \nw{(the number of ERCs in a longest chain of live ERCs)} is \nCmpMetLevels{} against \nCmpBpmLevels, and the median of the mean number of live minimal producers per required species is \nCmpMetMinprod{} against \nCmpBpmMinprod. On the \nCmpBpmOkNets{} finished binary polymer networks among them, the median of the mean of $|\Min(E)|$ is \nCmpBpmMinSize, against \nCmpMetMinSize. In the metabolic networks the ERCs are nested in a deep hierarchy and most required species have one or two minimal producers, so most completions are forced; in the binary polymer networks the hierarchy is flat and the completions branch. Correspondingly, $|\Fam|$ grows with exponent \nBpmFitGensBins{} in $n_{\mathrm{live}}$ on the bin medians of the finished binary polymer networks, against \nCmpMetFitGensBins{} for the metabolic networks (Figure~\ref{fig:bpm}). \nw{This exponent underestimates the growth, because from 512 live ERCs on the finished networks are a minority of their bin and are those with the smallest $\Fam$.} Counting, for a search timeout, the minimal semi-organizations found as its $|\Fam|$ gives a lower bound of the bin medians over all networks, which grows with exponent \nBpmFitGensLBBins. Almost every member of $\Fam$ is irreducible (median of $|\Irr|/|\Fam|$: \nBpmIrrOverFam).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.52\textwidth]{figures/bpm_vs_metabolic.png}
+\caption{$|\Fam|$ against the number of live ERCs ($\Ej$ excluded), log-log, for the metabolic networks of Section~\ref{sec:results-large} and the binary polymer networks: points per network, bin medians with interquartile ranges, and power laws fitted on the bin medians (dashed). For the binary polymer search timeouts, the number of minimal semi-organizations found when the budget ran out, and the lower bound of the bin medians obtained with it.}
+\label{fig:bpm}
+\end{figure}
+
+These observations agree with what is known of autocatalytic sets in the binary polymer model, where the catalysts of each reaction are drawn at random: the irreducible RAF sets contained in a RAF set can be very numerous and overlap heavily~\cite{hordijk2015algorithms}, and their number can grow exponentially with the size of the network~\cite{steel2019autocatalytic}. Metabolic networks, in contrast, are organized around few highly connected metabolites~\cite{jeong2000large}.
+
+% =========================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{\nw{Irreducible semi-organizations and their joins.}} \nw{The combinatorial explosion of COT lies in the joins of semi-organizations rather than in their basis.} On the networks of up to 80 reactions, a few thousand irreducibles generate millions of \nw{joins}. On genome-scale metabolic networks, \nw{in contrast,} the irreducibles number in the hundreds, grow sublinearly with the number of live ERCs, and are computed by a search that \nw{accounts for} a median of \nShareErcMedian{} of the computation. \nw{Once the basis is computed, the remaining difficulty is to characterize, count or query the lattice without listing it; the irreducibles with the types of their joins (Section~\ref{sec:all}) provide such a description, and the linear programs it requires are few.} \nw{The constructive algorithm of~\cite{centler2008computing} meets this explosion already in its basis, which it obtains by listing every connected semi-organization; computing the irreducibles directly avoids it (Section~\ref{sec:results-centler}).}
+
+\begin{new}
+\paragraph{Relation to~\cite{synergy_complementarity}.} \nw{The algorithm makes~\cite[Theorem~1]{synergy_complementarity} constructive. Between semi-organizations $X\subsetneq X'$ with none strictly between them, every connected ERC-generated set requires a species, and by Lemmas~\ref{lem:inside}, \ref{lem:conn} and~\ref{lem:fundcomp} it is completed inside $X'$, through connected sets, by complementary fundamental extensions~\cite[Def.~29(2)]{synergy_complementarity} until $X'$ is reached. The ERCs added need not belong to a given irreducible generator of $X'$, so~\cite[Lemma~13]{synergy_complementarity}, which takes them from such a generator, does not hold as stated (Example~\ref{ex:lemma13} in Appendix~\ref{app:proofs}).} Of the conjectures of~\cite[\S6.4]{synergy_complementarity}, the algorithm realizes the one on extensions from each ERC for the irreducibles, which it reaches from each of their novel ERCs; it fails for reducible semi-organizations such as $P\js S$ in Section~\ref{sec:example}, which is reached by no fundamental extension but, being a join of irreducibles, needs no search.
+\end{new}
+
+\paragraph{Hardness.} Deciding whether a non-trivial organization exists is NP-hard~\cite{centler2008computing}, by a reduction that uses no property of biochemical networks, and so is finding a smallest set of species that generates a given closed set: every finite set of implications is the closure system of a reaction network, and this problem contains that of finding a smallest key of a set of functional dependencies~\cite{lucchesi1978candidate}. \nw{We avoid both, since the output is the set of irreducibles rather than minimum generators, and self-maintenance is tested only where Proposition~\ref{prop:org} does not decide it. The number of states can still grow exponentially; on the binary polymer networks, where the cost of the search is proportional to its output, the difficulty lies in the basis itself, which grows quadratically.} The structural properties that distinguish the metabolic networks, a deep ERC hierarchy and few minimal producers per required species, are candidates for a parameter that bounds the number of states; stating such a parameter, and proving the search fixed-parameter tractable in it, is the main open problem this work leaves.
+
+\paragraph{Decoupled joins and currency metabolites.} A \decoupled{} join adds nothing to its parts (Proposition~\ref{prop:org}(2)), \nw{and such joins arise only when semi-organizations are joined because they share a species (Proposition~\ref{prop:connected}), never in completions.} Currency metabolites such as ATP, NADH, water and protons, \nw{produced by many reactions and required by few, follow this pattern. \Decoupled{} joins are \nBFBioDecFrac{} of the joins formed by Proposition~\ref{prop:connected} in the BioModels networks of the correctness corpus (\nBFBioJDec{} \decoupled, \nBFBioJCoup{} coupled, \nBFBioJSyn{} synergetic), and \nBFBpmDecFrac{} in the binary polymer networks.}
+
+\paragraph{Limitations and further work.} \nw{Our timings were obtained with a single-core Python implementation on a laptop, and they are dominated by the computation of the ERCs rather than by the search; hence a faster ERC computation, sharing closures along the hierarchy, is the next engineering step.} \nw{Moreover, three structural questions remain open. First, whether} the lattice factorizes into blocks of irreducibles interacting only through free joins\nw{, a lattice form of the separability of~\cite{veloz2019existence}}, so that it can be counted rather than listed. \nw{Second,} how synergetic joins of three or more irreducibles, such as $B=A\js P\js S$, can be anticipated rather than recognized after the fact. \nw{Third,} how the branching factor of the search relates to the structure of the minimal semi-organizations it explores, whose pairwise overlaps are never semi-self-maintaining (Remark~\nw{\ref{rem:min}}(iv)).
+
+\begin{new}
+\paragraph{Conclusion.} We have shown that the irreducible semi-organizations, the join-irreducible elements of the lattice of joins of semi-organizations, are minimal semi-organizations of ERCs, and that they can be computed exactly, by a search driven by complementarity alone, on all \nCandNets{} genome-scale metabolic networks of our sample. We hope that this work contributes to making Chemical Organization Theory a practical tool for the structural analysis of large biological networks.
+\end{new}
+
+{\small
+\bibliographystyle{plain}
+\bibliography{references}}
+
+% =========================================================================
+\appendix
+
+\section{Proofs}
+\label{app:proofs}
+
+\nw{This appendix contains the proofs omitted from the main text, in the order in which the results appear, together with the auxiliary Lemmas~\ref{lem:paths} and~\ref{lem:inflow} and the counterexample to~\cite[Lemma~13]{synergy_complementarity}.}
+
+\begin{proof}[Proof of Lemma~\ref{lem:closure}]
+(a) Let $Z$ be the intersection of closed sets $X_i$. If $r\in\Rs_Z$, then $\supp(r)\subseteq X_i$ for every $i$, so $\prods(r)\subseteq X_i$ for every $i$, and $\prods(r)\subseteq Z$. As $\Ms$ is closed, the intersection of all closed supersets of $X$ is the smallest one. If $X\subseteq Y$, $\clos(Y)$ is a closed superset of $X$.
+(b) Let $W=\clos(X)$ and $T=X\cup\prods(W)$. Then $T\subseteq W$, so $\prods(T)\subseteq\prods(W)\subseteq T$: $T$ is a closed superset of $X$, and $W\subseteq T$.
+(c) For closed $X$, $\Ej=\clos(\emptyset)\subseteq\clos(X)=X$ by (a), and (b) with $X=\emptyset$ gives $\Ej=\prods(\Ej)$.
+(d) The first two claims follow from (a). For the third, let $W=\bigvee(\Af_1\cup\dots\cup\Af_n)$: every $\bigvee\Af_i\subseteq W$, so the left-hand side is contained in $W$, and it is a closed set containing every member of every $\Af_i$, so it contains $W$. The last claim is the definition of $\Ej$.
+\end{proof}
+
+\begin{proof}[\nw{Proof of the remark before Lemma~\ref{lem:fixed}}]
+Let $X$ be closed with $\reqs(X)=\emptyset$, and $Y=\clos(\supp(X))$. Then $Y\subseteq X$, so $\Rs_Y\subseteq\Rs_X$; and every $r\in\Rs_X$ has $\supp(r)\subseteq\supp(X)\subseteq Y$, so $\Rs_Y=\Rs_X$ and $\prods(Y)=\prods(X)\supseteq\supp(X)$. By Lemma~\ref{lem:closure}(b), $Y=\supp(X)\cup\prods(Y)=\prods(Y)$, so $Y\in\nw{\Jn}$. A species of $X\setminus Y$ is in neither $\supp(X)$ nor $\prods(X)=Y$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:ercs}]
+(a) $\supp(r)\subseteq X$ and $X$ is closed, so $\clos(\supp(r))\subseteq X$; and $r\in\Rs_{\ERCs(r)}$, so $\prods(r)\subseteq\prods(\ERCs(r))$. If $\ERCs(r)\subseteq X$ then $\supp(r)\subseteq X$; the converse was just shown. If $E'\subseteq E\in\EX{X}$, then $E'\subseteq X$.
+(b) The first claim is Lemma~\ref{lem:closure}(b) for $\supp(r)$; then $\supp(E)\subseteq E=\supp(r)\cup\prods(E)$ gives $\reqs(E)\subseteq\supp(r)$.
+(c) By Lemma~\ref{lem:fixed} and (a), $X=\prods(X)=\bigcup_{r\in\Rs_X}\prods(r)\subseteq\bigcup_{r\in\Rs_X}\ERCs(r)\subseteq\bigcup\EX{X}\subseteq X$.
+(d) Let $W=\bigvee\mathbf G$. By Lemma~\ref{lem:closure}(b), $W=\bigcup\mathbf G\cup\prods(W)$. For $E=\ERCs(r)\in\mathbf G$, (b) gives $E=\supp(r)\cup\prods(E)\subseteq\supp(W)\cup\prods(W)$, since $r\in\Rs_E\subseteq\Rs_W$. So $W$ is reactive. If $\reqs(W)=\emptyset$, then $W\subseteq\prods(W)\subseteq W$; apply Lemma~\ref{lem:fixed}. \nw{A P-ERC other than $\Ej$ is moreover connected (Lemma~\ref{lem:conn}(a)).}
+(e) $\Rs_X\subseteq\Rs_Y$ whenever $X\subseteq Y$.
+(f) Every $r\in\Rs_X$ satisfies $\ERCs(r)\in\EX{X}$ and $\prods(r)\subseteq\prods(\ERCs(r))$ by (a), and every $E\in\EX{X}$ satisfies $\prods(E)\subseteq\prods(X)$ by (e); this gives the first equality. If $s\in\supp(X)\setminus\prods(X)$, then $s\in\supp(r)$ for some $r\in\Rs_X$, and $E=\ERCs(r)\in\EX{X}$ has $s\in\supp(E)$ and $s\notin\prods(E)\subseteq\prods(X)$, so $s\in\reqs(E)$; conversely $\reqs(E)\subseteq\supp(E)\subseteq\supp(X)$ for $E\in\EX{X}$. Finally, if $X=\bigvee\mathbf G$, then $\mathbf G\subseteq\EX{X}$ and, by Lemma~\ref{lem:closure}(b) and the first equality, $X=\bigcup\mathbf G\cup\prods(X)\subseteq\bigcup\EX{X}\subseteq X$; so $X=\bigcup\EX{X}\subseteq\bigvee\EX{X}\subseteq X$, and every generator of $X$ consists of ERCs contained in $X$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:max}]
+Let $U=\bigcup\Es_\infty$ and $P=\bigcup_{E'\in\Es_\infty}\prods(E')$. Since $\Es_\infty$ is stationary, $\reqs(E)\subseteq P$ for every $E\in\Es_\infty$.
+
+\emph{$U=P$.} $P\subseteq U$ because ERCs are closed. Conversely let $s\in E=\ERCs(r)\in\Es_\infty$. By Lemma~\ref{lem:ercs}(b), either $s\in\prods(E)\subseteq P$, or $s\in\supp(r)\setminus\prods(E)\subseteq\reqs(E)\subseteq P$.
+
+\emph{If $\supp(r)\subseteq U$, then $\ERCs(r)\in\Es_\infty$.} Let $E=\ERCs(r)$. $\reqs(E)\subseteq\supp(r)\subseteq U=P\subseteq\bigcup_{E'\in\Es_k}\prods(E')$ for every $k$, because $\Es_\infty\subseteq\Es_k$. As $E\in\Es_0$, induction on $k$ gives $E\in\Es_k$ for every $k$.
+
+\emph{$U\in\nw{\Jn}$.} If $r\in\Rs_U$, then $\ERCs(r)\in\Es_\infty$, so $\prods(r)\subseteq\ERCs(r)\subseteq U$: $\prods(U)\subseteq U$. Conversely $U=P$, and $\prods(E')\subseteq\prods(U)$ for $E'\in\Es_\infty$; so $U\subseteq\prods(U)$, and $U\in\nw{\Jn}$ by Lemma~\ref{lem:fixed}.
+
+\emph{Every ERC contained in a \nw{member $X$ of $\Jn$} belongs to $\Es_\infty$.} By induction on $k$, every ERC $E\subseteq X$ belongs to $\Es_k$: if this holds for $k$, then $\reqs(E)\subseteq X=\prods(X)=\bigcup_{r\in\Rs_X}\prods(r)\subseteq\bigcup_{r\in\Rs_X}\prods(\ERCs(r))$ by Lemmas~\ref{lem:fixed} and~\ref{lem:ercs}(a), and every $\ERCs(r)$ with $r\in\Rs_X$ is contained in $X$, hence in $\Es_k$; so $E\in\Es_{k+1}$.
+
+\emph{Conclusion.} Every $X\in\nw{\Jn}$ satisfies $X=\bigcup\EX{X}\subseteq U$ (Lemma~\ref{lem:ercs}(c)), and $U\in\nw{\Jn}$, so $U=X^{\max}$. Every ERC contained in $X^{\max}$ belongs to $\Es_\infty$, and every member of $\Es_\infty$ is contained in $U$; so $\Es_\infty=\Live$.
+\end{proof}
+
+\paragraph{Closure paths and connectivity.} \nw{The following lemma, which is used in the proofs of Lemmas~\ref{lem:components} and~\ref{lem:conn}, shows that every species of a closure is linked, through reactions of the closure, to the set that generates it.}
+
+\begin{lemA}[Closure paths]
+\label{lem:paths}
+Let $Y\subseteq\Ms$ and $W=\clos(Y)$. Every vertex of $\Gamma_W$ is joined in $\Gamma_W$ by a path to a species of $Y\setminus\Ej$.
+\end{lemA}
+\begin{proof}
+Let $Y_0=Y$ and $Y_{k+1}=Y_k\cup\prods(Y_k)$. By induction $Y_k\subseteq W$, since $\prods(Y_k)\subseteq\prods(W)\subseteq W$; the sequence increases in the finite set $\Ms$, so it becomes constant at a closed set containing $Y$, which is $W$. We induct on the least $k$ with $x\in Y_k$, for a vertex $x$. If $k=0$, $x\in Y\setminus\Ej$. If $k>0$, then $x\in\prods(r)$ for some $r$ with $\supp(r)\subseteq Y_{k-1}$. If $\supp(r)\subseteq\Ej$, then $x\in\prods(r)\subseteq\Ej$, which is false; so $r$ has a reactant $y\in Y_{k-1}\setminus\Ej$. As $r\in\Rs_W$, $x$ and $y$ are equal or adjacent in $\Gamma_W$, and $y$ is joined to $Y\setminus\Ej$ by induction.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:conn}]
+(a) Let $E=\ERCs(r)$. $E$ is reactive (Lemma~\ref{lem:ercs}(d)). If $\supp(r)\subseteq\Ej$, then $E=\Ej$ by Lemma~\ref{lem:closure}(a),(c). So $\supp(r)\setminus\Ej\neq\emptyset$; its species are pairwise adjacent in $\Gamma_E$, as $r\in\Rs_E$, and by Lemma~\ref{lem:paths} with $Y=\supp(r)$ every vertex of $\Gamma_E$ is joined to one of them.
+(b) \nw{$X\js Y=X\cup Y\cup\prods(X\js Y)$ is reactive, as $X$ and $Y$ are and $\Rs_X,\Rs_Y\subseteq\Rs_{X\js Y}$.} $\Gamma_X$ and $\Gamma_Y$ are subgraphs of $\Gamma_{X\js Y}$, because $\Rs_X,\Rs_Y\subseteq\Rs_{X\js Y}$; they are connected and share a vertex. By Lemma~\ref{lem:paths} with $Y_0=X\cup Y$, every vertex of $\Gamma_{X\js Y}$ is joined to one of theirs.
+(c) $s\in\supp(S)\subseteq S$ and $s\in\prods(E')\subseteq E'$, and $s\notin\Ej$, because $\Ej=\prods(\Ej)\subseteq\prods(S)$ and $s\notin\prods(S)$. So $E'\neq\Ej$ is connected by (a), and (b) applies.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:components}]
+Let $r\in\Rs_X$. All species of $r$ lie in $X$, since $X$ is closed, and those outside $\Ej$ are pairwise adjacent in $\Gamma_X$, so they lie in one connected component. If $\supp(r)\subseteq\Ej$, then $\prods(r)\subseteq\Ej$. Otherwise $r$ has a reactant in exactly one connected component $C$, and all its species lie in $C\cup\Ej$. Let $X_i=C\cup\Ej$. Then $\Rs_{X_i}$ consists of $\Rs_{\Ej}$ and the reactions of $\Rs_X$ with a reactant in $C$, whose products lie in $X_i$: $\prods(X_i)\subseteq X_i$. Conversely $\Ej=\prods(\Ej)\subseteq\prods(X_i)$, and every $s\in C$ belongs to $X=\prods(X)$, so $s\in\prods(r)$ for some $r\in\Rs_X$; $s\notin\Ej$ forces $\supp(r)\not\subseteq\Ej$, so $r$ has a reactant in the component of $s$, which is $C$, and $r\in\Rs_{X_i}$. Hence $\prods(X_i)=X_i$, and $X_i\in\nw{\Jn}$. The reactions of $\Rs_{X_i}$ are those of $\Rs_X$ whose species lie in $C\cup\Ej$, so $\Gamma_{X_i}$ is the component $C$, and $X_i$ is connected\nw{, hence a semi-organization. The vertices of $\Gamma_X$ are partitioned by the components, so $X=\Ej\cup X_1\cup\dots\cup X_m$ and distinct components share no species outside $\Ej$; and $X$ is connected exactly when $m=1$.} The other claims are immediate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:basis}]
+(a) For $X\in\nw{\Jn}$ let $\Irr(X)=\{Z\in\Irr:\ Z\subseteq X\}$. We prove $X=\bigvee\Irr(X)$ by induction on $|X|$. $\bigvee\Irr(X)\subseteq X$ by Lemma~\ref{lem:closure}(d). If $X$ is irreducible, $X\in\Irr(X)$. \nw{Otherwise $X=\bigvee\{Y\in\Jn:\ Y\subsetneq X\}$: for a reducible semi-organization by Lemma~\ref{lem:low}(a), for a member of $\Jn$ with two or more components by Proposition~\ref{prop:join}(b), and for $X=\Ej$ because $\bigvee\emptyset=\Ej$.} Every such $Y$ has fewer species, so $Y=\bigvee\Irr(Y)$ with $\Irr(Y)\subseteq\Irr(X)$, and by Lemma~\ref{lem:closure}(d), $X=\bigvee\bigcup\{\Irr(Y):\ Y\in\nw{\Jn},\ Y\subsetneq X\}\subseteq\bigvee\Irr(X)$.
+(b) Let $X\in\Irr$ and $\Af\subseteq\boldsymbol{\mathcal G}$ with $X=\bigvee\Af$. If $X\notin\Af$, every member of $\Af$ is a semi-organization strictly contained in $X$, so $X\subseteq X_*$ by Lemmas~\ref{lem:low} and~\ref{lem:closure}(d), a contradiction. Hence $X\in\boldsymbol{\mathcal G}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:incremental}]
+(a) The intersection of down-sets with the stated properties again has them, so a smallest one, $\boldsymbol{\mathcal D}^*$, exists; let $U=\bigcup\boldsymbol{\mathcal D}^*$. If $r\in\Rs_U$, then $\ERCs(r)\in\boldsymbol{\mathcal D}^*$, so $\prods(r)\subseteq\ERCs(r)\subseteq U$: $U$ is closed. By Lemma~\ref{lem:ercs}(f), $S=\bigcup\EX{S}\subseteq U$, and $E'\subseteq U$; so $T\subseteq U$. Conversely, $\EX{T}$ is a down-set containing $\EX{S}\cup\{E'\}$, and if $\supp(r)\subseteq\bigcup\EX{T}\subseteq T$ then $\ERCs(r)\in\EX{T}$ (Lemma~\ref{lem:ercs}(a)); so $\boldsymbol{\mathcal D}^*\subseteq\EX{T}$ and $U\subseteq T$. Thus $T=U$. Finally, for $E=\ERCs(r)\in\EX{T}$, $\supp(r)\subseteq T=U$, so $E\in\boldsymbol{\mathcal D}^*$.
+(b) Let $E=\ERCs(r)\in\EX{T}\setminus\EX{S}$. By Lemma~\ref{lem:ercs}(a), $\supp(r)\subseteq T$ and $\supp(r)\not\subseteq S$.
+(c) Lemma~\ref{lem:ercs}(f) for $T$ and for $S$, with $\EX{S}\subseteq\EX{T}$.
+\end{proof}
+
+\begin{new}
+\begin{proof}[Proof of Theorem~\ref{thm:search}]
+\emph{Each closed set is removed at most once; termination.} A set $T$ inserted in line~11 strictly contains the state $S$ removed in line~3 (Definition~\ref{defi:completion}). States are removed in order of non-decreasing size, so when $S$ is removed every state removed before has at most $|S|<|T|$ species: $T$ has not been removed before, and it is removed at most once afterwards. There are finitely many closed sets.
+
+\emph{Invariants.} Every state is ERC-generated and connected: the seeds are ERCs other than $\Ej$, connected by Lemma~\ref{lem:conn}(a), and every other state is a completion of a state, ERC-generated by definition and connected by Lemma~\ref{lem:conn}(c). If $E\in\mathbf L(S)$, then $E\subseteq S$: this holds for the seeds, and labels pass from a state to its completions, which contain it. $\mathbf K\subseteq\Sos$: line~6 adds only states with $\reqs(S)=\emptyset$, which belong to $\Jn$ by Lemma~\ref{lem:ercs}(d) and are connected.
+
+\emph{$\Min(E)\subseteq\mathbf F_E$.} Let $E\in\boldsymbol\Sigma$ and $X\in\Min(E)$. If a state $S\subseteq X$ with $E\in\mathbf L(S)$ is removed, $E$ stays in $\mathbf L(S)$ in line~4: otherwise some $Y\in\mathbf K$ satisfies $E\subseteq Y\subsetneq S\subseteq X$, contradicting $X\in\Min(E)$. We define inserted states $S_0\subsetneq S_1\subsetneq\cdots\subseteq X$ with $E\in\mathbf L(S_j)$. Let $S_0=E\subseteq X$. When $S_j$ is removed: if $\reqs(S_j)=\emptyset$, then $S_j\in\Sos$ contains $E$, so $S_j=X$ by minimality, and $X$ enters $\mathbf F_E$ in line~6. Otherwise $E\in\mathbf L(S_j)$, and by Lemma~\ref{lem:inside} some $E'\in\minprod(s)\cap\Live$, for the $s$ chosen in line~8, satisfies $S_j\subsetneq S_j\js E'\subseteq X$. Among the finitely many completions of line~9 contained in $S_j\js E'$ there is a $\subseteq$-minimal one, $T\in\mathbf C$, with $S_j\subsetneq T\subseteq X$, and $E$ enters $\mathbf L(T)$ in line~11; let $S_{j+1}=T$. The sets strictly increase inside $X$, so the first case occurs.
+
+\emph{$\mathbf F_E\subseteq\Min(E)$.} Let $X\in\mathbf F_E$; then $X\in\Sos$ and $E\subseteq X$. Suppose $X\notin\Min(E)$, and let $Y\in\Min(E)$ with $Y\subsetneq X$, with the states $S_0,\dots,S_n=Y$ just constructed. When $X$ is removed, all of them have been removed: otherwise the first one not removed has been inserted ($S_0$ initially, $S_j$ when $S_{j-1}$ was removed) and has at most $|Y|<|X|$ species, contradicting line~3. So $Y\in\mathbf K$ when $X$ is removed, and line~4 removes $E$ from $\mathbf L(X)$, since $E\subseteq Y\subsetneq X$: $X$ does not enter $\mathbf F_E$, a contradiction.
+\end{proof}
+\end{new}
+
+\begin{proof}[Proof of Proposition~\ref{prop:enum} and Corollary~\ref{cor:nextclosure}]
+Every $Z\in\Af$ satisfies $Z\subseteq\bigvee\Af$, and $\Af\subseteq\Bf$ implies $\bigvee\Af\subseteq\bigvee\Bf$. Every member of $\boldsymbol\varphi(\Af)$ is contained in $\bigvee\Af$, so $\bigvee\boldsymbol\varphi(\Af)=\bigvee\Af$ and $\boldsymbol\varphi(\boldsymbol\varphi(\Af))=\boldsymbol\varphi(\Af)$. For $X\in\nw{\Jn}$, $\bigvee\Irr(X)=X$ by Theorem~\ref{thm:basis}(a), so $\Irr(X)$ is $\boldsymbol\varphi$-closed; for $\boldsymbol\varphi$-closed $\Af$, $\bigvee\Af\in\nw{\Jn}$ (Proposition~\ref{prop:join}) and $\Irr(\bigvee\Af)=\boldsymbol\varphi(\Af)=\Af$. Both maps preserve inclusion. NextClosure lists the closed sets of a closure operator on a finite linearly ordered set in lectic order, each exactly once, with at most $m$ closure evaluations between consecutive outputs~\cite{ganter2010two}.
+\end{proof}
+
+\begin{new}
+\begin{proof}[Proof of Proposition~\ref{prop:connected}]
+\emph{Every member of $\boldsymbol{\mathcal C}$ is a semi-organization.} The members of $\Fam$ are semi-organizations, and the join of two semi-organizations that share a species outside $\Ej$ is a semi-organization (Proposition~\ref{prop:join}(c)).
+
+\emph{Every semi-organization $X$ belongs to $\boldsymbol{\mathcal C}$.} Let $E_1,\dots,E_m$ be the ERCs contained in $X$ other than $\Ej$; each contains a species outside $\Ej$, since $\Ej\subsetneq E_i$, and $m\geq1$, since $X=\bigcup\EX{X}\neq\Ej$. Every edge $\{x,y\}$ of $\Gamma_X$ lies inside some $E_i$: it comes from a reaction $r\in\Rs_X$ with $x,y\notin\Ej$ among its species, so $\supp(r)\not\subseteq\Ej$ (otherwise all species of $r$ lie in the closed set $\Ej$), and $\ERCs(r)\neq\Ej$ contains all species of $r$. Hence the graph on $\{E_1,\dots,E_m\}$ in which $E_i$ and $E_j$ are adjacent when they share a species outside $\Ej$ is connected: a partition of it into two parts with no edge between them would partition the vertices of $\Gamma_X$, all of which lie in some $E_i$, into two non-empty sets with no edge of $\Gamma_X$ between them. Order the $E_i$ so that each $E_k$, $k\geq2$, shares a species outside $\Ej$ with some $E_j$, $j<k$, and choose $Y_i\in\Min(E_i)$ with $Y_i\subseteq X$: a $\subseteq$-minimal member of the set of semi-organizations that contain $E_i$ and are contained in $X$, which contains $X$. Let $Z_1=Y_1$ and $Z_k=Z_{k-1}\js Y_k$. By induction $Z_k\in\boldsymbol{\mathcal C}$, since $Z_{k-1}\supseteq E_j$ and $Y_k\supseteq E_k$ share a species outside $\Ej$. Finally $X=\Ej\cup E_1\cup\dots\cup E_m\subseteq Z_m\subseteq X$.
+\end{proof}
+\end{new}
+
+\begin{lemA}[Inflow flux]
+\label{lem:inflow}
+There is a flux $\mathbf w$ with $\mathbf w_r>0$ for $r\in\Rs_{\Ej}$, $\mathbf w_r=0$ otherwise, and $(\mathbf S\mathbf w)_s>0$ for every $s\in\Ej$. In particular $\Ej$ is \nw{self-maintaining}.
+\end{lemA}
+\begin{proof}
+Let $Y_0=\emptyset$ and $Y_{k+1}=Y_k\cup\prods(Y_k)$, a sequence that becomes constant at $\Ej$ (proof of Lemma~\ref{lem:paths}). For $r\in\Rs_{\Ej}$ let $\mu(r)$ be the least $k$ with $\supp(r)\subseteq Y_k$, and for $s\in\Ej$ let $\lambda(s)\geq1$ be the least $k$ with $s\in Y_k$. Then $s$ is a product of a reaction $r_s$ with $\mu(r_s)\leq\lambda(s)-1$, and every reaction with $s$ among its reactants has $\mu(r)\geq\lambda(s)$. Let $\mathbf w_r=\varepsilon^{\mu(r)}$ for $r\in\Rs_{\Ej}$, with $0<\varepsilon<1$. Then $(\mathbf S\mathbf w)_s\geq b\,\varepsilon^{\lambda(s)-1}-a\,\varepsilon^{\lambda(s)}$, where $b>0$ is the coefficient of $s$ as a product of $r_s$ and $a$ is the sum of its coefficients as a reactant over $\Rs_{\Ej}$; this is positive for $\varepsilon<b/a$. Reactions of $\Rs_{\Ej}$ involve only species of $\Ej$, which is closed. If $\Rs_{\Ej}=\emptyset$, then $\Ej=\emptyset$ and the claim is empty.
+\end{proof}
+
+\begin{new}
+\begin{proof}[Proof of Proposition~\ref{prop:org}]
+(1) As the join is free, $\Rs_{\bigvee\Af}=\bigcup_{A\in\Af}\Rs_A$, so $\bigvee\Af=\bigcup\Af\cup\prods(\bigvee\Af)=\bigcup\Af$. For $A\in\Af$ let $\mathbf v_A$ be a flux for $A$, and $\mathbf v=\sum_{A\in\Af}\mathbf v_A$; its support is $\bigcup_A\Rs_A$. For $s\in\bigvee\Af$, $(\mathbf S\mathbf v_A)_s=0$ for every $A$ with $s\notin A$, because the reactions of $\Rs_A$ involve only species of the closed set $A$; and $(\mathbf S\mathbf v_A)_s\geq0$ for every $A$ with $s\in A$. So $(\mathbf S\mathbf v)_s\geq0$.
+
+(2) By (1) it remains to show that every $A\in\Af$ is self-maintaining if $\bigvee\Af$ is. Let $\mathbf v$ be a flux for $\bigvee\Af$, with support $\bigcup_{A'}\Rs_{A'}$, and let $\mathbf u$ be its restriction to $\Rs_A$. For $s\in A\setminus(\Sh(\Af)\cup\Ej)$, $A$ is the only member containing $s$, so every reaction of $\Rs_{\bigvee\Af}$ involving $s$ belongs to $\Rs_A$, and $(\mathbf S\mathbf u)_s=(\mathbf S\mathbf v)_s\geq0$. For $s\in A\cap\Sh(\Af)$, $s$ is a reactant of no reaction of $\Rs_A$, since the join is \decoupled, and it is a product of one, since $s\in A=\prods(A)$; so $(\mathbf S\mathbf u)_s>0$. For $s\in\Ej$ the balance may be negative; let $\mathbf u'=\mathbf u+c\,\mathbf w$ with $\mathbf w$ of Lemma~\ref{lem:inflow} and $c$ large. The support of $\mathbf w$ is $\Rs_{\Ej}\subseteq\Rs_A$, so $\mathbf u'$ has support $\Rs_A$, its balances outside $\Ej$ are those of $\mathbf u$, and its balances on $\Ej$ are positive. So $A$ is self-maintaining.
+
+(3) Both implications fail, already for families of two semi-organizations. With $r_1:a\to a'$, $r_2:a'\to a$, $r_3:b\to2b$ and $r_4:a+b\to b$, the organizations $\{a,a'\}$ and $\{b\}$ have the synergetic join $\{a,a',b\}$, which is not self-maintaining: the balances of $a$ and $a'$ sum to $-\mathbf v_{r_4}<0$. With the reactions $r_{13},r_{14}$ of Table~\ref{tab:example}, $r_b:b\to2b$ and $r:b+v\to b+2v$, the semi-organization $H=\{h,u,v\}$ is not an organization, $\{b\}$ is one, and their synergetic join $\{b,h,u,v\}$ is an organization: unit fluxes on $r_{13},r_{14},r_b,r$ give balances $0$ on $h,u,v$ and $1$ on $b$.
+\end{proof}
+\end{new}
+
+\begin{ex}[{\cite[Lemma~13]{synergy_complementarity}} does not hold as stated]
+\label{ex:lemma13}
+Let $r_1:a\to2a$, $r_2:b\to2b$, $r_3:a+b\to s$ and $r_4:s+c\to2c$, so $\Ej=\emptyset$, $E_1=\ERCs(r_1)=\{a\}$, $E_2=\ERCs(r_2)=\{b\}$ and $E_4=\ERCs(r_4)=\{c,s\}$, with $\reqs(E_4)=\{s\}$. The set $X=\{a,b,c,s\}$ is a semi-organization, and $\mathbf G=\{E_1,E_2,E_4\}$ is an irreducible generator of it: removing $E_1$, $E_2$ or $E_4$ generates $\{b,c,s\}$, $\{a,c,s\}$ or $\{a,b,s\}$. Take $\mathbf H=\{E_4\}$, so that $\bigvee\mathbf H=\{c,s\}$ requires $s$, and $\mathbf G\setminus\mathbf H=\{E_1,E_2\}$. The species $s$ is produced in $E_1\js E_2=\{a,b,s\}$, by $r_3$, which fires in neither $E_1$ nor $E_2$. No non-empty subset of $\mathbf G\setminus\mathbf H$ gives a fundamental extension of $\{c,s\}$: neither $E_1$ nor $E_2$, nor any ERC below them, produces $s$ or requires a species of $\{c,s\}$; $\{c,s\}\js E_i$ fires only reactions of $\Rs_{\{c,s\}}\cup\Rs_{E_i}$; and $\{c,s\}\js(E_1\js E_2)=X$ fires only $r_4\in\Rs_{\{c,s\}}$ and $r_1,r_2,r_3\in\Rs_{E_1\js E_2}$. The completion that reaches $X$ adds $\ERCs(r_3)=\{a,b,s\}$, the only minimal producer of $s$, which is not in $\mathbf G$. The example does not contradict~\cite[Theorem~1]{synergy_complementarity}: no semi-organization strictly inside $X$ is contained in $\{c,s\}$.
+\end{ex}
+
+% =========================================================================
+\section{Reproducibility}
+\label{app:repro}
+
+\begin{new}
+The engine is \texttt{gen\_v2/engine.py}: \texttt{minimal\_sos\_shared} is Algorithm~\ref{alg:search}, \texttt{irreducible\_sos} the computation of $\Irr$ from $\Fam$, and \texttt{JoinTyper} the types of joins. The implementation also runs $\Ej$ as a seed; this adds one state, and the member $\Ej$ to the reported $\Fam$, on every network. The scripts below are in \texttt{paper\_irreducible\_orgs}; the analysis scripts write the numbers they produce as LaTeX macros, which this document reads.
+\end{new}
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{9.2cm}>{\raggedright\arraybackslash}p{6.3cm}@{}}
+\toprule
+script & produces\\
+\midrule
+\texttt{analyze\_example.py} & Section~\ref{sec:example} (network \texttt{example\_network.txt})\\
+\texttt{bruteforce.py}, \texttt{corpus\_bruteforce.py}, \texttt{bruteforce\_analysis.py} & Section~\ref{sec:results-correct}, Table~\ref{tab:results}\\
+\texttt{bpm\_generate.py} & the binary polymer database, corpus~\nw{(iii)}\\
+\nw{\texttt{corpus\_scaling.py}, \texttt{scaling\_analysis.py}, \texttt{single\_algorithm\_outputs.py}} & \nw{Section~\ref{sec:results-large}, Table~\ref{tab:scaling}, Figure~\ref{fig:scaling}}\\
+\texttt{preprocessing\_numbers.py} & times of the ERCs and of the fundamental synergies (Section~\ref{sec:results-large})\\
+\texttt{largest\_network\_profile.py} & the paragraph on \nLargeBiggest{}\\
+\texttt{corpus\_scaling.py bpm}, \texttt{bpm\_walltimeout\_rerun.py}, \texttt{bpm\_analysis.py} & Section~\ref{sec:results-bpm}, Figure~\ref{fig:bpm}\\
+\nw{\texttt{benchmarks/}: \texttt{centler\_constructive.py}, \texttt{centler\_validate.py}, \texttt{compare\_centler.py}, \texttt{ecoli\_genome\_check.py}, \texttt{centler\_analysis.py}} & \nw{Section~\ref{sec:results-centler}, Table~\ref{tab:centler}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

@@ -57,6 +57,7 @@ COLOR_SYNERGY = "#e67e22"
 COLOR_COMPLEMENTARITY = "#2980b9"
 COLOR_HIGHLIGHT = "#27ae60"
 COLOR_NEUTRAL = "#d0d3d4"
+COLOR_DEAD = "#566573"      # ERC outside the maximal semi-organization
 
 
 @dataclass
@@ -246,7 +247,8 @@ def _histogram_svg(counts: dict, color: str, noun: str, xlabel: str) -> str:
     return "".join(parts)
 
 
-def _inject_stats_panel(html_path: str, stats: HierarchyStats, level_counts: dict) -> None:
+def _inject_stats_panel(html_path: str, stats: HierarchyStats, level_counts: dict,
+                        extra_rows=()) -> None:
     """Insert a summary table + per-level histograms/tables above the graph."""
     from html import escape
     td = 'style="padding:2px 10px;border-bottom:1px solid #eee"'
@@ -260,6 +262,7 @@ def _inject_stats_panel(html_path: str, stats: HierarchyStats, level_counts: dic
         ("incomparable ERC pairs", stats.n_incomparable_pairs),
         ("fundamental synergies", stats.n_fundamental_syn),
         ("fundamental complementarities", stats.n_fundamental_comp),
+        *extra_rows,
     ]
     summary = "".join(f"<tr><td {td}>{k}</td><td {tdr}>{v}</td></tr>" for k, v in summary_rows)
     syn_counts = {syn_triad_label(k, "→"): v for k, v in level_counts["syn"].items()}
@@ -335,7 +338,7 @@ def _erc_detail_data(rn_data, erc) -> dict:
 
 
 def build_inspector_details(ercs, hier, syn_result, comp_result, rn_data, stats,
-                            *, e0_index=None, node_set=None) -> dict:
+                            *, e0_index=None, node_set=None, dead_ercs=()) -> dict:
     """
     HTML snippets, keyed by pyvis node/edge id, shown when that element is
     clicked:
@@ -387,6 +390,9 @@ def build_inspector_details(ercs, hier, syn_result, comp_result, rn_data, stats,
         children = ", ".join(f"E{c}" for c in hier.children[i]) or "-"
         out[str(i)] = (
             f"<h3>{erc_name(i)}</h3>"
+            + (f"<p><b>DEAD</b>: outside the maximal semi-organization &mdash; its req "
+               f"{sp(e.req_mask)} can't be met there, so it belongs to no "
+               f"semi-organization.</p>" if i in dead_ercs else "") +
             f"<p>{'persistent (req = &empty;)' if e.is_persistent() else 'not persistent'}"
             f" &middot; parents: {parents} &middot; children: {children}</p>"
             f"<p><b>species</b> ({bin(e.species_mask | e0).count('1')}): {sp(e.species_mask | e0)}</p>"
@@ -520,6 +526,7 @@ def plot_erc_hierarchy(
     species_names=None,
     stats_panel: bool = False,
     rn_data=None,
+    dead_ercs=None,
 ) -> str:
     """
     Render the ERC containment hierarchy with fundamental synergies and
@@ -551,6 +558,9 @@ def plot_erc_hierarchy(
         complementarity tooltips (falls back to the bit index)
     stats_panel : add a collapsible panel above the graph with summary
         counts and a histogram/table of fundamental relations per level pair
+    dead_ercs : ERC indices outside the maximal semi-organization
+        (pyCOT.analysis.organizations.max_semiorg) -- drawn dark and
+        labeled "(dead)", and counted in the stats panel
     rn_data : the compiled RNData the ERCs came from. When given, clicking
         an ERC / synergy diamond / complementarity edge opens a side panel
         with its reactions, minimal generators and supp/req/prod sets, and
@@ -590,10 +600,12 @@ def plot_erc_hierarchy(
         node_set = set(range(n))
         capped_note = ""
 
+    dead = set(dead_ercs or [])
     net = _new_pyvis_network()
     for i in node_set:
         is_hl = i in highlight
-        color = COLOR_HIGHLIGHT if is_hl else COLOR_NEUTRAL
+        is_dead = i in dead
+        color = COLOR_HIGHLIGHT if is_hl else (COLOR_DEAD if is_dead else COLOR_NEUTRAL)
         size = 22 if is_hl else 14
         # pyvis 0.3.2 / vis-network 9 render `title` as plain text, so use
         # newlines (shown via .vis-tooltip{white-space:pre-line}), not <br>.
@@ -602,8 +614,10 @@ def plot_erc_hierarchy(
                      f"complementarity out/in: {stats.comp_out_degree[i]}/{stats.comp_in_degree[i]}")
         if is_hl:
             title_txt += f"\n{highlight_label}"
+        if is_dead:
+            title_txt += "\nDEAD: outside the maximal semi-organization"
         title_txt += click_hint
-        label = f"E{i} (inflow)" if i == e0_index else f"E{i}"
+        label = f"E{i} (inflow)" if i == e0_index else (f"E{i} (dead)" if is_dead else f"E{i}")
         net.add_node(i, label=label, level=2 * stats.levels[i], color=color, size=size,
                      title=title_txt, shape="dot")
 
@@ -647,10 +661,15 @@ def plot_erc_hierarchy(
     net.write_html(out_path, open_browser=False, notebook=False)
     _inject_title(out_path, title + capped_note)
     if stats_panel:
+        extra = []
+        if dead_ercs is not None:
+            extra = [("ERCs in max semi-organization", f"{n - len(dead)}/{n}"),
+                     ("dead ERCs (in no semi-organization)", len(dead))]
         _inject_stats_panel(out_path, stats,
-                            relation_level_counts(stats, syn_result, comp_result))
+                            relation_level_counts(stats, syn_result, comp_result),
+                            extra_rows=extra)
     if rn_data is not None:
         _inject_inspector(out_path, build_inspector_details(
             ercs, hier, syn_result, comp_result, rn_data, stats,
-            e0_index=e0_index, node_set=node_set))
+            e0_index=e0_index, node_set=node_set, dead_ercs=dead))
     return out_path

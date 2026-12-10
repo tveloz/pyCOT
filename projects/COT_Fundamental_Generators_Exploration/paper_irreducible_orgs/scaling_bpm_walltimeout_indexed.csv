@@ -1,0 +1,7 @@
+network,status,n_reactions,n_species,n_ercs_noE0,n_live,hier_depth,hier_width,live_levels,n_fund_syn,n_fund_comp,syn_degree_mean,syn_degree_max,n_persistent,minprod_mean,minprod_max,frac_unique_min,mean_min_size,lifted_frac,n_minimal_sos,n_irreducible,n_elementary,same_min,t_ercs,t_syn,t_ercwise,states_ercwise,closures_ercwise,t_hier,states_hier,closures_hier,cache_hits_hier,found_ercwise,found_hier
+bpm_0324,search_timeout,467,433,308,288,1,302,2,1312,722,8.492,49,154,2.851,10,,,,,,,,1.26,0.19,,116224,,,,,,49340,
+bpm_0646,search_timeout,789,869,522,490,1,517,2,1058,1820,4.046,24,263,3.291,15,,,,,,,,5.95,0.46,,121600,,,,,,79183,
+bpm_0781,search_timeout,1128,1467,748,668,1,747,2,945,2457,2.523,34,376,2.912,17,,,,,,,,14.42,0.65,,129024,,,,,,87295,
+bpm_0648,ok,835,831,553,535,1,545,2,1974,1756,7.126,38,279,3.0,16,0.5944,154.652,0.0168,81960,81376,274,True,6.23,0.56,475.5137,114316,117728,478.8866,114328,117728,0,,
+bpm_0704,ok,1406,2283,934,805,1,934,2,372,3213,0.796,33,467,2.597,24,0.6398,124.966,0.0,100597,100595,466,True,19.16,0.62,1100.7162,117730,117835,867.7757,117731,117835,0,,
+bpm_0150,ok,1417,1990,941,771,0,942,1,862,2860,1.83,37,471,2.643,15,0.6693,106.258,0.0,81926,76308,470,True,15.32,0.44,1156.6517,90098,90098,972.6133,90098,90098,0,,

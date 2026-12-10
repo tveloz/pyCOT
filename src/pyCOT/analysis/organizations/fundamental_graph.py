@@ -204,6 +204,12 @@ class FundamentalGraph:
 
     def erc_syn_close(self, current_sp: int, new_indices) -> tuple[frozenset, int]:
         """
+        NOT AN EXACT CLOSURE: only the precomputed PAIRWISE fundamental
+        synergies fire here, so a reaction whose reactants come from three
+        or more ERCs (and from no pair of them) is missed -- e.g.
+        BIOMD0000000602, where it returns non-closed sets. For exact closures
+        use closure.ClosureSystem (close / extend).
+
         Propagate synergy implications when new_indices join a state with
         species coverage current_sp.
 

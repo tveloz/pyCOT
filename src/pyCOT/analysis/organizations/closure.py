@@ -191,3 +191,173 @@ def is_ssm(supp: Sequence[int], prod: Sequence[int], X: int) -> bool:
             agg_supp |= s
             agg_prod |= p
     return (agg_supp & ~agg_prod) == 0
+
+
+# ---------------------------------------------------------------------------
+# ClosureSystem -- one closure operator, in species and in ERC coordinates
+# ---------------------------------------------------------------------------
+
+class ClosureSystem:
+    """
+    The closure operator of a reaction network, built once from its ERCs and
+    their hierarchy, with two coordinates for the same closed sets:
+
+      species coordinates   a closed set is its species bitmask S
+                            (quotiented: E0 species are implicit, as in
+                            RNData.supp_q / prod_q and ERCData.species_mask);
+      ERC coordinates       a closed set S that is a union of ERCs is also
+                            given by its canonical generator E(S), the ERC
+                            bitmask of the ERCs contained in S, a down-set of
+                            the hierarchy (paper: Lemma "ERCs" (f)).
+
+    Methods
+    -------
+    close(X)              smallest closed set containing the species set X.
+    join(*Xs)             close(X1 | X2 | ...), the join of closed sets.
+    ercs_in(S)            E(S): ERC bitmask of the ERCs contained in S.
+    close_ercs(P)         state of the join of the ERCs in the ERC bitmask P.
+    extend(state, new)    state of state.S joined with the ERCs in `new`
+                          (paper: Proposition "Incremental completion").
+    req(state), prod(state)
+
+    A *state* is the tuple (S, P, rho, pr):
+      S    species bitmask of the closed set,
+      P    E(S), its canonical generator (ERC bitmask, a down-set),
+      rho  union of req(E) over the ERCs E in P,
+      pr   union of prod(E) over the ERCs E in P,
+    so that req(S) = rho & ~pr and prod(S) = pr without scanning reactions.
+    EMPTY = (0, 0, 0, 0) is the state of the empty set.
+
+    Exactness. close() adds an ERC as soon as one of its minimal supports
+    (ERCData.min_bases) lies in the current set, and repeats. Every ERC so
+    added is the closure of one of its supports, so the result lies in the
+    reaction-level closure of X; conversely a reaction active in the result
+    has a minimal support of its ERC inside its own support, so its ERC, and
+    with it its products, were added. Hence close(X) equals closure_opt(X)
+    for every X (tested in tests/organizations/test_closure_system.py).
+
+    Incrementality. extend() adds each new ERC together with every ERC below
+    it (read from the hierarchy, no test), and tests only the ERCs having a
+    minimal support that meets a NEWLY added species ('watch' lists), so
+    every ERC is tested only when it may have become active and enters a
+    state at most once.
+
+    The E0 ERC (species_mask = E0 species, min_bases = []) is never added by
+    close()/extend() through a support; it enters only when given explicitly.
+
+    Parameters
+    ----------
+    ercs : list[ERCData]           (compute_ercs)
+    hier : object with .descendants (HierarchyData or FundamentalGraph):
+           descendants[i] = ERC indices strictly below ercs[i].
+    """
+
+    EMPTY = (0, 0, 0, 0)
+
+    def __init__(self, ercs, hier):
+        n = len(ercs)
+        self.n = n
+        self.masks = [e.species_mask for e in ercs]
+        self.reqm = [e.req_mask for e in ercs]
+        self.prodm = [e.prod_mask for e in ercs]
+        self.bases = [[b for b in e.min_bases if b] for e in ercs]
+        # down-set of each ERC (itself included) and the union of req/prod over it
+        self.downP = [1 << i for i in range(n)]
+        self.downReq = list(self.reqm)
+        self.downProd = list(self.prodm)
+        for i in range(n):
+            for j in hier.descendants[i]:
+                self.downP[i] |= 1 << j
+                self.downReq[i] |= self.reqm[j]
+                self.downProd[i] |= self.prodm[j]
+        # watch[x]: ERCs having a minimal support that contains species x
+        # (lists: measured faster than ERC bitmasks, whose bit iteration allocates)
+        self.watch: dict[int, list[int]] = {}
+        for i in range(n):
+            sp = 0
+            for b in self.bases[i]:
+                sp |= b
+            for x in _bits(sp):
+                self.watch.setdefault(x, []).append(i)
+
+    # -- ERC coordinates -------------------------------------------------------
+    def extend(self, state, new: int):
+        """State of state.S joined with the ERCs of the ERC bitmask `new`."""
+        S, P, rho, pr = state
+        masks, downP, downReq, downProd = self.masks, self.downP, self.downReq, self.downProd
+        watch, bases = self.watch, self.bases
+        stack = list(_bits(new & ~P))
+        while stack:
+            i = stack.pop()
+            if P >> i & 1:
+                continue
+            P |= downP[i]
+            rho |= downReq[i]
+            pr |= downProd[i]
+            newsp = masks[i] & ~S
+            if not newsp:
+                continue
+            S |= newsp
+            for x in _bits(newsp):             # only ERCs whose support meets a new species
+                for k in watch.get(x, ()):
+                    if not (P >> k & 1):
+                        for b in bases[k]:
+                            if b & ~S == 0:
+                                stack.append(k)
+                                break
+        return S, P, rho, pr
+
+    def close_ercs(self, P: int):
+        """State of the join of the ERCs in the ERC bitmask P."""
+        return self.extend(self.EMPTY, P)
+
+    @staticmethod
+    def req(state) -> int:
+        return state[2] & ~state[3]
+
+    @staticmethod
+    def prod(state) -> int:
+        return state[3]
+
+    # -- species coordinates ---------------------------------------------------
+    def close(self, X: int) -> int:
+        """Smallest closed set containing the species bitmask X."""
+        masks, bases, watch = self.masks, self.bases, self.watch
+        S, P = X, 0
+        stack = []
+        for x in _bits(X):                     # ERCs with a minimal support inside X
+            for k in watch.get(x, ()):
+                if not (P >> k & 1) and any(b & ~S == 0 for b in bases[k]):
+                    stack.append(k)
+        while stack:
+            i = stack.pop()
+            if P >> i & 1:
+                continue
+            P |= 1 << i
+            newsp = masks[i] & ~S
+            if not newsp:
+                continue
+            S |= newsp
+            for x in _bits(newsp):
+                for k in watch.get(x, ()):
+                    if not (P >> k & 1):
+                        for b in bases[k]:
+                            if b & ~S == 0:
+                                stack.append(k)
+                                break
+        return S
+
+    def join(self, *Xs: int) -> int:
+        """Join of species sets: close(X1 | X2 | ...)."""
+        U = 0
+        for X in Xs:
+            U |= X
+        return self.close(U)
+
+    def ercs_in(self, S: int) -> int:
+        """E(S): ERC bitmask of the ERCs whose species lie in S."""
+        P = 0
+        for i, m in enumerate(self.masks):
+            if m & ~S == 0:
+                P |= 1 << i
+        return P
