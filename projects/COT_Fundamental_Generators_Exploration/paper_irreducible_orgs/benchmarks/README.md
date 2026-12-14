@@ -6,7 +6,8 @@ Three questions, three experiments. All scripts are standalone and documented in
 |---|---|---|
 | `inflow_profile.py` | Are the genome-scale networks easy because their media are open, so that most species are absorbed into the inflow closure E0? | `inflow_profile.csv` |
 | `closed_medium.py` | Does the algorithm still scale when every inflow reaction is removed (E0 = {}, the hardest structural setting)? Uses the paper's own worker `corpus_scaling.process` unchanged. | `closed_medium_results.csv`, `closed_medium.log` |
-| `published_dorg_comparison.py` + `sbml_to_txt_dorg.py` | How does the algorithm do on the BioModels networks for which Peter et al. (Sci. Rep. 2023) published results of their organization enumerator (`results/biomodels.csv` of their repository)? The SBML files are converted with *their* SBML reader, so both tools see the same reactions. | `published_dorg_comparison.csv` |
+| `published_dorg_comparison.py` + `sbml_to_txt_dorg.py` | How does the algorithm do on the BioModels networks for which Peter et al. (Sci. Rep. 2023) published results of their organization enumerator (`results/biomodels.csv` of their repository)? The SBML files are converted with *their* SBML reader, so both tools see the same reactions. | `published_dorg_comparison.csv`; the 31 converted networks are in `dorg_networks/` |
+| `org_dorg.py` + `dorg_numbers.py` | Which of the irreducibles of those 31 networks are organizations, and the macros and Table S3 of the paper. | `org_dorg.csv`, `../dorg_numbers.tex`, `../tab_dorg.tex` |
 | `dorg_harness.py` | Their enumerator run on our machine, on our genome-scale corpus, exactly as their database script runs it (inflows replaced by self-replication, their ERCs, one MILP with a 50,000-solution pool and a 300 s limit). | `dorg_results.csv`, `dorg_run.log` |
 
 ## External code
@@ -21,7 +22,9 @@ Three questions, three experiments. All scripts are standalone and documented in
 python benchmarks/inflow_profile.py
 python benchmarks/closed_medium.py                       # resumable
 <venv>/python benchmarks/sbml_to_txt_dorg.py --dorg <dorganalysis/code> --sbml-dir <xml dir> --out-dir <txt dir> <IDs>
-python benchmarks/published_dorg_comparison.py <dorganalysis/results/biomodels.csv> <txt dir>
+python benchmarks/published_dorg_comparison.py <dorganalysis/results/biomodels.csv> benchmarks/dorg_networks
+python benchmarks/org_dorg.py                            # default folder: benchmarks/dorg_networks
+python benchmarks/dorg_numbers.py
 <venv>/python benchmarks/dorg_harness.py --dorg <dorganalysis/code> --out benchmarks/dorg_results.csv --wall 1800 <network .txt files>
 ```
 

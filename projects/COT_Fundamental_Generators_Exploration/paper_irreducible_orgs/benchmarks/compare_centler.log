@@ -1,0 +1,51 @@
+stage 0: 0-80 reactions, 929 networks, sample 30
+  BIOMD0000000922              rx=     3 ours=0.0001s |Irr|=0 centler=0.0001s |basis|=4 (reactive 0) O_init=0.0s |O_init|=1 irr_in=0
+  BIOMD0000000458              rx=     3 ours=0.0001s |Irr|=3 centler=0.0002s |basis|=15 (reactive 7) O_init=0.0002s |O_init|=15 irr_in=3
+  BIOMD0000000767              rx=     5 ours=0.0001s |Irr|=2 centler=0.0001s |basis|=5 (reactive 2) O_init=0.0s |O_init|=3 irr_in=2
+  BIOMD0000000782              rx=     5 ours=0.0001s |Irr|=0 centler=0.0s |basis|=2 (reactive 0) O_init=0.0s |O_init|=1 irr_in=0
+  BIOMD0000000733              rx=     6 ours=0.0001s |Irr|=0 centler=0.0001s |basis|=6 (reactive 0) O_init=0.0s |O_init|=1 irr_in=0
+  BIOMD0000000519              rx=     7 ours=0.0001s |Irr|=3 centler=0.0001s |basis|=4 (reactive 3) O_init=0.0001s |O_init|=4 irr_in=3
+  BIOMD0000000778              rx=     8 ours=0.0001s |Irr|=0 centler=0.0001s |basis|=2 (reactive 0) O_init=0.0s |O_init|=1 irr_in=0
+  BIOMD0000000084              rx=     8 ours=0.0004s |Irr|=4 centler=0.0001s |basis|=11 (reactive 7) O_init=0.0001s |O_init|=11 irr_in=4
+  BIOMD0000000798              rx=     9 ours=0.0001s |Irr|=0 centler=0.0001s |basis|=2 (reactive 0) O_init=0.0s |O_init|=1 irr_in=0
+  BIOMD0000001021              rx=     9 ours=0.0002s |Irr|=1 centler=0.0001s |basis|=4 (reactive 1) O_init=0.0001s |O_init|=4 irr_in=1
+  BIOMD0000001053              rx=    10 ours=0.0001s |Irr|=0 centler=0.0002s |basis|=2 (reactive 0) O_init=0.0s |O_init|=1 irr_in=0
+  BIOMD0000000717              rx=    10 ours=0.0002s |Irr|=1 centler=0.0001s |basis|=3 (reactive 1) O_init=0.0s |O_init|=2 irr_in=1
+  BIOMD0000000423              rx=    11 ours=0.0005s |Irr|=3 centler=0.0002s |basis|=8 (reactive 4) O_init=0.0002s |O_init|=8 irr_in=3
+  BIOMD0000000529              rx=    12 ours=0.0003s |Irr|=0 centler=0.0002s |basis|=14 (reactive 0) O_init=0.0002s |O_init|=14 irr_in=0
+  BIOMD0000000219              rx=    15 ours=0.0004s |Irr|=1 centler=0.0003s |basis|=7 (reactive 1) O_init=0.0003s |O_init|=7 irr_in=1
+  BIOMD0000000085              rx=    17 ours=0.0003s |Irr|=0 centler=0.0004s |basis|=10 (reactive 0) O_init=0.0004s |O_init|=10 irr_in=0
+  BIOMD0000000525              rx=    19 ours=0.0005s |Irr|=9 centler=0.0007s |basis|=48 (reactive 37) O_init=0.0007s |O_init|=48 irr_in=9
+  bpm_0960                     rx=    20 ours=0.0005s |Irr|=9 centler=0.0063s |basis|=178 (reactive 138) O_init=0.0047s |O_init|=120 irr_in=9
+  bpm_0357                     rx=    21 ours=0.0004s |Irr|=8 centler=0.0029s |basis|=130 (reactive 105) O_init=0.0022s |O_init|=88 irr_in=8
+  bpm_0313                     rx=    21 ours=0.0004s |Irr|=10 centler=0.003s |basis|=104 (reactive 77) O_init=0.0018s |O_init|=60 irr_in=10
+  bpm_0147                     rx=    22 ours=0.0005s |Irr|=8 centler=0.0039s |basis|=136 (reactive 111) O_init=0.0015s |O_init|=58 irr_in=8
+  bpm_0656                     rx=    23 ours=0.0004s |Irr|=8 centler=0.004s |basis|=135 (reactive 109) O_init=0.0026s |O_init|=80 irr_in=8
+  bpm_0593                     rx=    23 ours=0.0006s |Irr|=11 centler=0.0134s |basis|=349 (reactive 312) O_init=0.0113s |O_init|=268 irr_in=11
+  bpm_0158                     rx=    25 ours=0.0006s |Irr|=13 centler=0.0204s |basis|=500 (reactive 470) O_init=0.0103s |O_init|=288 irr_in=13
+  BIOMD0000000687              rx=    25 ours=0.0005s |Irr|=2 centler=0.0004s |basis|=10 (reactive 8) O_init=0.0001s |O_init|=3 irr_in=2
+  BIOMD0000000697              rx=    30 ours=0.0008s |Irr|=5 centler=0.0009s |basis|=23 (reactive 17) O_init=0.0003s |O_init|=9 irr_in=5
+  bpm_0182                     rx=    30 ours=0.001s |Irr|=15 centler=0.1051s |basis|=1560 (reactive 1516) O_init=0.0822s |O_init|=1184 irr_in=15
+  bpm_0141                     rx=    44 ours=0.0016s |Irr|=24 centler=1.6955s |basis|=11835 (reactive 11780) O_init=1.2268s |O_init|=8566 irr_in=24
+  BIOMD0000000073              rx=    48 ours=0.0012s |Irr|=7 centler=0.0004s |basis|=12 (reactive 11) O_init=0.0004s |O_init|=12 irr_in=7
+  BIOMD0000000975              rx=    48 ours=0.002s |Irr|=7 centler=0.0005s |basis|=12 (reactive 11) O_init=0.0005s |O_init|=12 irr_in=7
+stage 0 summary: {'decided': 11, 'wins_ours': 9, 'wins_centler': 2, 'p_sign': 0.0654296875, 'median_ratio': 4.0, 'winner': 'ours', 'clear': False, 'stage': 0, 'lo': 0, 'hi': 80, 'n_networks': 929, 'n_sample': 30}
+stage 1: 81-250 reactions, 16 networks, sample 16
+  BIOMD0000000943              rx=    83 ours=0.0061s |Irr|=29 centler=30.209s |basis|=235632 (reactive 235616) O_init=27.5871s |O_init|=208430 irr_in=29
+  BIOMD0000000407              rx=    88 ours=0.0021s |Irr|=5 centler=0.0124s |basis|=101 (reactive 80) O_init=0.0015s |O_init|=8 irr_in=5
+  BIOMD0000000326              rx=    91 ours=0.0062s |Irr|=21 centler=0.123s |basis|=670 (reactive 659) O_init=0.123s |O_init|=670 irr_in=21
+  BIOMD0000000410              rx=    91 ours=0.0024s |Irr|=2 centler=0.0211s |basis|=90 (reactive 57) O_init=0.0008s |O_init|=3 irr_in=2
+  BIOMD0000000105              rx=    94 ours=0.0054s |Irr|=2 centler=0.0515s |basis|=31 (reactive 3) O_init=0.0515s |O_init|=31 irr_in=2
+  BIOMD0000000056              rx=    94 ours=0.0031s |Irr|=17 centler=0.1042s |basis|=1238 (reactive 1223) O_init=0.0246s |O_init|=285 irr_in=17
+  BIOMD0000000578              rx=    96 ours=0.0069s |Irr|=21 centler=0.1246s |basis|=664 (reactive 651) O_init=0.1246s |O_init|=664 irr_in=21
+  BIOMD0000000339              rx=   115 ours=0.0072s |Irr|=12 centler=0.0379s |basis|=206 (reactive 201) O_init=0.0184s |O_init|=58 irr_in=12
+  BIOMD0000000338              rx=   115 ours=0.0076s |Irr|=12 centler=0.0369s |basis|=206 (reactive 201) O_init=0.0174s |O_init|=58 irr_in=12
+  BIOMD0000000340              rx=   116 ours=0.0073s |Irr|=12 centler=0.0407s |basis|=206 (reactive 201) O_init=0.021s |O_init|=58 irr_in=12
+  BIOMD0000000594              rx=   120 ours=0.0054s |Irr|=4 centler=0.0023s |basis|=8 (reactive 5) O_init=0.0023s |O_init|=8 irr_in=4
+  BIOMD0000000939              rx=   126 ours=0.0064s |Irr|=17 centler=32.125s |basis|=138381 (reactive 138359) O_init=2.6052s |O_init|=8720 irr_in=17
+  BIOMD0000000109              rx=   138 ours=0.0061s |Irr|=8 centler=0.1824s |basis|=692 (reactive 684) O_init=0.0353s |O_init|=94 irr_in=8
+  BIOMD0000000608              rx=   140 ours=0.0013s |Irr|=2 centler=0.4033s |basis|=1444 (reactive 860) O_init=0.0006s |O_init|=3 irr_in=2
+  e_coli_core                  rx=   141 ours=0.0093s |Irr|=28 centler=32.0236s |basis|=42928 (reactive 42889) O_init=6.6679s |O_init|=9596 irr_in=28
+  central_ecoli                rx=   168 ours=0.0049s |Irr|=8 centler=309.1102s(cut) |basis|=None (reactive None) O_init=0.0016s |O_init|=8 irr_in=None
+stage 1 summary: {'decided': 16, 'wins_ours': 15, 'wins_centler': 1, 'p_sign': 0.000518798828125, 'median_ratio': 18.948340345956055, 'winner': 'ours', 'clear': True, 'stage': 1, 'lo': 81, 'hi': 250, 'n_networks': 16, 'n_sample': 16}
+clear: stop

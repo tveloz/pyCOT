@@ -1,0 +1,360 @@
+\documentclass[webpdf,modern,large,namedate]{oup-authoring-template}
+% Bioinformatics (Original Paper) version of main.tex. Proofs, the worked
+% example and the supplementary tables are in supp_bioinf.tex.
+% Build: pdflatex supp_bioinf; pdflatex main_bioinf; bibtex main_bioinf;
+%        pdflatex main_bioinf (x2); pdflatex supp_bioinf (x2)
+\usepackage{booktabs}
+\usepackage{xr-hyper}
+\externaldocument[S-]{supp_bioinf}
+
+% ---- text that is new with respect to main.tex is blue; set \showchangesfalse
+% ---- for the submitted version
+\newif\ifshowchanges\showchangestrue
+\ifshowchanges\newcommand{\nw}[1]{\textcolor{blue}{#1}}\else\newcommand{\nw}[1]{#1}\fi
+
+\input{macros_bioinf.tex}
+\providecommand{\societylogo}{}% not defined by the installed version of the class
+
+\theoremstyle{thmstyleone}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\theoremstyle{thmstylethree}
+\newtheorem{defi}{Definition}
+
+\begin{document}
+
+\journaltitle{Bioinformatics}
+\DOI{DOI added during production}
+\copyrightyear{2026}
+\pubyear{2026}
+\access{Advance Access Publication Date: Day Month Year}
+\appnotes{Original Paper}
+\firstpage{1}
+
+\title[Irreducible organizations]{Computing irreducible organizations in reaction networks}
+
+\author[1,$\ast$]{Tom\'as Veloz}
+\address[1]{\orgname{Universidad Tecnol\'ogica Metropolitana}, \orgaddress{\state{Santiago}, \country{Chile}}}
+\corresp[$\ast$]{Corresponding author. \href{mailto:tomas.velozg@utem.cl}{tomas.velozg@utem.cl}}
+
+\received{Date}{0}{Year}
+\revised{Date}{0}{Year}
+\accepted{Date}{0}{Year}
+
+% Abstract shortened to the 250-word limit of Bioinformatics. The abstract of
+% main.tex (about 360 words) is kept unchanged there.
+\abstract{\subheading{Motivation:} Chemical Organization Theory links the structure and stoichiometry of a reaction network to its long-term behaviour by identifying the sets of species that can persist together, called organizations. Organizations cover the subspaces of the concentration space where steady states can be found, which is especially useful for large biochemical models whose kinetic parameters are not well known. The best available algorithm computes all connected semi-organizations of the network and uses them as a basis from which all organizations are obtained. However, their number grows combinatorially with the size of the network, and hence they cannot be computed for genome-scale reconstructions.
+\subheading{Results:} We show that the joins of semi-organizations form a lattice whose join-irreducible elements, the irreducible semi-organizations, are the smallest family that generates every semi-organization, and that each of them is a minimal semi-organization of the elementary reaction closures (ERCs) that characterize its generative novelty. On this basis we present an algorithm that computes the irreducible semi-organizations by completing ERCs along fundamental complementarities, and then decides by linear programming which of them are organizations. We verify it against brute-force enumeration on \nCorNets{} BioModels networks. It is faster than the algorithm of Centler et al.\ on \nStOneOurs{} of \nStOneN{} larger networks, and on genome-scale reconstructions from BioModels and BiGG, where the basis of that algorithm cannot be computed, it computes the irreducible semi-organizations and their organization status.
+\subheading{Availability and implementation:} Python implementation in pyCOT, \url{https://github.com/tveloz/pyCOT} (folder \texttt{projects/COT\_Fundamental\_Generators\_Exploration}).
+\subheading{Contact:} \href{mailto:tomas.velozg@utem.cl}{tomas.velozg@utem.cl}
+\subheading{Supplementary information:} Supplementary data are available at \textit{Bioinformatics} online.}
+
+\maketitle
+
+% =========================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Chemical Organization Theory (COT)~\citep{seminal} relates the structure of a reaction network to its long-term dynamics by means of \emph{organizations}, sets of species that are closed (no reaction among them produces a species outside the set) and self-maintaining (some strictly positive flux through all their reactions produces every species at a non-negative net rate). The relation holds for the ordinary differential equations of the network under any kinetics in which the rate of each reaction is continuous in the concentrations and positive exactly when all its reactants are present~\citep{peter2011relation}, and it concerns the set of species with positive concentration in a state: that set is an organization at every fixed point~\citep{seminal}, and other attractors are characterized by families of sets with similar properties~\citep{peter2011relation,peter2021linking,peter2023computing}. The independence of the kinetic specification has made COT applicable to atmospheric chemistry~\citep{centler2007chemical}, virus dynamics~\citep{matsumaru2006chemical}, the checking of biological models~\citep{kaleta2009using}, the origin of life~\citep{hordijk2018autocatalytic}, ecological interactions and endosymbiosis~\citep{veloz2020complexity,veloz2021toward,veloz2021reaction} and resilience~\citep{veloz2022towards,veloz2023markovian}, among others, and it makes COT particularly valuable for genome-scale metabolic reconstructions, which describe thousands of reactions whose stoichiometry is known but whose rate laws and parameters mostly are not~\citep{king2016bigg}.
+
+However, computing the organizations of large networks remains elusive~\citep{peter2026review}. Finding a reactive organization is NP-hard, even in mass- and flux-consistent networks~\citep{milreu2010enumerating}. The constructive algorithm of \citet{centler2008computing,centler2010parallel}, to our knowledge the most efficient general method, first computes the connected semi-organizations of the network and then combines them to obtain all organizations, but the number of connected semi-organizations can grow exponentially with the number of species. \nw{\citet{peter2023computing} compute distributed organizations, a generalization of organizations to compartmentalized systems, by enumerating sets of organizational reactions (SORs) with a sequence of mixed-integer linear programs; in the results distributed with their code, the enumeration does not complete on \nDoIncomplete{} of the \nDoN{} BioModels networks with at least 150 reactions (Section~\ref{sec:results-dorg}).} In practice, therefore, COT has been applied to networks of at most a few hundred reactions.
+
+In previous work~\citep{synergy_complementarity} we analysed the structural reasons for this growth. Semi-organizations are generated by \emph{elementary reaction closures} (ERCs), the closures of the reactants of single reactions~\citep{veloz2019existence}, partially ordered by inclusion in the \emph{ERC hierarchy}. A combination of ERCs yields something new only through \emph{synergy}, when together they trigger a reaction that none of them triggers alone, or through \emph{complementarity}, when one of them produces a species that another consumes, and the \emph{fundamental} forms of these relations, those that are minimal in the hierarchy, suffice to pass from a semi-organization to the next one~\citep[Theorem~1]{synergy_complementarity}. That analysis, however, did not provide an algorithm. In this article we develop one, and our contribution consists of three claims.
+\begin{enumerate}
+\item[(1)] The joins of semi-organizations form a finite lattice whose join-irreducible elements, the \emph{irreducible} semi-organizations, are the smallest family that generates every semi-organization by joins.
+\item[(2)] Every irreducible semi-organization is a minimal semi-organization of each ERC of its novelty. Hence the irreducibles can be computed by a search from each ERC that adds fundamental complementarities only.
+\item[(3)] The algorithm agrees with brute-force enumeration, it is faster than the constructive algorithm on networks of hundreds of reactions, and on genome-scale reconstructions from BiGG and BioModels it terminates in minutes, where the constructive algorithm does not.
+\end{enumerate}
+Section~\ref{sec:methods} develops the lattice, the irreducibles and the algorithm, Section~\ref{sec:results} reports the computations, and Section~\ref{sec:discussion} discusses their implications and the problems that remain open. The Supplementary Material contains a glossary (Table~\ref{S-tab:glossary}), the proofs (Section~\ref{S-app:proofs}), a worked example (Section~\ref{S-app:example}) and the reproducibility information (Section~\ref{S-app:repro}).
+
+% =========================================================================
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Reaction networks, semi-organizations and organizations}
+\label{sec:rn}
+
+A reaction network $(\Ms,\Rs)$ consists of a finite set $\Ms$ of species and a finite set $\Rs$ of reactions. Each reaction $r$ has a set $\supp(r)\subseteq\Ms$ of reactants (its \emph{support}) and a set $\prods(r)\subseteq\Ms$ of products, with positive stoichiometric coefficients; a reaction with $\supp(r)=\emptyset$ is an \emph{inflow} reaction. For $X\subseteq\Ms$, $\Rs_X=\{r\in\Rs:\ \supp(r)\subseteq X\}$ is the set of reactions that can fire using species of $X$ only, $\supp(X)$ and $\prods(X)$ are the unions of the supports and of the products of the reactions of $\Rs_X$, and $\reqs(X)=\supp(X)\setminus\prods(X)$ is the set of species that $X$ consumes and does not produce, its \emph{required} species.
+
+A set $X$ is \emph{closed} if $\prods(X)\subseteq X$; its closure $\clos(X)$ is the smallest closed set that contains it, which in metabolic network analysis is the scope of the seed set $X$~\citep{ebenhoh2004structural}. The \emph{join} of a family $\Af$ of sets of species is $\bigvee\Af=\clos(\bigcup\Af)$, and $X\js Y=\bigvee\{X,Y\}$. The \emph{inflow closure} $\Ej=\clos(\emptyset)$, the set of species produced from the inflow reactions, is contained in every closed set, and $\prods(\Ej)=\Ej$ (Lemma~\ref{S-lem:closure}). Sets of species are written in italics, and sets whose elements are sets in bold.
+
+A set $X$ is \emph{semi-self-maintaining} if $\reqs(X)=\emptyset$, and \emph{reactive} if $X\subseteq\supp(X)\cup\prods(X)$. It is \emph{self-maintaining} if there is a flux vector $\mathbf v\in\mathbb R^{\Rs}$ with $\mathbf v_r>0$ for $r\in\Rs_X$, $\mathbf v_r=0$ otherwise, and $(\mathbf S\mathbf v)_s\geq0$ for every $s\in X$, where $\mathbf S$ is the stoichiometric matrix; deciding self-maintenance is a linear program (LP).
+
+In the original formulation of COT~\citep{seminal}, semi-organizations and organizations are not required to be connected or reactive. Let $\Gamma^{\mathrm{all}}_X$ be the graph whose vertices are the species of $X$, two species being adjacent if both occur in a common reaction of $\Rs_X$. In~\citet[Def.~9]{synergy_complementarity}, $X$ is connected if it is reactive and $\Gamma^{\mathrm{all}}_X$ is connected; in~\citet{centler2008computing}, connectivity does not require reactivity, and the species produced by inflow are adjacent to each other. We restrict the first definition by excluding $\Ej$: $X$ is \emph{inflow-free connected} if it is reactive and the subgraph $\Gamma_X$ of $\Gamma^{\mathrm{all}}_X$ induced by $X\setminus\Ej$ is non-empty and connected. From now on, \emph{connected} means inflow-free connected, and the other notions are named explicitly when they are used.
+
+\begin{defi}
+\label{defi:so}
+A \emph{semi-organization} is a set of species that is closed, semi-self-maintaining and connected; an \emph{organization} is a self-maintaining semi-organization. $\Sos$ denotes the set of semi-organizations.
+\end{defi}
+
+\paragraph{The constructive algorithm.} Starting from $\Ej$, the algorithm of~\citet{centler2008computing} takes the semi-organizations found so far in increasing order of size, adds the missing reactants of a reaction that involves the set, and closes the result; while the closed set consumes a species that it does not produce, it adds, in every combination, the reactants of a reaction producing that species, and closes again. Its basis consists of the semi-organizations of the network and of the network without inflow that are connected in its sense, and all organizations are obtained from unions of members of the basis. The basis can therefore contain sets that are not reactive or that are connected through inflow only, and, as Section~\ref{sec:lattice} shows, it can be much larger than a family that generates its members by joins.
+
+\subsection{Elementary reaction closures, synergy and complementarity}
+\label{sec:erc}
+
+The \emph{elementary reaction closure} (ERC) of a reaction $r$ is $\ERCs(r)=\clos(\supp(r))$, and $\Es=\{\ERCs(r):r\in\Rs\}$~\citep{veloz2019existence,synergy_complementarity}. Distinct reactions may have the same ERC, every reaction with $\supp(r)\subseteq\Ej$ has the ERC $\Ej$, and every ERC $E\neq\Ej$ is connected (Lemma~\ref{S-lem:conn}). Ordered by inclusion, $\Es$ is the \emph{ERC hierarchy}~\citep[\S3.2]{synergy_complementarity}. For $X\subseteq\Ms$, $\EX{X}=\{E\in\Es:\ E\subseteq X\}$; if $X$ is closed, a reaction $r$ belongs to $\Rs_X$ if and only if $\ERCs(r)\in\EX{X}$, and $\EX{X}$ is a down-set of the hierarchy (Lemma~\ref{S-lem:ercs}). A \emph{generator} is a set $\mathbf G\subseteq\Es$, and it generates the closed set $\bigvee\mathbf G$~\citep[Defs.~11, 16]{synergy_complementarity}; every closed set $X$ with $\prods(X)=X$ is generated by $\EX{X}$ (Lemma~\ref{S-lem:ercs}).
+
+For a family $\Af$ of closed sets, the join $\bigvee\Af$ is \emph{synergetic} if $\Rs_{\bigvee\Af}\supsetneq\bigcup_{A\in\Af}\Rs_A$, that is, if some reaction fires in the join and in none of its members, and \emph{free} otherwise~\citep[Def.~18]{synergy_complementarity}. For a species $s$, the \emph{minimal producers} $\minprod(s)$ are the $\subseteq$-minimal ERCs $E$ with $s\in\prods(E)$, and the \emph{minimal consumers} $\mincons(s)$ the $\subseteq$-minimal ERCs $E$ with $s\in\reqs(E)$; a pair $E'\in\minprod(s)$, $E''\in\mincons(s)$ is a \emph{fundamental complementarity}~\citep[Defs.~27, 28]{synergy_complementarity}.
+
+\subsection{The lattice of joins of semi-organizations}
+\label{sec:lattice}
+
+The join of two semi-organizations is closed, semi-self-maintaining and reactive, but it need not be connected, and hence $\Sos$ is not closed under joins. For example, in the network
+\begin{equation}
+\label{eq:triple}
+a\to2a,\quad b\to2b,\quad c\to2c,\quad a+b+c\to a+b+c+e,
+\end{equation}
+$\{a\}$, $\{b\}$ and $\{c\}$ are semi-organizations, $\{a\}\js\{b\}=\{a,b\}$ is not connected, since no reaction involves both $a$ and $b$, and $\{a,b\}\js\{c\}=\{a,b,c,e\}$ is a semi-organization, connected by the last reaction. We therefore work with the set $\Jn$ of closed, semi-self-maintaining and reactive sets, which we use as an auxiliary structure and do not compute. For $X\in\Jn$, the \emph{components} of $X$ are the sets $C\cup\Ej$, $C$ the vertex set of a connected component of $\Gamma_X$.
+
+\begin{lem}
+\label{lem:fixed}
+$X\in\Jn$ if and only if $\prods(X)=X$. If $X\in\Jn$, every component of $X$ is a semi-organization, $X$ is the union of $\Ej$ and its components, distinct components share no species outside $\Ej$, and every reaction of $\Rs_X$ with a reactant outside $\Ej$ belongs to $\Rs_{Y}$ for exactly one component $Y$.
+\end{lem}
+
+\begin{prop}
+\label{prop:join}
+\begin{enumerate}
+\item[(a)] For every family $\Af\subseteq\Jn$, $\bigvee\Af\in\Jn$. Hence $(\Jn,\subseteq)$ is a finite lattice in which $\bigvee\Af$ is the least upper bound of $\Af$, with least element $\Ej$.
+\item[(b)] Every member of $\Jn$ is the join of its components. Hence $\Jn=\{\bigvee\Af:\ \Af\subseteq\Sos\}$, and $\Sos$ is the set of connected members of $\Jn$.
+\item[(c)] If $S$ is closed and connected, $s\in\reqs(S)$ and $E'\in\minprod(s)$, then $S\js E'$ is connected.
+\end{enumerate}
+\end{prop}
+
+\begin{lem}
+\label{lem:onecomp}
+Let $E\in\Es$, $E\neq\Ej$, and $X\in\Jn$ with $E\subseteq X$. Then $E$ is contained in exactly one component of $X$. Hence every $\subseteq$-minimal member of $\{X\in\Jn:\ E\subseteq X\}$ is a semi-organization.
+\end{lem}
+
+The greatest member $X^{\max}=\bigvee\Jn$ of $\Jn$ bounds every semi-organization: its components are the maximal semi-organizations (Corollary~\ref{S-cor:max}). An ERC is \emph{live} if it is contained in $X^{\max}$, and $\Live=\EX{X^{\max}}$; no semi-organization contains an ERC that is not live. The live ERCs are computed without search, by the analogue of the reduction algorithm for the maximal RAF set~\citep{hordijk2004detecting}:
+
+\begin{prop}
+\label{prop:max}
+Let $\Es_0=\Es$ and $\Es_{k+1}=\{E\in\Es_k:\ \reqs(E)\subseteq\bigcup_{E'\in\Es_k}\prods(E')\}$. The sequence decreases and becomes stationary at some $\Es_\infty$. Then $\Es_\infty=\Live$ and $X^{\max}=\bigcup\Es_\infty$.
+\end{prop}
+
+\subsection{The irreducible semi-organizations}
+\label{sec:irr}
+
+Some semi-organizations are joins of the semi-organizations they contain, whereas others contain a part that no combination of smaller semi-organizations accounts for. To distinguish the two cases, we compare a semi-organization with the join of all the semi-organizations it strictly contains.
+
+\begin{defi}
+\label{defi:irr}
+For $X\in\Sos$, the \emph{lower join} of $X$ is $X_*=\bigvee\{Y\in\Sos:\ Y\subsetneq X\}$. $X$ is \emph{reducible} if $X_*=X$, and \emph{irreducible} otherwise; $\Irr$ is the set of irreducible semi-organizations. The \emph{novelty} of $X$ is $\Nov(X)=\EX{X}\setminus\EX{X_*}$.
+\end{defi}
+
+\begin{lem}
+\label{lem:low}
+Let $X\in\Sos$.
+\begin{enumerate}
+\item[(a)] $X_*\in\Jn$, and every member of $\Jn$ strictly contained in $X$ is contained in $X_*$.
+\item[(b)] $X$ is irreducible if and only if $\Nov(X)\neq\emptyset$, and then $X_*$ is the greatest member of $\Jn$ strictly contained in $X$.
+\item[(c)] $X$ is reducible if and only if $X=\bigvee\Af$ for a family $\Af$ of semi-organizations strictly contained in $X$.
+\item[(d)] The join-irreducible elements of the lattice $\Jn$ are exactly the irreducible semi-organizations.
+\end{enumerate}
+\end{lem}
+
+The novelty is the lattice form of the productive novelty of~\citet{synergy_complementarity}, the set of ERCs that a semi-organization contributes beyond the join of all the semi-organizations below it. The families of (c) need at most $\max(k,2)$ members, $k$ the largest number of reactants of a reaction (Proposition~\ref{S-prop:families}): in~\eqref{eq:triple}, $\{a,b,c,e\}$ is the join of $\{a\}$, $\{b\}$ and $\{c\}$, whereas the join of any two of them has two components.
+
+\begin{thm}[Basis]
+\label{thm:basis}
+\begin{enumerate}
+\item[(a)] Every member of $\Jn$ is the join of the irreducible semi-organizations it contains.
+\item[(b)] If every semi-organization is the join of some members of a family $\boldsymbol{\mathcal G}\subseteq\Sos$, then $\Irr\subseteq\boldsymbol{\mathcal G}$.
+\end{enumerate}
+Hence $\Irr$ is the least family of semi-organizations that generates $\Sos$, and $\Jn$, by joins.
+\end{thm}
+
+This is the representation of a finite lattice by its join-irreducible elements~\citep{birkhoff1967lattice,davey2002introduction}; by Lemma~\ref{lem:low}(d), these are semi-organizations. In particular, every family of semi-organizations that generates all of them by joins contains $\Irr$. The simplest irreducibles are the minimal semi-organizations, the atoms of $\Jn$, called \emph{elementary}~\citep[Def.~31]{synergy_complementarity}; they do not, in general, generate $\Sos$ (Section~\ref{S-app:example}).
+
+\subsection{Irreducibles as minimal semi-organizations of ERCs}
+\label{sec:min}
+
+\begin{defi}
+\label{defi:min}
+For $E\in\Es\setminus\{\Ej\}$, $\Min(E)$ is the set of $\subseteq$-minimal members of $\{X\in\Sos:\ E\subseteq X\}$, and $\Fam=\bigcup_{E\in\Es\setminus\{\Ej\}}\Min(E)$.
+\end{defi}
+
+By Lemma~\ref{lem:onecomp}, $\Min(E)$ is also the set of $\subseteq$-minimal members of $\{X\in\Jn:\ E\subseteq X\}$, and it is non-empty if and only if $E$ is live. It may have several members, and a semi-organization may belong to $\Min(E)$ for several ERCs $E$.
+
+\begin{prop}
+\label{prop:reducible}
+\begin{enumerate}
+\item[(a)] If $X\in\Irr$ and $E\in\Nov(X)$, then $E\neq\Ej$ and $X\in\Min(E)$.
+\item[(b)] Let $E\in\Es\setminus\{\Ej\}$ and $X\in\Min(E)$. Either $X$ is irreducible and $E\in\Nov(X)$, or $X$ is reducible and $X=X_*$ is a synergetic join, in which every reaction $r$ with $\ERCs(r)=E$ fires in $X$ and in no semi-organization strictly contained in $X$.
+\end{enumerate}
+\end{prop}
+
+\begin{cor}
+\label{cor:irr-from-min}
+For every $E\in\Es\setminus\{\Ej\}$, $\{X\in\Irr:\ E\in\Nov(X)\}=\Min(E)\cap\Irr$. Moreover $\Irr\subseteq\Fam$, and $\Irr=\{X\in\Fam:\ X_*\neq X\}$.
+\end{cor}
+
+\begin{lem}
+\label{lem:restrict}
+For every $X\in\Sos$, $X_*=\bigvee\{Y\in\Min(E):\ E\in\EX{X}\setminus\{\Ej\},\ Y\subsetneq X\}$.
+\end{lem}
+
+Computing $\Irr$ thus reduces to computing $\Min(E)$ for every live ERC $E\neq\Ej$: the irreducibles are the members $X$ of $\Fam$ whose lower join, computed from the sets $\Min(E)$ of the ERCs contained in $X$, differs from $X$. $\Fam$ may contain reducible members, by the second case of Proposition~\ref{prop:reducible}(b) (Section~\ref{S-app:example}).
+
+\subsection{Computing the minimal semi-organizations}
+\label{sec:search}
+
+We compute $\Min(E)$ by a search over generators. A \emph{state} of the search is a set $S=\bigvee\mathbf G$ generated by a generator $\mathbf G$ that contains $E$. The search starts from $S=E$ and passes from a state $S$ to states $S\js E'=\bigvee(\mathbf G\cup\{E'\})$, each obtained by adding one ERC to the generator. A state that is not a semi-organization requires a species $s$; every semi-organization that contains $S$ produces $s$, and it then contains a \emph{minimal} producer of $s$:
+
+\begin{lem}
+\label{lem:inside}
+Let $X\in\Sos$, let $S\subseteq X$ be generated by a generator, and let $s\in\reqs(S)$. Then some $E'\in\minprod(s)$ satisfies $E'\subseteq X$. Every such $E'$ is live, and $S\subsetneq S\js E'\subseteq X$. Moreover, some $E''\in\mincons(s)$ is contained in $S$.
+\end{lem}
+
+We call $S\js E'$, for $s\in\reqs(S)$ and $E'\in\minprod(s)$, the \emph{completion} of $S$ on $s$ by $E'$. By Lemma~\ref{lem:inside}, a completion adds the producer of a fundamental complementarity whose consumer already lies in $S$, a specialization of~\citet[Lemmas~9 and~11]{synergy_complementarity}, and every minimal semi-organization of $E$ is reached from $E$ by a sequence of completions. The number $|\minprod(s)\cap\Live|$ of live minimal producers is the \emph{branching factor} of the search at $S$, and the search chooses the required species that minimizes it. When the branching factor is $0$ or $1$, the search stops or continues without branching; when it is larger, a sequence of $k$ required species with $b$ live minimal producers each may lead to $b^k$ states.
+
+Algorithm~\ref{alg:search} computes $\Min(E)$ for all live ERCs $E\neq\Ej$, the \emph{seeds}, in one search. A state obtained by completions from several seeds is stored once and carries a \emph{label} $\mathbf L(S)$, the set of seeds whose search it belongs to; $\mathbf K$ is the set of semi-organizations found so far. Line~4 removes from the label every seed contained in a known semi-organization strictly inside $S$, since no semi-organization obtained from $S$ would then be minimal for it; sharing the states thus lets a semi-organization found from one seed prune the searches of all the others. Line~8 keeps only the $\subseteq$-minimal completions, and ties in line~3 are broken by a fixed order, which makes every run deterministic.
+
+\begin{algorithm}[!t]
+\caption{Completion search for the minimal semi-organizations of the live ERCs}
+\label{alg:search}
+\begin{algorithmic}[1]
+\small
+\Require $\Live$; the sets $\minprod(s)\cap\Live$
+\Ensure $\mathbf F_E=\Min(E)$ for every seed $E\in\boldsymbol\Sigma=\Live\setminus\{\Ej\}$
+\State $\mathbf Q\gets\boldsymbol\Sigma$, with $\mathbf L(E)=\{E\}$; $\mathbf K\gets\emptyset$; $\mathbf F_E\gets\emptyset$ for $E\in\boldsymbol\Sigma$
+\While{$\mathbf Q\neq\emptyset$}
+  \State remove from $\mathbf Q$ a state $S$ with the fewest species
+  \State $\mathbf L(S)\gets\mathbf L(S)\setminus\bigcup\{\EX{Y}:\ Y\in\mathbf K,\ Y\subsetneq S\}$
+  \If{$\reqs(S)=\emptyset$}
+    \State $\mathbf K\gets\mathbf K\cup\{S\}$; $\mathbf F_E\gets\mathbf F_E\cup\{S\}$ for $E\in\mathbf L(S)$
+  \ElsIf{$\mathbf L(S)\neq\emptyset$}
+    \State choose $s\in\reqs(S)$ minimizing $|\minprod(s)\cap\Live|$; let $\mathbf C$ be the $\subseteq$-minimal sets among $S\js E'$, $E'\in\minprod(s)\cap\Live$
+    \For{$T\in\mathbf C$}
+      \State insert $T$ into $\mathbf Q$ with $\mathbf L(T)=\emptyset$ if $T\notin\mathbf Q$; $\mathbf L(T)\gets\mathbf L(T)\cup\mathbf L(S)$
+    \EndFor
+  \EndIf
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+\begin{thm}[Correctness]
+\label{thm:search}
+Algorithm~\ref{alg:search} terminates, removes every closed set from $\mathbf Q$ at most once, visits only connected states, and returns $\mathbf F_E=\Min(E)$ for every $E\in\boldsymbol\Sigma$.
+\end{thm}
+
+Once $\Min(E)$ is known for every seed, $\Irr$ follows from Corollary~\ref{cor:irr-from-min} and Lemma~\ref{lem:restrict}.
+
+\subsection{From the irreducibles to the organizations}
+\label{sec:orgs}
+
+By Theorem~\ref{thm:basis}(a), a member of $\Jn$ is determined by the set of irreducibles it contains, and the sets of irreducibles that arise in this way are the closed sets of the closure operator that maps a set of irreducibles to the irreducibles contained in its join. Every member of $\Jn$ can therefore be listed exactly once, with polynomial delay, by NextClosure~\citep{ganter2010two} over $\Irr$~\citep[Ch.~1]{ganter1999formal}; since $\Jn$ need not be distributive~\citep{veloz2020complexity}, an arbitrary down-set of irreducibles does not determine a member of $\Jn$. The cost of the enumeration is proportional to $|\Jn|$, which can be exponential in $|\Irr|$, and we do not pursue it here. Self-maintenance is decided by one LP per semi-organization, and the disconnected members of $\Jn$ need none:
+
+\begin{cor}
+\label{cor:orgcomp}
+A member of $\Jn$ is self-maintaining if and only if each of its components is.
+\end{cor}
+
+In this article we compute the irreducible semi-organizations and decide which of them are organizations. A worked example of the notions and of Algorithm~\ref{alg:search}, on a network of 15 reactions with 8 irreducibles and 15 semi-organizations, is in Section~\ref{S-app:example}.
+
+% =========================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Implementation and data}
+\label{sec:impl}
+
+The algorithm is implemented in Python. Sets of species and of ERCs are bit vectors, and the closure uses an index from each species to the ERCs that have a reaction whose support contains it. Self-maintenance is decided by the LP of pyCOT, solved with SciPy. We reimplemented the constructive algorithm of~\citet{centler2008computing} on the same bit vectors, with our closure, so that the two algorithms are compared on equal terms. All computations ran on one core of a laptop (Intel Core i7-1185G7, 3.0\,GHz, 32\,GB RAM, Python 3.14); times are minima over three interleaved runs. We use three corpora from BioModels~\citep{malik2020biomodels} and BiGG~\citep{king2016bigg}: (i) \nCorKept{} BioModels networks with more than 5 and at most 80 reactions; (ii) \nStOnePop{} networks with 81 to 250 reactions, for the comparison with the constructive algorithm; (iii) \nCandNets{} genome-scale metabolic reconstructions with at least 300 reactions.
+
+\subsection{Correctness}
+\label{sec:results-correct}
+
+We compared our algorithm and the constructive algorithm with a brute-force reference that computes $\Jn$ by listing every join of ERCs exactly once, by Close-by-One~\citep{kuznetsov1993fast} with incremental closures, keeps the joins with $\prods(X)=X$, and takes the connected ones as the semi-organizations. The three agree on every network of corpus (i), with no time limit for the reference. Table~\ref{tab:correct} reports, by number of reactions, the mean, minimum and maximum of the number of members of $\Jn$, of semi-organizations and of irreducibles, and of the organizations among them. In total, \nCorIrrOrg{} of the \nCorIrr{} irreducibles and \nCorSOOrg{} of the \nCorSO{} semi-organizations are organizations, and non-elementary irreducibles occur in \nCorIrrGtElem{} networks. On these small networks the LPs take most of the time: the algorithm takes \nCorTPipe\,s in total from the reactions to $\Irr$, the LPs for the irreducibles \nCorTLPIrr\,s, and those for all semi-organizations \nCorTLPSO\,s, \nBigTLPSO{} minutes of which are spent on the \nBigSO{} semi-organizations of \nCorBig{} (\nBigRxn{} reactions), none of which is an organization.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{tab_correct.tex}
+\caption{Corpus (i), BioModels networks with \nCorMinRxn{} to 80 reactions, by number of reactions: mean (minimum--maximum) over the networks of the number of members of $\Jn$ other than $\Ej$ (joins), of semi-organizations and of irreducibles, and of the organizations among them; total time over the networks of the bin of the algorithm from the reactions to $\Irr$, of the LPs for the irreducibles, and of the LPs for all semi-organizations.}
+\label{tab:correct}
+\end{table*}
+
+The difference between the two outputs is illustrated by BIOMD0000000109, a model of the mammalian cell cycle with \nFigRxn{} reactions: the constructive algorithm lists \nFigInit{} semi-organizations of the network connected in its sense, \nFigSets{} of them reactive, and its basis has \nFigBasis{} members, whereas our algorithm returns \nFigIrr{} irreducibles, all among them, of which \nFigIrrOrg{} are organizations (Fig.~\ref{S-fig:twobases}).
+
+\subsection{Comparison with the constructive algorithm}
+\label{sec:results-centler}
+
+We compare the time from the reactions to $\Irr$ with the time from the reactions to the basis of the constructive algorithm, each with a budget of 300\,s, in stages of increasing size, until the comparison is decided: a stage is decided when, on the networks where the two times differ, a sign test rejects equality at level $0.01$ and the median ratio of the times is at least 2. On corpus (ii), our algorithm is faster on \nStOneOurs{} of \nStOneN{} networks ($p=\nStOneP$), with a median ratio of \nStOneRatio{} (Table~\ref{tab:centler}); the basis reaches \nStOneMaxBasis{} members on \nStOneMaxBasisNet. On the two genome-scale reconstructions of \textit{E.~coli}, iAF1260 and iML1515, the constructive algorithm does not complete its basis within the budget, whereas our algorithm, LPs included, returns \nEIafIrr{} and \nEImlIrr{} irreducibles, of which \nEIafIrrOrg{} and \nEImlIrrOrg{} are organizations, in \nEIafT{} and \nEImlT.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{tab_centler_stages.tex}
+\caption{Corpus (ii) and the genome-scale reconstructions iAF1260 and iML1515 of \textit{E.~coli}. This work: number of irreducibles, organizations among them (time of their LPs), and total time from the reactions to their organization status. Constructive algorithm: reactive semi-organizations of the network connected in its sense, organizations among them (time of their LPs), members of its basis, and time to obtain the basis. Budget 300\,s per computation; $^\dagger$: LPs not completed within the budget (lower bound). Below the line: networks on which the constructive algorithm does not complete its basis within the budget.}
+\label{tab:centler}
+\end{table*}
+
+\subsection{Comparison with the enumeration of sets of organizational reactions}
+\label{sec:results-dorg}
+
+\nw{\citet{peter2023computing} compute distributed organizations, of which the organizations of a network are the case with a single compartment, by enumerating the SORs of the network from the largest downwards with mixed-integer linear programs and integer cuts, up to a solution pool of 50{,}000; the cost of their method therefore grows with the number of SORs. As their implementation requires a full licence of a commercial solver, we compare with the results table distributed with their code, on the \nDoN{} BioModels networks of that table with \nDoRxnMin{} to \nDoRxnMax{} reactions (Supplementary Table~\ref{S-tab:dorg}). The enumeration reaches the limit of 50{,}000 SORs on \nDoCap{} of these networks, and the first program reaches its time limit without a SOR on \nDoMilp{} more; the step that computes the ERCs and the SORs takes a median of \nDoTheirSorMed{} (maximum \nDoTheirSorMax), and the complete computation a median of \nDoTheirAllMed{} (maximum \nDoTheirAllMax{}, on \nDoTheirAllMaxNet). On the same networks our algorithm computes the irreducibles, at most \nDoIrrMax{} per network, and decides which of them are organizations in a median of \nDoOursTotMed{} (maximum \nDoOursTotMax). The machines differ, and so do the outputs, an enumeration of the SORs against the least generating family of the semi-organizations; the comparison therefore measures the difference in cost between enumerating a lattice and computing its join-irreducible elements, rather than a speed-up on equal terms.}
+
+\subsection{Genome-scale metabolic networks}
+\label{sec:results-large}
+
+Each network of corpus (iii) is processed. One network has only 6 live ERCs, too few for the binned statistics, and we report the remaining \nLargeNets{} networks, all with at least 128 live ERCs; \nLargeOverK{} of them have more than 1{,}500 reactions. We measure the size of a network by $n_{\mathrm{live}}=|\Live\setminus\{\Ej\}|$, group the networks in bins of $n_{\mathrm{live}}$, report every quantity per bin as a median, and fit every power law on the bin medians (Table~\ref{tab:scaling}, Fig.~\ref{fig:scaling}). The organization status of the irreducibles was decided for all \nOrgScNets{} networks: in total, \nOrgScIrrOrg{} of the \nOrgScIrr{} irreducibles are organizations, a median of \nOrgScFracMed\% per network.
+
+\begin{table*}[!t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{tab_scaling.tex}
+\caption{Corpus (iii), genome-scale metabolic networks, by number of live ERCs ($\Ej$ excluded): number of networks, and medians of the number of reactions, of the number of irreducibles and of the organizations among them, of $|\Fam|$, of the number of states removed from the queue, and of the times of the ERCs, of Algorithm~\ref{alg:search}, and of the LPs that decide which irreducibles are organizations. The LPs were run separately from the other computations, on the same machine.}
+\label{tab:scaling}
+\end{table*}
+
+The network with the most reactions, \nLargeBiggest{} (\nLargeBiggestRxn{} reactions), has an inflow closure of \nBigEzero{} of its \nLargeBiggestSp{} species; its \nBigInEzero{} reactions with $\supp(r)\subseteq\Ej$ all have the ERC $\Ej$, and the remaining reactions form \nLargeBiggestLive{} ERCs, all of them live. Hence it has fewer live ERCs than most of the other networks, and Algorithm~\ref{alg:search} yields its \nLargeBiggestIrr{} irreducibles in \nLargeBiggestErc\,s: the number of ERCs, rather than the number of reactions, determines the cost of the computation~\citep{synergy_complementarity}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.48\textwidth]{figures/scaling_time_single.png}\hfill
+\includegraphics[width=0.48\textwidth]{figures/scaling_basis.png}
+\caption{Genome-scale metabolic networks, against the number of live ERCs ($\Ej$ excluded), log-log: (left) time of Algorithm~\ref{alg:search}; (right) $|\Irr|$ and $|\Fam|$, with power laws fitted on the bin medians (dashed). Points per network, and bin medians with interquartile ranges.}
+\label{fig:scaling}
+\end{figure*}
+
+The irreducibles and the minimal semi-organizations grow sublinearly with the number of live ERCs (exponents \nFitIrrBins{} and \nFitGensBins{}), whereas the states of the search grow faster (\nFitStErcBins{}) and its time faster still (\nFitTErcBins{}), yet below the time of the ERCs and of the LPs. The states are explained by the branching factor, and the time by the depth of the hierarchy. Fig.~\ref{fig:topology} shows, for each of the \nTopoSpNets{} networks, the shares of its required species with one, two, and three or more live minimal producers; their medians over the networks are \nTopoUniqueMed\%, \nTopoTwoMed\% and \nTopoThreeMed\%. Hence the branching factor is $1$ for most required species, so that the search adds an ERC without branching, and the mean branching factor per required species has a median of \nTopoMinprodMed. In a regression of the logarithm of the number of states, the number of live ERCs alone explains $R^2=\nTopoRtwoLive$, and adding the mean number of live minimal producers per required species raises it to $R^2=\nTopoRtwoBoth$. The depth of the hierarchy, in contrast, affects not the number of states but the cost of each, and it is correlated with the time of the search ($\rho=\nTopoRhoDepthTime$ with the number of levels of the live hierarchy, median \nTopoLevelsMed).
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/topology_B3.png}
+\caption{Genome-scale metabolic networks: states of Algorithm~\ref{alg:search} per seed against the share of required species with one (circles), two (squares), and three or more (triangles) live minimal producers; each network contributes one point of each shape. Colour: number of live ERCs.}
+\label{fig:topology}
+\end{figure}
+
+% =========================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+We have shown that the irreducible semi-organizations, the join-irreducible elements of the lattice of joins of semi-organizations, are the smallest basis from which every semi-organization is obtained, that each of them is a minimal semi-organization of the ERCs of its novelty, and that they can be computed by a search that adds fundamental complementarities only. The algorithm is faster than the constructive algorithm wherever the comparison can be made, and it terminates on genome-scale networks with several thousand reactions, where the basis of the constructive algorithm cannot be obtained. The irreducibles, computed at genome scale without kinetic parameters, are the indivisible self-sustaining units of a network, and their joins are typed. They make it possible to ask how autocatalytic motifs combine in prebiotic chemistry~\citep{blokhuis2020universal}, whether acquired pathways attach to existing irreducibles~\citep{pal2005adaptive}, whether species with a single minimal producer mark the essential reactions of minimal cells~\citep{breuer2019essential}, whether synergetic joins predict epistasis between metabolic modules~\citep{segre2005modular}, and which joins underlie complementation in consortia and endosymbioses~\citep{frioux2018scalable,veloz2021toward,veloz2021reaction}.
+
+The joins of irreducibles can be read in analogy with the interactions between species in ecology (Section~\ref{S-app:example}). In a free join whose parts share a species that one of them consumes, a part that is not self-maintaining may become so while the other is unaffected, a form of commensalism; in a synergetic join, the new reactions may consume species of a part and destroy its self-maintenance while the other is unaffected, a form of amensalism. Hence the organization status of a join follows from that of its parts in neutral joins, free joins whose parts share no consumed species; in the other free joins, self-maintaining parts still give a self-maintaining join, since their fluxes add, but not conversely; and in synergetic joins not even this holds. LPs are therefore needed for the irreducibles and for the joins that are not neutral. Characterizing these interactions through the synergies and complementarities among irreducibles, and relating them to the non-classical structure of organization lattices~\citep{veloz2020complexity}, is a direction that this work opens, and selective unfoldings of the lattice guided by them are a natural continuation of the algorithm.
+
+\nw{The same approach may apply to distributed organizations. \citet{peter2023computing} observe that the SORs of a network form a lattice, and suggest that a combinatorial build-up from basic SORs could replace their enumeration. Our results indicate a form for that build-up: the join-irreducible elements of a finite lattice are its least generating family (Theorem~\ref{thm:basis}), and when each of them is minimal for some element of a small generating set, as the irreducible semi-organizations are for the ERCs of their novelty (Corollary~\ref{cor:irr-from-min}), they can be computed by a search that does not visit the rest of the lattice. Whether the join-irreducible SORs admit such a characterization, and whether distributed organizations can be assembled from irreducible semi-organizations, is an extension of this work that we leave for the future.}
+
+Concerning the complexity of computing organizations, the analysis of Section~\ref{sec:results-large} indicates that the number of live minimal producers per required species is crucial, and in the metabolic networks most required species have a single one; this is why our algorithm terminates on large networks, as the combinatorial branching is avoided. Other classes of networks, for instance random catalytic polymer networks~\citep{kauffman1986autocatalytic,hordijk2004detecting}, may produce their species through many alternative minimal producers, and on them branching factors larger than $1$ may prevail. Stating bounds in terms of this or other parameters, and proving the search fixed-parameter tractable in it, is a problem this work leaves open.
+
+\section*{Acknowledgements}
+% TODO (T): acknowledgements.
+
+\section*{Funding}
+% TODO (T): funding sources and grant numbers.
+[to be completed]
+
+\section*{Conflict of interest}
+None declared.
+
+\section*{Data availability}
+The networks, the implementation and the scripts that produce every number, table and figure of this article are available at \url{https://github.com/tveloz/pyCOT} (folder \texttt{projects/COT\_Fundamental\_Generators\_Exploration}); Section~\ref{S-app:repro} lists the script that produces each result. \nw{The networks were obtained from BioModels~\citep{malik2020biomodels} (curated SBML files, downloaded in 2023, included in the repository with the converter that reproduces the text versions) and from BiGG Models~\citep{king2016bigg} (downloaded in August 2026); the published results of \citet{peter2023computing} are those of \url{https://github.com/WoitkeL/dorganalysis}, commit 674cb5d. The README of the folder describes the installation, two test networks with their expected output, and the sources and conversion of every corpus.}
+% TODO (T): tagged release and archived DOI (e.g. Zenodo) of the version used.
+
+\bibliographystyle{oup-abbrvnat}
+\bibliography{references}
+
+\end{document}

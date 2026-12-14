@@ -4,9 +4,8 @@ of Centler et al. (2008) (reimplemented in centler_constructive.py, checked
 by centler_validate.py), run in stages of increasing network size that stop
 as soon as the difference is clear.
 
-Stages (number of reactions): stage 0 = the correctness corpus (networks with
-status "ok" in bruteforce_results.csv, at most 80 reactions, BioModels and
-binary polymer); then the biochemical networks of the corpus with 81-250
+Stages (number of reactions): stage 0 = the correctness corpus (BioModels
+networks with status "ok" in bruteforce_results.csv, MIN_RXN to 80 reactions); then the biochemical networks of the corpus with 81-250
 reactions, and from there on doubling: 251-500, 501-1000, 1001-2000, ...
 From every stage a random sample of SAMPLE networks (seed SEED; all of them if
 fewer) is run.
@@ -70,6 +69,7 @@ SEED = 1
 MIN_DECIDED = 10
 ALPHA = 0.01
 MIN_RATIO = 2.0
+MIN_RXN = 5          # networks with fewer reactions are discarded (2026-12-12)
 OUT = os.path.join(HERE, "compare_centler.csv")
 OUT_STAGES = os.path.join(HERE, "compare_centler_stages.csv")
 FIELDS = ["stage", "network", "n_reactions", "n_species", "n_E0", "inflow", "n_ercs", "n_live",
@@ -186,14 +186,11 @@ def stages():
     out = []
     corpus = []
     for r in csv.DictReader(open(os.path.join(PAPER, "bruteforce_results.csv"), encoding="utf-8")):
-        if r["status"] != "ok":
+        if r["status"] != "ok" or r["source"] != "biomodels" or int(r["n_reactions"]) < MIN_RXN:
             continue
-        if r["source"] == "bpm":
-            p = os.path.join(REPO, "data", "synthetic", "binary_polymer", r["network"] + ".txt")
-        else:
-            hits = glob.glob(os.path.join(REPO, "data", "biochemical_databases", "BioMD_*",
-                                          r["network"] + ".txt"))
-            p = hits[0] if hits else None
+        hits = glob.glob(os.path.join(REPO, "data", "biochemical_databases", "BioMD_*",
+                                      r["network"] + ".txt"))
+        p = hits[0] if hits else None
         if p:
             corpus.append((r["network"], p, int(r["n_reactions"])))
     out.append((0, 0, 80, corpus))

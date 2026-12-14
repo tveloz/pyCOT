@@ -1,0 +1,33 @@
+stage 0: 0-80 reactions, 653 networks, sample 30
+  BIOMD0000000911              rx=     6 ours=0.0001s |Irr|=0 centler=0.0001s |basis|=4 (reactive 0) O_init=0.0s |O_init|=1 irr_in=0
+  BIOMD0000000830              rx=     7 ours=0.0002s |Irr|=1 centler=0.0001s |basis|=4 (reactive 1) O_init=0.0001s |O_init|=4 irr_in=1
+  BIOMD0000000072              rx=     7 ours=0.0003s |Irr|=1 centler=0.0002s |basis|=7 (reactive 1) O_init=0.0s |O_init|=1 irr_in=1
+  BIOMD0000000573              rx=     7 ours=0.0001s |Irr|=0 centler=0.0001s |basis|=4 (reactive 0) O_init=0.0s |O_init|=1 irr_in=0
+  BIOMD0000000039              rx=     7 ours=0.0002s |Irr|=2 centler=0.0001s |basis|=5 (reactive 2) O_init=0.0001s |O_init|=5 irr_in=2
+  BIOMD0000000784              rx=     9 ours=0.0001s |Irr|=0 centler=0.0001s |basis|=4 (reactive 0) O_init=0.0s |O_init|=1 irr_in=0
+  BIOMD0000000713              rx=     9 ours=0.0003s |Irr|=1 centler=0.0001s |basis|=2 (reactive 1) O_init=0.0001s |O_init|=2 irr_in=1
+  BIOMD0000000005              rx=     9 ours=0.0005s |Irr|=3 centler=0.0003s |basis|=7 (reactive 4) O_init=0.0003s |O_init|=7 irr_in=3
+  BIOMD0000000805              rx=    10 ours=0.0001s |Irr|=0 centler=0.0001s |basis|=2 (reactive 0) O_init=0.0s |O_init|=1 irr_in=0
+  BIOMD0000000716              rx=    10 ours=0.0003s |Irr|=1 centler=0.0002s |basis|=3 (reactive 1) O_init=0.0s |O_init|=2 irr_in=1
+  BIOMD0000000689              rx=    10 ours=0.0005s |Irr|=0 centler=0.0003s |basis|=17 (reactive 0) O_init=0.0001s |O_init|=1 irr_in=0
+  BIOMD0000000840              rx=    11 ours=0.0004s |Irr|=1 centler=0.0001s |basis|=2 (reactive 1) O_init=0.0001s |O_init|=2 irr_in=1
+  BIOMD0000000879              rx=    11 ours=0.0001s |Irr|=0 centler=0.0002s |basis|=3 (reactive 0) O_init=0.0001s |O_init|=1 irr_in=0
+  BIOMD0000000822              rx=    13 ours=0.0001s |Irr|=0 centler=0.0001s |basis|=5 (reactive 0) O_init=0.0s |O_init|=1 irr_in=0
+  BIOMD0000000202              rx=    15 ours=0.0005s |Irr|=5 centler=0.0002s |basis|=12 (reactive 9) O_init=0.0002s |O_init|=12 irr_in=5
+  BIOMD0000000208              rx=    15 ours=0.0003s |Irr|=1 centler=0.0001s |basis|=4 (reactive 1) O_init=0.0s |O_init|=2 irr_in=1
+  BIOMD0000000364              rx=    16 ours=0.0003s |Irr|=0 centler=0.0008s |basis|=6 (reactive 0) O_init=0.0008s |O_init|=6 irr_in=0
+  BIOMD0000000949              rx=    17 ours=0.0001s |Irr|=0 centler=0.0002s |basis|=3 (reactive 0) O_init=0.0001s |O_init|=1 irr_in=0
+  BIOMD0000000530              rx=    17 ours=0.0008s |Irr|=7 centler=0.0004s |basis|=24 (reactive 23) O_init=0.0004s |O_init|=24 irr_in=7
+  BIOMD0000000738              rx=    22 ours=0.0007s |Irr|=1 centler=0.0007s |basis|=8 (reactive 1) O_init=0.0001s |O_init|=2 irr_in=1
+  BIOMD0000000173              rx=    26 ours=0.0007s |Irr|=0 centler=0.0008s |basis|=15 (reactive 0) O_init=0.0008s |O_init|=15 irr_in=0
+  BIOMD0000000895              rx=    29 ours=0.0002s |Irr|=0 centler=0.0008s |basis|=9 (reactive 0) O_init=0.0001s |O_init|=1 irr_in=0
+  BIOMD0000000200              rx=    34 ours=0.0024s |Irr|=14 centler=0.0037s |basis|=58 (reactive 47) O_init=0.0037s |O_init|=58 irr_in=14
+  BIOMD0000000270              rx=    42 ours=0.0041s |Irr|=15 centler=0.0108s |basis|=170 (reactive 157) O_init=0.0107s |O_init|=170 irr_in=15
+  BIOMD0000000498              rx=    44 ours=0.0021s |Irr|=8 centler=0.0018s |basis|=34 (reactive 27) O_init=0.0004s |O_init|=6 irr_in=8
+  BIOMD0000000096              rx=    46 ours=0.0009s |Irr|=3 centler=0.0012s |basis|=33 (reactive 25) O_init=0.0002s |O_init|=4 irr_in=3
+  BIOMD0000000701              rx=    48 ours=0.0018s |Irr|=5 centler=0.0012s |basis|=13 (reactive 6) O_init=0.0012s |O_init|=13 irr_in=5
+  BIOMD0000000702              rx=    48 ours=0.0015s |Irr|=5 centler=0.0013s |basis|=13 (reactive 6) O_init=0.0013s |O_init|=13 irr_in=5
+stage 0 summary: {'decided': 6, 'wins_ours': 3, 'wins_centler': 3, 'p_sign': 1.0, 'median_ratio': 0.023076923076922995, 'winner': 'tie', 'clear': False, 'stage': 0, 'lo': 0, 'hi': 80, 'n_networks': 653, 'n_sample': 30}
+stage 1: 81-250 reactions, 16 networks, sample 16
+stage 1 summary: {'decided': 16, 'wins_ours': 15, 'wins_centler': 1, 'p_sign': 0.000518798828125, 'median_ratio': 18.948340345956055, 'winner': 'ours', 'clear': True, 'stage': 1, 'lo': 81, 'hi': 250, 'n_networks': 16, 'n_sample': 16}
+clear: stop

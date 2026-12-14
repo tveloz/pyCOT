@@ -1,0 +1,2 @@
+network,n_reactions,n_reactive,n_irr,n_irr_org,n_red,n_red_org,n_red_conn,n_red_conn_syn,n_red_conn_org,n_disc,n_disc_max_comp,m_min,m_max,m_conn_max
+BIOMD0000000109,138,93,8,6,85,21,41,41,5,44,3,2,5,5
