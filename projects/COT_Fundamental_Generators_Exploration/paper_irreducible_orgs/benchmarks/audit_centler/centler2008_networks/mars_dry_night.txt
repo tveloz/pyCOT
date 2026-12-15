@@ -1,0 +1,15 @@
+R0: S1 (hv) + S3 (O2) => 2S4 (O);
+R1: S1 (hv) + S3 (O2) => S4 (O) + S5 (O1D);
+R2: S1 (hv) + S2 (O3) => S4 (O) + S3 (O2);
+R3: S1 (hv) + S2 (O3) => S3 (O2) + S5 (O1D);
+R4: S1 (hv) + S2 (O3) => 3S4 (O);
+R5: S1 (hv) + S6 (CO2) => S4 (O) + S7 (CO);
+R6: S1 (hv) + S6 (CO2) => S7 (CO) + S5 (O1D);
+R7: 2S4 (O) => S3 (O2);
+R8: S4 (O) + S6 (CO2) + S3 (O2) => S6 (CO2) + S2 (O3);
+R9: S4 (O) + S2 (O3) => 2S3 (O2);
+R10: S4 (O) + S7 (CO) => S6 (CO2);
+R11: S3 (O2) + S5 (O1D) => S4 (O) + S3 (O2);
+R12: S5 (O1D) + S2 (O3) => 2S3 (O2);
+R13: S5 (O1D) + S2 (O3) => 2S4 (O) + S3 (O2);
+R14: S6 (CO2) + S5 (O1D) => S4 (O) + S6 (CO2);

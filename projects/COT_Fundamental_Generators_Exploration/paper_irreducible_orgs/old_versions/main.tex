@@ -8,6 +8,9 @@
 \usepackage[margin=1in]{geometry}
 \usepackage[compact]{titlesec}
 \usepackage{tikz}
+% archived version: inputs, figures and bibliography are read from the parent folder
+\makeatletter\def\input@path{{../}}\makeatother
+\graphicspath{{../}}
 
 % ---- marking of the revision: new or rewritten text is blue ---------------
 \newenvironment{new}{\par\color{blue}}{\par}
@@ -689,7 +692,7 @@ We hope that this work contributes to making Chemical Organization Theory a prac
 
 {\small
 \bibliographystyle{plain}
-\bibliography{references}}
+\bibliography{../references}}
 
 % =========================================================================
 \appendix

@@ -1,0 +1,5 @@
+R0: S1 (egf_or_c) + S5 (egfr_oY1068_tY_kY1148_tY_kl_kr_c) => S7 (egf_or_e1_c_degfr_oY1068_tY_kY1148_tY_kl_e1_kr_c);
+R1: S2 (Grb2_oSH2_kSH3_c) + S4 (Sos_odom_c) => S6 (Grb2_oSH2_kSH3_e1_c_dSos_odom_e1_c);
+R2: S6 (Grb2_oSH2_kSH3_e1_c_dSos_odom_e1_c) => S2 (Grb2_oSH2_kSH3_c) + S4 (Sos_odom_c);
+R3: S7 (egf_or_e1_c_degfr_oY1068_tY_kY1148_tY_kl_e1_kr_c) => S1 (egf_or_c) + S5 (egfr_oY1068_tY_kY1148_tY_kl_kr_c);
+R4: 2S7 (egf_or_e1_c_degfr_oY1068_tY_kY1148_tY_kl_e1_kr_c) => S8 (egf_or_e1_c_degf_or_e2_c_degfr_oY1068_tY_kY1148_tY_kl_e1_kr_e3_c_degfr_oY1068_tY_kY1148_tY_kl_e2_kr_e3_c);

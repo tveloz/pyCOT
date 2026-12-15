@@ -13,7 +13,7 @@
 \usepackage{tikz}
 \externaldocument[M-]{main_bioinf}
 
-\newif\ifshowchanges\showchangestrue
+\newif\ifshowchanges\showchangesfalse
 \ifshowchanges\newcommand{\nw}[1]{\textcolor{blue}{#1}}\else\newcommand{\nw}[1]{#1}\fi
 
 \input{macros_bioinf.tex}
@@ -57,11 +57,12 @@ reactions of $X$; support; products & $\Rs_X$, $\supp(X)$, $\prods(X)$ & reactio
 required species & $\reqs(X)$ & species consumed by $\Rs_X$ and produced by none of its reactions & \citet{synergy_complementarity}\\
 closure; join & $\clos(X)$; $X\js Y$, $\bigvee\Af$ & smallest closed superset; closure of a union & \citet{seminal,synergy_complementarity}\\
 inflow closure & $\Ej$ & $\clos(\emptyset)$: the species produced from nothing; in every closed set & \citet{synergy_complementarity}\\
+\nw{semi-self-maintaining} & & \nw{$\reqs(X)=\emptyset$: every reactant of $\Rs_X$ is a product of $\Rs_X$} & \nw{relaxes \citet{seminal} (Lemma~\ref{lem:ssm})}\\
 connected (inflow-free connected) & $\Gamma_X$ & reactive, and the graph of the species of $X\setminus\Ej$ linked by common reactions is non-empty and connected & \citet[Def.~9]{synergy_complementarity}, $\Ej$ omitted\\
 connected in the sense of \citet{synergy_complementarity} & $\Gamma^{\mathrm{all}}_X$ & reactive, and the graph of all species of $X$ linked by common reactions is connected & \citet[Def.~9]{synergy_complementarity}\\
-connected in the sense of \citet{centler2008computing} & & the graph of all species of $X$ linked by common reactions, with the species produced by inflow adjacent to each other, is connected & \citet{centler2008computing}\\
+connected in the sense of \citet{centler2008computing} & & the graph of all species of $X$ linked by common reactions, with the products of inflow reactions adjacent to each other, is connected & \citet{centler2008computing}\\
 semi-organization; organization & $\Sos$ & closed, semi-self-maintaining, connected; and self-maintaining & \citet{seminal} (without connectivity and reactivity), \citet[Def.~10]{synergy_complementarity}\\
-basis of \citet{centler2008computing} & & semi-organizations of the network and of the network without inflow, connected in the sense of \citet{centler2008computing} & \citet{centler2008computing}\\
+basis of \citet{centler2008computing} & & \nw{organizations} of the network and of the network without inflow, connected in the sense of \citet{centler2008computing}\nw{; selected among the semi-organizations so connected} & \nw{\citet[Suppl.~\S1.3]{centler2008computing}}\\
 \multicolumn{4}{@{}l}{\emph{ERCs and their relations}}\\
 ERC; P-ERC & $\ERCs(r)$, $\Es$ & $\clos(\supp(r))$; an ERC that requires nothing & \citet{veloz2019existence}, \citet[Def.~13]{synergy_complementarity}\\
 ERC hierarchy & $(\Es,\subseteq)$, $\down E$, $\EX{X}$ & ERCs ordered by inclusion; those strictly below $E$; those inside $X$ & \citet[\S3.2]{synergy_complementarity}\\
@@ -107,6 +108,18 @@ This section contains the proofs of the statements of the main text, in the orde
 (b) Let $W=\clos(X)$ and $T=X\cup\prods(W)$. Then $T\subseteq W$, so $\prods(T)\subseteq\prods(W)\subseteq T$: $T$ is a closed superset of $X$, and $W\subseteq T$.
 (c) For closed $X$, $\Ej=\clos(\emptyset)\subseteq\clos(X)=X$ by (a), and (b) with $X=\emptyset$ gives $\Ej=\prods(\Ej)$.
 (d) The first two claims follow from (a). For the third, let $W=\bigvee(\Af_1\cup\dots\cup\Af_n)$: every $\bigvee\Af_i\subseteq W$, so the left-hand side is contained in $W$, and it is a closed set containing every member of every $\Af_i$, so it contains $W$. The last claim is the definition of $\Ej$.
+\end{proof}
+
+\nw{For a species $s$ and a reaction $r$, $\mathbf S_{s,r}$ is the coefficient of $s$ among the products of $r$ minus its coefficient among the reactants. Following~\citet{seminal}, $X$ is \emph{net semi-self-maintaining} if for every $r\in\Rs_X$ and every $s$ with $\mathbf S_{s,r}<0$ there is $r'\in\Rs_X$ with $\mathbf S_{s,r'}>0$.}
+
+\begin{lemS}[\nw{Semi-self-maintenance}]
+\label{lem:ssm}
+\nw{Every self-maintaining set is net semi-self-maintaining, and every net semi-self-maintaining set is semi-self-maintaining. Hence Definition~\ref{M-defi:so} yields the same organizations with either notion of semi-self-maintenance.}
+\end{lemS}
+\begin{proof}
+\nw{Let $X$ be self-maintaining with flux vector $\mathbf v$, and let $r\in\Rs_X$ and $\mathbf S_{s,r}<0$. Then $s\in\supp(r)\subseteq X$, so $(\mathbf S\mathbf v)_s=\sum_{r'\in\Rs_X}\mathbf S_{s,r'}\mathbf v_{r'}\geq0$, as $\mathbf v$ vanishes outside $\Rs_X$. The term of $r$ is negative, since $\mathbf v_r>0$, and hence some term is positive: $\mathbf S_{s,r'}>0$ for some $r'\in\Rs_X$.
+Let $X$ be net semi-self-maintaining and $s\in\supp(X)$, say $s\in\supp(r)$ with $r\in\Rs_X$. If $\mathbf S_{s,r}<0$, there is $r'\in\Rs_X$ with $\mathbf S_{s,r'}>0$, and $s\in\prods(r')$. Otherwise the coefficient of $s$ among the products of $r$ is at least its coefficient among the reactants, which is positive, and $s\in\prods(r)$. In both cases $s\in\prods(X)$, and therefore $\reqs(X)=\emptyset$.
+Closure, connectivity and self-maintenance do not depend on the notion of semi-self-maintenance. By the two implications, a closed, connected and self-maintaining set is semi-self-maintaining in both senses, so it is an organization with either notion, and every organization is such a set.}
 \end{proof}
 
 For $E\in\Es$, $\down E=\{E'\in\Es:\ E'\subsetneq E\}$. A set $\boldsymbol{\mathcal D}\subseteq\Es$ is a \emph{down-set} if $E'\subseteq E\in\boldsymbol{\mathcal D}$ and $E'\in\Es$ imply $E'\in\boldsymbol{\mathcal D}$. A set generated by a generator is \emph{ERC-generated}.
@@ -360,10 +373,38 @@ $v$-loop & $r_{13}:\ u+h\to v+h$,\ \ $r_{14}:\ 2v+h\to u+h$ & $H=\{h,u,v\}$ (P-E
 In a synergetic join, moreover, the new reactions may consume species of a part. With $p\to q$, $q\to p$, $s\to2s$ and $p+s\to s$, for instance, $\{p,q\}$ and $\{s\}$ are organizations, but their join $\{p,q,s\}$ is not, since fluxes on the four reactions would need $q\to p$ to be at least $p\to q$ plus $p+s\to s$ for $p$, and at most $p\to q$ for $q$. One part thus destroys the self-maintenance of the other without being affected, a form of \emph{amensalism}.
 
 % =========================================================================
+\section{\nw{Validation of the reimplementation of the constructive algorithm}}
+\label{app:centlerval}
+
+\nw{The constructive algorithm is specified by the pseudocode of~\citet[Figs.~3.1--3.5]{centler2008thesis} and by the definition of its basis in~\citet[Suppl.~\S1.3]{centler2008computing}. We implemented both literally, with the semi-self-maintenance of~\citet{seminal} (Section~\ref{app:proofs}), and ran the implementation on the networks distributed with the supplement of~\citet{centler2008computing}. Table~\ref{tab:centlerval} shows that it reproduces every published number of semi-organizations and of organizations, of the network and of those that are connected in the sense of~\citet{centler2008computing}, except on Mars night, whose direct computation took 9.2 days in the original publication and was not repeated. On Central \textit{E.~coli}, the four organizations coincide with those of the supplement file \texttt{central\_ecoli\_org.xml}. The smallest one is $\Ej$, and the other three add species that are reactants of no reaction of the set and products of none, so that they are not reactive and are not organizations in the sense of Definition~\ref{M-defi:so}.}
+
+\nw{The implementation of the comparison (Section~\ref{M-sec:results-centler}) differs from the literal one in two respects. First, it represents sets as bit vectors and uses our closure. Second, it uses the semi-self-maintenance of the main text, which is weaker than the original definition (Lemma~\ref{lem:ssm}), so that it lists more semi-organizations: 88 instead of 30 on Central \textit{E.~coli}. The organizations are the same under both definitions (Lemma~\ref{lem:ssm}), and both algorithms of the comparison compute the same objects. On every network of corpus (i) on which they complete, the members of $\Jn$ among the sets listed by the direct procedure, and among the unions obtained by the basis procedure, are those computed by the brute-force reference of Section~\ref{M-sec:results-correct}.}
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{semi-organizations / organizations} & \multicolumn{2}{c}{connected semi-org. / org.}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+network & published & literal implementation & published & literal implementation\\
+\midrule
+Dry Mars day & 6 / 6 & 6 / 6 & 3 / 3 & 3 / 3\\
+Dry Mars night & 22 / 22 & 22 / 22 & 7 / 7 & 7 / 7\\
+Mars day & 1{,}496 / 1{,}484 & 1{,}496 / 1{,}484 & 14 / 8 & 14 / 8\\
+Mars night & 1{,}089{,}330 / 1{,}088{,}640 & not run & 41 / 27 & 41 / 27\\
+Lambda & 7 / 7 & 7 / 7 & 2 / 2 & 2 / 2\\
+Central \textit{E.~coli} & 30 / 4 & 30 / 4 & 4 / 1 & 4 / 1\\
+\bottomrule
+\end{tabular}
+\caption{\nw{Networks distributed with~\citet{centler2008computing}: numbers of semi-organizations and of organizations published in~\citet[Table~3.1]{centler2008thesis} and~\citet[Table~1]{centler2008computing}, and computed by the literal implementation (\texttt{benchmarks/audit\_centler}).}}
+\label{tab:centlerval}
+\end{table}
+
+% =========================================================================
 \section{Two bases on BIOMD0000000109}
 \label{app:twobases}
 
-For BIOMD0000000109, a model of the mammalian cell cycle with \nFigRxn{} reactions, the constructive algorithm lists \nFigInit{} semi-organizations of the network connected in the sense of~\citet{centler2008computing}, \nFigSets{} of them reactive; its basis, which adds those of the network without inflow, has \nFigBasis{} members. Our algorithm returns \nFigIrr{} irreducible semi-organizations, all of which are among the \nFigSets{} reactive ones, and \nFigIrrOrg{} of them are organizations. Of the \nFigSets{} reactive sets, \nFigConn{} are connected in the sense of the main text, and the other \nFigDisc{} are not (Figure~\ref{fig:twobases}).
+For BIOMD0000000109, a model of the mammalian cell cycle with \nFigRxn{} reactions, the \nw{basis procedure of the} constructive algorithm lists \nFigInit{} semi-organizations of the network connected in the sense of~\citet{centler2008computing}, \nFigSets{} of them reactive\nw{, and \nFigBasis{} together with those of the network without inflow; its basis consists of the organizations among them}. Our algorithm returns \nFigIrr{} irreducible semi-organizations, all of which are among the \nFigSets{} reactive ones, and \nFigIrrOrg{} of them are organizations. Of the \nFigSets{} reactive sets, \nFigConn{} are connected in the sense of the main text, and the other \nFigDisc{} are not (Figure~\ref{fig:twobases}).
 
 \begin{figure}[!htb]
 \centering
@@ -404,6 +445,7 @@ script & produces\\
 \texttt{benchmarks/centler\_constructive.py}, \texttt{centler\_validate.py}, \texttt{centler\_analysis.py} & the constructive algorithm and its validation (Section~\ref{M-sec:results-correct})\\
 \texttt{benchmarks/two\_bases\_ops.py}, \texttt{fig\_two\_bases.py}, \texttt{two\_bases\_detail.py} & Section~\ref{app:twobases}, Figure~\ref{fig:twobases}\\
 \texttt{benchmarks/compare\_centler.py}, \texttt{ecoli\_genome\_check.py}, \texttt{org\_centler.py}, \texttt{check\_init\_irr.py} & Section~\ref{M-sec:results-centler}, Table~\ref{M-tab:centler}\\
+\nw{\texttt{benchmarks/audit\_centler/centler\_faithful.py}, \texttt{validate\_table31.py}} & \nw{the literal implementation, Section~\ref{app:centlerval}, Table~\ref{tab:centlerval}}\\
 \nw{\texttt{benchmarks/sbml\_to\_txt\_dorg.py}, \texttt{published\_dorg\_comparison.py}, \texttt{org\_dorg.py}, \texttt{dorg\_numbers.py}} & \nw{Section~\ref{M-sec:results-dorg}, Section~\ref{app:dorg}, Table~\ref{tab:dorg}}\\
 \texttt{corpus\_scaling.py}, \texttt{scaling\_analysis.py}, \texttt{single\_algorithm\_outputs.py}, \texttt{preprocessing\_numbers.py}, \texttt{largest\_network\_profile.py} & Section~\ref{M-sec:results-large}, Table~\ref{M-tab:scaling}, Figure~\ref{M-fig:scaling}\\
 \texttt{benchmarks/org\_scaling.py}, \texttt{benchmarks/minprod\_classes.py}, \texttt{revision\_numbers.py} & Table~\ref{M-tab:scaling}, Figure~\ref{M-fig:topology}\\

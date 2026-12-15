@@ -16,10 +16,18 @@ Compared: the time from the reactions to a basis of the semi-organizations.
             irreducible semi-organizations (irreducible_sos): the minimal
             basis Irr (every semi-organization is a join of irreducibles,
             and no irreducible is a join of others).
-  centler   the basis of Centler et al., Supplement 1.3 (steps 1-3):
-            O_basis = O_init u O_wo, the connected semi-organizations of the
-            network (connected variant, Supplement 1.2) and of the network
-            without inflow; their supplement notes that it is not minimal.
+  centler   the constructive algorithm of Centler et al. (2008) by its two
+            procedures, each in its own child process with the full budget:
+            basis   Supplement 1.3 (steps 1-3): O_init u O_wo, the connected
+                    semi-organizations of the network (connected variant,
+                    Supplement 1.2) and of the network without inflow, from
+                    whose organizations their basis is formed (it is not
+                    minimal);
+            direct  Algorithm I, Step 1 (computeSemiOrganizations): all closed
+                    semi-self-maintaining sets, the procedure behind the
+                    "Organizations" column of their Table 1.
+            The comparison uses, for every network, the faster of the two
+            (t_centler_best); see audit_centler/AUDIT.md.
 
 Recorded besides the times: |Irr|, |O_basis| and its reactive members
 (prod(R_X) = X in the network they were computed in; the others are
@@ -29,14 +37,14 @@ the 2008 sense, but not members of J), how many irreducibles appear in
 O_basis (irr_in_centler), and the same quantities for O_init alone (the
 "connected organizations" their tool reports; with inflow it is not a basis,
 because components not reached from the inputs are missing), with its time
-t_centler_init. The clarity rule uses the time of O_basis.
+t_centler_init. The clarity rule uses t_centler_best.
 
 Each side has a budget of BUDGET_S seconds (Algorithm 1 through its
 time_budget_s; Centler in a child process killed at BUDGET_S + GRACE_S).
 A run shorter than 1 s is repeated up to REPEATS times and the minimum kept.
 
 Clarity rule. A network is decided for the side that finishes faster; if only
-one side finishes, for that side; if neither finishes, or both take less than
+one side finishes, for that side (Centler: the faster of its two procedures); if neither finishes, or both take less than
 1 ms (times are floored at 1 ms), it is undecided. A stage is CLEAR when at
 least MIN_DECIDED networks are decided, the two-sided sign test on them gives
 p < ALPHA, and the median ratio (slower / faster, infinite when only one side
@@ -75,7 +83,9 @@ OUT_STAGES = os.path.join(HERE, "compare_centler_stages.csv")
 FIELDS = ["stage", "network", "n_reactions", "n_species", "n_E0", "inflow", "n_ercs", "n_live",
           "ours_complete", "t_ercs", "t_search", "t_irr", "t_ours", "n_min_sos", "n_irr",
           "centler_complete", "t_centler", "n_centler_basis", "n_centler_basis_reactive", "irr_in_centler",
-          "centler_init_complete", "t_centler_init", "n_centler_init", "n_centler_init_reactive"]
+          "centler_init_complete", "t_centler_init", "n_centler_init", "n_centler_init_reactive",
+          "direct_complete", "t_direct", "n_direct", "n_direct_reactive",
+          "centler_best_complete", "t_centler_best", "centler_best_route"]
 
 
 def load(path, name):
@@ -128,6 +138,42 @@ def run_centler(path, name, irr):
     if res is None:
         res = dict(complete=False, seconds=time.perf_counter() - t, n=None, nJ=None, irr_in=None,
                    init_complete=False, t_init=None, n_init=None, nJ_init=None)
+    return res
+
+
+def _direct_child(path, name, budget, q):
+    from centler_constructive import centler_sos
+    rn = load(path, name)
+    best = None
+    for _ in range(REPEATS):
+        out = centler_sos(rn, connected=False, time_budget_s=budget)
+        best = out["seconds"] if best is None else min(best, out["seconds"])
+        if out["seconds"] >= 1.0 or not out["complete"]:
+            break
+    E0 = rn.E0_mask
+    res = dict(complete=out["complete"], seconds=best, n=None, nJ=None)
+    if out["complete"]:
+        res["n"] = len(out["sos"])
+        res["nJ"] = sum(1 for C, (Sup, Prod) in out["sos"].items() if Prod == C and C & ~E0)
+    q.put(res)
+
+
+def run_direct(path, name):
+    ctx = mp.get_context("spawn")
+    q = ctx.Queue()
+    p = ctx.Process(target=_direct_child, args=(path, name, BUDGET_S, q))
+    t = time.perf_counter()
+    p.start()
+    try:
+        res = q.get(timeout=BUDGET_S + GRACE_S + 600)
+    except Exception:
+        res = None
+    p.join(5)
+    if p.is_alive():
+        p.kill()
+        p.join()
+    if res is None:
+        res = dict(complete=False, seconds=time.perf_counter() - t, n=None, nJ=None)
     return res
 
 
@@ -210,7 +256,8 @@ def decide(rows):
     for r in rows:
         ours_ok = r["ours_complete"] in (True, "True")
         t_o = max(float(r["t_ours"]), 1e-3) if ours_ok else None
-        t_c = max(float(r["t_centler"]), 1e-3) if r["centler_complete"] in (True, "True") else None
+        t_c = (max(float(r["t_centler_best"]), 1e-3)
+               if r["centler_best_complete"] in (True, "True") else None)
         if (t_o is None and t_c is None) or (t_o is not None and t_o == t_c):
             continue                                   # undecided (equal: both below 1 ms)
         if t_c is None or (t_o is not None and t_o < t_c):
@@ -242,6 +289,17 @@ def run_network(stage, name, path):
                centler_init_complete=c["init_complete"],
                t_centler_init=None if c["t_init"] is None else round(c["t_init"], 4),
                n_centler_init=c["n_init"], n_centler_init_reactive=c["nJ_init"])
+    d = run_direct(path, name)
+    row.update(direct_complete=d["complete"], t_direct=round(d["seconds"], 4),
+               n_direct=d["n"], n_direct_reactive=d["nJ"])
+    routes = [(row["t_centler"], "basis")] if c["complete"] else []
+    routes += [(row["t_direct"], "direct")] if d["complete"] else []
+    if routes:
+        t, how = min(routes)
+        row.update(centler_best_complete=True, t_centler_best=t, centler_best_route=how)
+    else:
+        row.update(centler_best_complete=False, t_centler_best=max(row["t_centler"], row["t_direct"]),
+                   centler_best_route=None)
     return row
 
 
@@ -277,7 +335,8 @@ def main():
                   f"{'' if row['centler_complete'] else '(cut)'} |basis|={row['n_centler_basis']}"
                   f" (reactive {row['n_centler_basis_reactive']}) O_init={row['t_centler_init']}s"
                   f" |O_init|={row['n_centler_init']}"
-                  f" irr_in={row['irr_in_centler']}", flush=True)
+                  f" irr_in={row['irr_in_centler']} direct={row['t_direct']}s"
+                  f"{'' if row['direct_complete'] else '(cut)'} best={row['centler_best_route']}", flush=True)
         d = decide(rows)
         d.update(stage=stage, lo=lo, hi=hi, n_networks=len(nets), n_sample=len(sample))
         summaries.append(d)

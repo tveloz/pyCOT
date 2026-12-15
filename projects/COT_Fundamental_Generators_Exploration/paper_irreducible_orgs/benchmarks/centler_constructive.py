@@ -198,10 +198,15 @@ def centler_sos(rn, *, connected: bool = False, time_budget_s: float | None = No
                 check()
         return out
 
+    # processedSets of the thesis (Figs. 3.1, 3.3): global over all calls, bucketed by size so
+    # that the sets not larger than the semi-organization being processed can be dropped (the
+    # result of SOsDirectlyAboveContaining depends only on the closure, so a closure met again
+    # yields nothing new)
+    processed_by_size: dict[int, set] = {}
+
     def above_containing(state, X):
         nonlocal n_iter
         res = {}
-        seen = set()
         stack = [N.extend(state, X)]
         while stack:
             st = stack.pop()
@@ -209,9 +214,10 @@ def centler_sos(rn, *, connected: bool = False, time_budget_s: float | None = No
             if n_iter & 255 == 0:
                 check()
             C, Sup, Prod = st
-            if C in seen:
+            bucket = processed_by_size.setdefault(bin(C).count("1"), set())
+            if C in bucket:
                 continue
-            seen.add(C)
+            bucket.add(C)
             U = Sup & ~Prod
             if not U:
                 res[C] = st
@@ -246,6 +252,9 @@ def centler_sos(rn, *, connected: bool = False, time_budget_s: float | None = No
             if cur in processed:
                 continue
             processed.add(cur)
+            k = bin(cur).count("1")
+            for size in [s for s in processed_by_size if s <= k]:
+                del processed_by_size[size]
             st = sos[cur]
             for A in usable_sets(cur):
                 for C, stC in above_containing(st, A).items():

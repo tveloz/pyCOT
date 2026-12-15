@@ -1,5 +1,5 @@
-stage,network,n_reactions,n_species,n_E0,inflow,n_ercs,n_live,ours_complete,t_ercs,t_search,t_irr,t_ours,n_min_sos,n_irr,centler_complete,t_centler,n_centler_basis,n_centler_basis_reactive,irr_in_centler,centler_init_complete,t_centler_init,n_centler_init,n_centler_init_reactive
--1,central_ecoli,168,92,63,True,23,19,True,0.0142,0.001,0.0003,0.0159,10,8,False,306.3582,,,,True,0.0029,8,7
--1,e_coli_core,141,72,13,True,49,43,True,0.0123,0.0021,0.0016,0.016,47,28,True,48.9047,42928,42889,28,True,11.5164,9596,9595
--1,iAF1260,2957,1668,61,True,1471,1346,True,27.6699,0.7393,0.7326,29.1418,1104,493,False,300.1495,,,,False,300.1495,,
--1,iML1515,3375,1877,67,True,1639,1524,True,41.3868,1.7429,1.2213,44.3511,1269,556,False,300.1264,,,,False,300.1264,,
+stage,network,n_reactions,n_species,n_E0,inflow,n_ercs,n_live,ours_complete,t_ercs,t_search,t_irr,t_ours,n_min_sos,n_irr,centler_complete,t_centler,n_centler_basis,n_centler_basis_reactive,irr_in_centler,centler_init_complete,t_centler_init,n_centler_init,n_centler_init_reactive,direct_complete,t_direct,n_direct,n_direct_reactive,centler_best_complete,t_centler_best,centler_best_route
+-1,central_ecoli,168,92,63,True,23,19,True,0.0067,0.0005,0.0001,0.0073,10,8,False,308.5381,,,,True,0.0019,8,7,True,0.0316,88,47,True,0.0316,direct
+-1,e_coli_core,141,72,13,True,49,43,True,0.0149,0.0028,0.002,0.0197,47,28,True,72.9841,42928,42889,28,True,13.2301,9596,9595,False,300.6002,,,True,72.9841,basis
+-1,iAF1260,2957,1668,61,True,1471,1346,True,27.7376,1.1234,1.1956,30.0567,1104,493,False,300.2962,,,,False,300.2962,,,False,300.5141,,,False,300.5141,
+-1,iML1515,3375,1877,67,True,1639,1524,True,34.4944,1.2315,1.2571,36.983,1269,556,False,300.2151,,,,False,300.2151,,,False,300.2766,,,False,300.2766,

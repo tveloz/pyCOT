@@ -1,0 +1,13 @@
+stage 0: 0-80 reactions, 657 networks, sample 30
+stage 0 summary: {'decided': 5, 'wins_ours': 2, 'wins_centler': 3, 'p_sign': 1.0, 'median_ratio': -1.2727272727272727, 'winner': 'centler', 'clear': False, 'stage': 0, 'lo': 0, 'hi': 80, 'n_networks': 657, 'n_sample': 30}
+stage 1: 81-250 reactions, 16 networks, sample 16
+stage 1 summary: {'decided': 16, 'wins_ours': 13, 'wins_centler': 3, 'p_sign': 0.021270751953125, 'median_ratio': 6.457025218733916, 'winner': 'ours', 'clear': False, 'stage': 1, 'lo': 81, 'hi': 250, 'n_networks': 16, 'n_sample': 16}
+stage 2: 251-500 reactions, 2 networks, sample 2
+archaeon_metanogen-source error ValueError("Reaction equation must be in the format 'reaction_name: reactant1 + reactant2 + ... => product1 + product2 + ...'")
+stage 2 summary: {'decided': 1, 'wins_ours': 0, 'wins_centler': 1, 'p_sign': 1.0, 'median_ratio': -1.7315010570824523, 'winner': 'centler', 'clear': False, 'stage': 2, 'lo': 251, 'hi': 500, 'n_networks': 2, 'n_sample': 2}
+stage 3: 501-1000 reactions, 10 networks, sample 10
+  iAF692                       rx=   900 ours=1.0555s |Irr|=136 centler=300.5379s(cut) |basis|=None (reactive None) O_init=300.5379s |O_init|=None irr_in=None direct=305.2229s(cut) best=None
+  iSB619                       rx=   959 ours=2.567s |Irr|=480 centler=300.062s(cut) |basis|=None (reactive None) O_init=300.062s |O_init|=None irr_in=None direct=300.7637s(cut) best=None
+  iHN637                       rx=  1000 ours=1.6842s |Irr|=210 centler=300.5297s(cut) |basis|=None (reactive None) O_init=300.5297s |O_init|=None irr_in=None direct=300.5152s(cut) best=None
+stage 3 summary: {'decided': 10, 'wins_ours': 10, 'wins_centler': 0, 'p_sign': 0.001953125, 'median_ratio': inf, 'winner': 'ours', 'clear': True, 'stage': 3, 'lo': 501, 'hi': 1000, 'n_networks': 10, 'n_sample': 10}
+clear: stop
