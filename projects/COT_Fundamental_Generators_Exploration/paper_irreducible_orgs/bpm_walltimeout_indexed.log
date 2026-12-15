@@ -1,0 +1,55 @@
+[rerun] 6 networks
+    bpm_0324 compute_ercs start 0s
+    bpm_0646 compute_ercs start 0s
+    bpm_0648 compute_ercs start 0s
+    bpm_0781 compute_ercs start 1s
+    bpm_0324 compute_ercs end 1s
+    bpm_0324 compute_synergies_basis_first start 2s
+    bpm_0324 compute_synergies_basis_first end 2s
+    bpm_0324 minimal_sos_shared start 2s
+    bpm_0646 compute_ercs end 6s
+    bpm_0646 compute_synergies_basis_first start 7s
+    bpm_0648 compute_ercs end 7s
+    bpm_0646 compute_synergies_basis_first end 7s
+    bpm_0648 compute_synergies_basis_first start 7s
+    bpm_0646 minimal_sos_shared start 8s
+    bpm_0648 compute_synergies_basis_first end 8s
+    bpm_0648 minimal_sos_shared start 8s
+    bpm_0781 compute_ercs end 15s
+    bpm_0781 compute_synergies_basis_first start 15s
+    bpm_0781 compute_synergies_basis_first end 16s
+    bpm_0781 minimal_sos_shared start 17s
+    bpm_0324 minimal_sos_shared end 470s
+  bpm_0324 (467 rxn): search_timeout live=288 t_ercwise=None t_hier=None found=49340 wall=478s
+    bpm_0704 compute_ercs start 1s
+    bpm_0648 minimal_sos_shared end 484s
+    bpm_0648 minimal_sos_lifted start 484s
+    bpm_0704 compute_ercs end 20s
+    bpm_0704 compute_synergies_basis_first start 21s
+    bpm_0704 compute_synergies_basis_first end 21s
+    bpm_0704 minimal_sos_shared start 23s
+    bpm_0646 minimal_sos_shared end 802s
+  bpm_0646 (789 rxn): search_timeout live=490 t_ercwise=None t_hier=None found=79183 wall=810s
+    bpm_0150 compute_ercs start 0s
+    bpm_0150 compute_ercs end 16s
+    bpm_0150 compute_synergies_basis_first start 16s
+    bpm_0150 compute_synergies_basis_first end 16s
+    bpm_0150 minimal_sos_shared start 18s
+    bpm_0648 minimal_sos_lifted end 963s
+    bpm_0648 irreducible_sos_indexed start 963s
+    bpm_0781 minimal_sos_shared end 1149s
+  bpm_0781 (1128 rxn): search_timeout live=668 t_ercwise=None t_hier=None found=87295 wall=1157s
+    bpm_0648 irreducible_sos_indexed end 1532s
+  bpm_0648 (835 rxn): ok live=535 t_ercwise=475.5137 t_hier=478.8866 found=None wall=1541s
+    bpm_0704 minimal_sos_shared end 1124s
+    bpm_0704 minimal_sos_lifted start 1124s
+    bpm_0150 minimal_sos_shared end 1174s
+    bpm_0150 minimal_sos_lifted start 1174s
+    bpm_0704 minimal_sos_lifted end 1991s
+    bpm_0704 irreducible_sos_indexed start 1991s
+    bpm_0150 minimal_sos_lifted end 2147s
+    bpm_0150 irreducible_sos_indexed start 2147s
+    bpm_0704 irreducible_sos_indexed end 3438s
+  bpm_0704 (1406 rxn): ok live=805 t_ercwise=1100.7162 t_hier=867.7757 found=None wall=3445s
+    bpm_0150 irreducible_sos_indexed end 4030s
+  bpm_0150 (1417 rxn): ok live=771 t_ercwise=1156.6517 t_hier=972.6133 found=None wall=4033s

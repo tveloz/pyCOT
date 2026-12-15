@@ -1,0 +1,2 @@
+network,n_reactions,n_J_bf,n_sos,n_sos_org,n_irr,n_irr_org,n_elem,n_red,n_red_org,t_pipeline,t_lp_irr,t_lp_sos
+BIOMD0000000725,31,480791,232001,0,29,0,21,231972,0,0.00189,0.0761,844.64

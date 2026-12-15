@@ -1,0 +1,138 @@
+Restricted license - for non-production use only - expires 2028-11-29
+Time taken to solve LP: 0.19099998474121094 seconds
+The model has an optimal solution with objective value 352.0
+BIOMD0000000183: ok SORs=14 erc=2.17 milp=0.19 wall=3.6s
+Restricted license - for non-production use only - expires 2028-11-29
+iAB_RBC_283: gurobi_size_limit SORs=None erc=0.84 milp=None wall=1.6s
+Restricted license - for non-production use only - expires 2028-11-29
+iIT341: gurobi_size_limit SORs=None erc=1.02 milp=None wall=3.0s
+Restricted license - for non-production use only - expires 2028-11-29
+iIS312_Amastigote: gurobi_size_limit SORs=None erc=1.16 milp=None wall=1.8s
+Restricted license - for non-production use only - expires 2028-11-29
+iIS312_Trypomastigote: gurobi_size_limit SORs=None erc=1.44 milp=None wall=2.2s
+Restricted license - for non-production use only - expires 2028-11-29
+iIS312_Epimastigote: gurobi_size_limit SORs=None erc=1.52 milp=None wall=2.9s
+Restricted license - for non-production use only - expires 2028-11-29
+iIS312: gurobi_size_limit SORs=None erc=1.12 milp=None wall=1.8s
+Restricted license - for non-production use only - expires 2028-11-29
+iLJ478: gurobi_size_limit SORs=None erc=2.45 milp=None wall=3.3s
+Restricted license - for non-production use only - expires 2028-11-29
+iAF692: gurobi_size_limit SORs=None erc=1.62 milp=None wall=2.3s
+Restricted license - for non-production use only - expires 2028-11-29
+iSB619: gurobi_size_limit SORs=None erc=2.56 milp=None wall=3.5s
+Restricted license - for non-production use only - expires 2028-11-29
+iHN637: gurobi_size_limit SORs=None erc=1.73 milp=None wall=2.4s
+Restricted license - for non-production use only - expires 2028-11-29
+iNF517: gurobi_size_limit SORs=None erc=1.83 milp=None wall=2.7s
+Restricted license - for non-production use only - expires 2028-11-29
+iJB785: gurobi_size_limit SORs=None erc=2.86 milp=None wall=3.5s
+Restricted license - for non-production use only - expires 2028-11-29
+iJN678: gurobi_size_limit SORs=None erc=3.33 milp=None wall=4.0s
+Restricted license - for non-production use only - expires 2028-11-29
+BMID000000141754_url_half: gurobi_size_limit SORs=None erc=1.62 milp=None wall=2.6s
+Restricted license - for non-production use only - expires 2028-11-29
+iNJ661: gurobi_size_limit SORs=None erc=9.72 milp=None wall=13.6s
+Restricted license - for non-production use only - expires 2028-11-29
+iJR904: gurobi_size_limit SORs=None erc=8.44 milp=None wall=10.0s
+Restricted license - for non-production use only - expires 2028-11-29
+iSynCJ816: gurobi_size_limit SORs=None erc=8.86 milp=None wall=11.2s
+Restricted license - for non-production use only - expires 2028-11-29
+iJN746: gurobi_size_limit SORs=None erc=5.58 milp=None wall=6.9s
+Restricted license - for non-production use only - expires 2028-11-29
+iCN718: gurobi_size_limit SORs=None erc=6.66 milp=None wall=7.9s
+Restricted license - for non-production use only - expires 2028-11-29
+iAT_PLT_636: gurobi_size_limit SORs=None erc=4.45 milp=None wall=5.5s
+Restricted license - for non-production use only - expires 2028-11-29
+iCN900: gurobi_size_limit SORs=None erc=6.31 milp=None wall=7.4s
+Restricted license - for non-production use only - expires 2028-11-29
+iEK1008: gurobi_size_limit SORs=None erc=7.27 milp=None wall=8.5s
+Restricted license - for non-production use only - expires 2028-11-29
+iAM_Pb448: gurobi_size_limit SORs=None erc=6.05 milp=None wall=7.0s
+Restricted license - for non-production use only - expires 2028-11-29
+iAM_Pc455: gurobi_size_limit SORs=None erc=7.08 milp=None wall=8.2s
+Restricted license - for non-production use only - expires 2028-11-29
+iAM_Pv461: gurobi_size_limit SORs=None erc=8.52 milp=None wall=10.3s
+Restricted license - for non-production use only - expires 2028-11-29
+iAM_Pk459: gurobi_size_limit SORs=None erc=8.59 milp=None wall=10.6s
+Restricted license - for non-production use only - expires 2028-11-29
+iAM_Pf480: gurobi_size_limit SORs=None erc=7.61 milp=None wall=8.7s
+Restricted license - for non-production use only - expires 2028-11-29
+iYO844: gurobi_size_limit SORs=None erc=12.2 milp=None wall=14.3s
+Restricted license - for non-production use only - expires 2028-11-29
+iAF987: gurobi_size_limit SORs=None erc=7.92 milp=None wall=9.1s
+Restricted license - for non-production use only - expires 2028-11-29
+iND750: gurobi_size_limit SORs=None erc=10.95 milp=None wall=12.6s
+Restricted license - for non-production use only - expires 2028-11-29
+iYS854: gurobi_size_limit SORs=None erc=14.41 milp=None wall=15.9s
+Restricted license - for non-production use only - expires 2028-11-29
+iMM904: gurobi_size_limit SORs=None erc=15.31 milp=None wall=16.8s
+Restricted license - for non-production use only - expires 2028-11-29
+BMID000000141754_url: gurobi_size_limit SORs=None erc=8.38 milp=None wall=9.9s
+Restricted license - for non-production use only - expires 2028-11-29
+iPC815: gurobi_size_limit SORs=None erc=23.77 milp=None wall=25.9s
+Restricted license - for non-production use only - expires 2028-11-29
+iYL1228: gurobi_size_limit SORs=None erc=34.66 milp=None wall=36.8s
+Restricted license - for non-production use only - expires 2028-11-29
+iRC1080: gurobi_size_limit SORs=None erc=25.72 milp=None wall=27.8s
+Restricted license - for non-production use only - expires 2028-11-29
+iAF1260: gurobi_size_limit SORs=None erc=36.23 milp=None wall=37.5s
+Restricted license - for non-production use only - expires 2028-11-29
+iAF1260b: gurobi_size_limit SORs=None erc=42.66 milp=None wall=44.2s
+Restricted license - for non-production use only - expires 2028-11-29
+STM_v1_0: gurobi_size_limit SORs=None erc=38.19 milp=None wall=39.5s
+Restricted license - for non-production use only - expires 2028-11-29
+iSDY_1059: gurobi_size_limit SORs=None erc=40.91 milp=None wall=42.2s
+Restricted license - for non-production use only - expires 2028-11-29
+iJO1366: gurobi_size_limit SORs=None erc=51.72 milp=None wall=53.1s
+Restricted license - for non-production use only - expires 2028-11-29
+iSBO_1134: gurobi_size_limit SORs=None erc=36.88 milp=None wall=38.4s
+Restricted license - for non-production use only - expires 2028-11-29
+iSbBS512_1146: gurobi_size_limit SORs=None erc=45.28 milp=None wall=47.0s
+Restricted license - for non-production use only - expires 2028-11-29
+iS_1188: gurobi_size_limit SORs=None erc=42.8 milp=None wall=44.4s
+Restricted license - for non-production use only - expires 2028-11-29
+iSFV_1184: gurobi_size_limit SORs=None erc=40.8 milp=None wall=42.2s
+Restricted license - for non-production use only - expires 2028-11-29
+iSF_1195: gurobi_size_limit SORs=None erc=42.66 milp=None wall=44.1s
+Restricted license - for non-production use only - expires 2028-11-29
+iSFxv_1172: gurobi_size_limit SORs=None erc=38.81 milp=None wall=40.1s
+Restricted license - for non-production use only - expires 2028-11-29
+iSSON_1240: gurobi_size_limit SORs=None erc=44.61 milp=None wall=46.0s
+Restricted license - for non-production use only - expires 2028-11-29
+iECH74115_1262: gurobi_size_limit SORs=None erc=64.77 milp=None wall=66.8s
+Restricted license - for non-production use only - expires 2028-11-29
+iG2583_1286: gurobi_size_limit SORs=None erc=63.44 milp=None wall=66.0s
+Restricted license - for non-production use only - expires 2028-11-29
+iE2348C_1286: gurobi_size_limit SORs=None erc=70.14 milp=None wall=73.3s
+Restricted license - for non-production use only - expires 2028-11-29
+iECED1_1282: gurobi_size_limit SORs=None erc=60.05 milp=None wall=61.7s
+Restricted license - for non-production use only - expires 2028-11-29
+iEC1344_C: gurobi_size_limit SORs=None erc=59.75 milp=None wall=61.2s
+Restricted license - for non-production use only - expires 2028-11-29
+iML1515: gurobi_size_limit SORs=None erc=50.92 milp=None wall=52.6s
+Restricted license - for non-production use only - expires 2028-11-29
+iECSP_1301: gurobi_size_limit SORs=None erc=62.59 milp=None wall=64.3s
+Restricted license - for non-production use only - expires 2028-11-29
+iEC042_1314: gurobi_size_limit SORs=None erc=60.62 milp=None wall=62.3s
+Restricted license - for non-production use only - expires 2028-11-29
+iECs_1301: gurobi_size_limit SORs=None erc=59.45 milp=None wall=61.1s
+Restricted license - for non-production use only - expires 2028-11-29
+iEC1356_Bl21DE3: gurobi_size_limit SORs=None erc=59.56 milp=None wall=61.1s
+Restricted license - for non-production use only - expires 2028-11-29
+iZ_1308: gurobi_size_limit SORs=None erc=58.77 milp=None wall=60.5s
+Restricted license - for non-production use only - expires 2028-11-29
+iECNA114_1301: gurobi_size_limit SORs=None erc=65.89 milp=None wall=67.8s
+Restricted license - for non-production use only - expires 2028-11-29
+iECIAI39_1322: gurobi_size_limit SORs=None erc=75.31 milp=None wall=79.5s
+Restricted license - for non-production use only - expires 2028-11-29
+iUTI89_1310: gurobi_size_limit SORs=None erc=63.78 milp=None wall=66.0s
+Restricted license - for non-production use only - expires 2028-11-29
+iECS88_1305: gurobi_size_limit SORs=None erc=62.23 milp=None wall=63.7s
+Restricted license - for non-production use only - expires 2028-11-29
+ic_1306: gurobi_size_limit SORs=None erc=74.97 milp=None wall=79.0s
+Restricted license - for non-production use only - expires 2028-11-29
+iECOK1_1307: gurobi_size_limit SORs=None erc=59.98 milp=None wall=61.5s
+Restricted license - for non-production use only - expires 2028-11-29
+iLF82_1304: gurobi_size_limit SORs=None erc=60.75 milp=None wall=62.5s
+iEC1349_Crooks: wall_timeout_1800s SORs=None erc=None milp=None wall=22650.7s
+iECABU_c1320: wall_timeout_1800s SORs=None erc=None milp=None wall=41.3s

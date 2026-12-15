@@ -1,0 +1,19 @@
+[20:47:35] BIOMD0000000725: brute force start (31 reactions, 51 species)
+[20:48:07] BIOMD0000000725: brute force done: 480792 joins of ERCs, |J|=480791, 31s
+[20:48:07] BIOMD0000000725: checks start
+[21:19:28] BIOMD0000000725: checks done in 1881s: status=ok min_alg1=True min_ercwise=True min_hier=True irr=True enum=True conn=True
+[21:19:34] BIOMD0000000725: LP on 232001 semi-organizations start
+[21:19:34] BIOMD0000000725:   LP 0/232001 organizations=0 0s
+[21:20:36] BIOMD0000000725:   LP 20000/232001 organizations=0 62s
+[21:21:38] BIOMD0000000725:   LP 40000/232001 organizations=0 123s
+[21:22:40] BIOMD0000000725:   LP 60000/232001 organizations=0 186s
+[21:23:41] BIOMD0000000725:   LP 80000/232001 organizations=0 247s
+[21:25:02] BIOMD0000000725:   LP 100000/232001 organizations=0 328s
+[21:26:15] BIOMD0000000725:   LP 120000/232001 organizations=0 401s
+[21:27:28] BIOMD0000000725:   LP 140000/232001 organizations=0 473s
+[21:28:34] BIOMD0000000725:   LP 160000/232001 organizations=0 540s
+[21:29:50] BIOMD0000000725:   LP 180000/232001 organizations=0 616s
+[21:31:01] BIOMD0000000725:   LP 200000/232001 organizations=0 687s
+[21:32:04] BIOMD0000000725:   LP 220000/232001 organizations=0 750s
+[21:32:42] BIOMD0000000725: organizations done: {'network': 'BIOMD0000000725', 'n_reactions': 31, 'n_J_bf': 480791, 'n_conn_bf': 232001, 'n_irr': 29, 'n_elem': 21, 'n_irr_org': 0, 'n_elem_org': 0, 'sos_complete': True, 'n_sos': 232001, 'sos_ok': True, 'n_sos_org': 0, 'n_red': 231972, 'n_red_org': 0, 't_pipeline': 0.00352, 't_lp_irr': 0.06147, 't_lp_sos': 786.71787}
+[21:32:42] BIOMD0000000725: all stages done

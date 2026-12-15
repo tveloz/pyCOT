@@ -1,0 +1,8 @@
+[20:47:34] BIOMD0000000393: brute force start (36 reactions, 53 species)
+[20:51:02] BIOMD0000000393: brute force done: 3203632 joins of ERCs, |J|=206, 207s
+[20:51:02] BIOMD0000000393: checks start
+[20:51:02] BIOMD0000000393: checks done in 1s: status=ok min_alg1=True min_ercwise=True min_hier=True irr=True enum=True conn=True
+[20:51:03] BIOMD0000000393: LP on 206 semi-organizations start
+[20:51:03] BIOMD0000000393:   LP 0/206 organizations=0 0s
+[20:51:04] BIOMD0000000393: organizations done: {'network': 'BIOMD0000000393', 'n_reactions': 36, 'n_J_bf': 206, 'n_conn_bf': 206, 'n_irr': 20, 'n_elem': 4, 'n_irr_org': 0, 'n_elem_org': 0, 'sos_complete': True, 'n_sos': 206, 'sos_ok': True, 'n_sos_org': 0, 'n_red': 186, 'n_red_org': 0, 't_pipeline': 0.01025, 't_lp_irr': 0.11679, 't_lp_sos': 1.80271}
+[20:51:04] BIOMD0000000393: all stages done

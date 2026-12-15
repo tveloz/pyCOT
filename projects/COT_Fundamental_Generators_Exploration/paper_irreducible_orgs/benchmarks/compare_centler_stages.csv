@@ -1,0 +1,5 @@
+stage,lo,hi,n_networks,n_sample,decided,wins_ours,wins_centler,p_sign,median_ratio,winner,clear
+0,0,80,657,30,5,2,3,1.0,-1.2727272727272727,centler,False
+1,81,250,16,16,16,13,3,0.021270751953125,6.457025218733916,ours,False
+2,251,500,2,2,1,0,1,1.0,-1.7315010570824523,centler,False
+3,501,1000,10,10,10,10,0,0.001953125,inf,ours,True

@@ -1,0 +1,30 @@
+\documentclass[11pt]{letter}
+\usepackage[margin=2.2cm,top=1.8cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\signature{Tom\'as Veloz\\Departamento de Matem\'aticas\\Universidad Tecnol\'ogica Metropolitana, Santiago, Chile\\tomas.velozg@utem.cl}
+\address{}
+\date{}
+\makeatletter\renewcommand{\@texttop}{}\makeatother
+
+\begin{document}
+\begin{letter}{The Editors\\\textit{Bioinformatics}}
+\opening{Dear Editors,}
+
+I submit the manuscript ``Computing irreducible organizations in reaction networks'' for consideration as an Original Paper in \textit{Bioinformatics}.
+
+Chemical Organization Theory relates the structure and stoichiometry of a reaction network to its long-term behaviour by identifying its organizations, the sets of species that can persist together. Since this relation holds without specifying the kinetics, the theory is particularly suited to genome-scale metabolic reconstructions, whose stoichiometry is known but whose rate laws and parameters mostly are not. However, the available algorithms enumerate families of sets that grow combinatorially with the size of the network, and hence their application has been restricted to networks of a few hundred reactions.
+
+The manuscript addresses this restriction with a structural result and an algorithm. First, I prove that the joins of semi-organizations form a lattice whose join-irreducible elements, the irreducible semi-organizations, are the smallest family that generates every semi-organization. Second, I prove that each irreducible semi-organization is a minimal semi-organization of the elementary reaction closures that characterize its novelty. As a consequence, the irreducibles can be computed by a search that starts from each elementary reaction closure and adds only fundamental complementarities, without visiting the rest of the lattice.
+
+The computations test the algorithm against the existing methods. It agrees with brute-force enumeration on a corpus of BioModels networks. It was compared with both procedures of the constructive algorithm of Centler et al., reimplemented and validated against their published results, and with the published results of the method of Peter et al. On networks of moderate size it is faster than the constructive algorithm on most networks, and on genome-scale reconstructions from BiGG and BioModels it computes the irreducibles and decides which of them are organizations in minutes, whereas the constructive algorithm does not complete on any of the reconstructions on which it was run. Moreover, the analysis of the search indicates why it scales: in metabolic networks most required species have a single minimal producer, so that the search seldom branches.
+
+I believe the manuscript fits the scope of \textit{Bioinformatics} because it makes a kinetics-free method of network analysis applicable at genome scale, with an open implementation in pyCOT and scripts that reproduce every number and table. This enables questions that could not be addressed so far, for instance how autocatalytic motifs combine, how metabolic modules depend on each other, and which joins underlie complementation in microbial consortia and endosymbioses.
+
+The manuscript is original, has not been published, and is not under consideration elsewhere. I declare no competing interests.
+
+\closing{Sincerely,}
+\end{letter}
+\end{document}

@@ -1,0 +1,75 @@
+BIOMD0000000922 {'t_ours': 9e-05, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0001, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000458 {'t_ours': 0.0001, 't_lp_irr': 0.00698, 'n_irr': 3, 'n_irr_org': 0, 't_init': 0.0002, 'n_init_reactive': 7, 'n_init_org': 0, 't_lp_init': 0.0129}
+BIOMD0000000767 {'t_ours': 9e-05, 't_lp_irr': 0.00872, 'n_irr': 2, 'n_irr_org': 1, 't_init': 0.0001, 'n_init_reactive': 2, 'n_init_org': 1, 't_lp_init': 0.0508}
+BIOMD0000000782 {'t_ours': 5e-05, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000733 {'t_ours': 4e-05, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0001, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000519 {'t_ours': 0.00013, 't_lp_irr': 0.01253, 'n_irr': 3, 'n_irr_org': 2, 't_init': 0.0001, 'n_init_reactive': 3, 'n_init_org': 2, 't_lp_init': 0.0095}
+BIOMD0000000778 {'t_ours': 6e-05, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0001, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000084 {'t_ours': 0.00025, 't_lp_irr': 0.0171, 'n_irr': 4, 'n_irr_org': 2, 't_init': 0.0004, 'n_init_reactive': 7, 'n_init_org': 4, 't_lp_init': 0.0194}
+BIOMD0000000798 {'t_ours': 6e-05, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0001, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000001021 {'t_ours': 0.00032, 't_lp_irr': 0.00389, 'n_irr': 1, 'n_irr_org': 0, 't_init': 0.0002, 'n_init_reactive': 1, 'n_init_org': 0, 't_lp_init': 0.0028}
+BIOMD0000001053 {'t_ours': 4e-05, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0001, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000717 {'t_ours': 0.00014, 't_lp_irr': 0.00387, 'n_irr': 1, 'n_irr_org': 1, 't_init': 0.0001, 'n_init_reactive': 1, 'n_init_org': 1, 't_lp_init': 0.003}
+BIOMD0000000423 {'t_ours': 0.00032, 't_lp_irr': 0.0096, 'n_irr': 3, 'n_irr_org': 0, 't_init': 0.0003, 'n_init_reactive': 4, 'n_init_org': 1, 't_lp_init': 0.0124}
+BIOMD0000000529 {'t_ours': 0.00018, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0003, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000219 {'t_ours': 0.00037, 't_lp_irr': 0.0032, 'n_irr': 1, 'n_irr_org': 0, 't_init': 0.0009, 'n_init_reactive': 1, 'n_init_org': 0, 't_lp_init': 0.0025}
+BIOMD0000000085 {'t_ours': 0.00032, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0005, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000525 {'t_ours': 0.00051, 't_lp_irr': 0.02386, 'n_irr': 9, 'n_irr_org': 1, 't_init': 0.0015, 'n_init_reactive': 37, 'n_init_org': 1, 't_lp_init': 0.0949}
+Traceback (most recent call last):
+  File "C:\Users\hp\Dropbox\Public\AcademicWork\Europe\CLEA\Postdocs\TempletonPostdoc\sftw\pyCOT\projects\COT_Fundamental_Generators_Exploration\paper_irreducible_orgs\benchmarks\org_centler.py", line 98, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\hp\Dropbox\Public\AcademicWork\Europe\CLEA\Postdocs\TempletonPostdoc\sftw\pyCOT\projects\COT_Fundamental_Generators_Exploration\paper_irreducible_orgs\benchmarks\org_centler.py", line 81, in main
+    p = ctx.Process(target=child, args=(name, G[name], q))
+                                              ~^^^^^^
+KeyError: 'bpm_0960'
+BIOMD0000000687 {'t_ours': 0.00049, 't_lp_irr': 0.0064, 'n_irr': 2, 'n_irr_org': 1, 't_init': 0.0002, 'n_init_reactive': 2, 'n_init_org': 1, 't_lp_init': 0.0064}
+BIOMD0000000697 {'t_ours': 0.00071, 't_lp_irr': 0.01467, 'n_irr': 5, 'n_irr_org': 1, 't_init': 0.0003, 'n_init_reactive': 8, 'n_init_org': 0, 't_lp_init': 0.02}
+BIOMD0000000073 {'t_ours': 0.00121, 't_lp_irr': 0.02149, 'n_irr': 7, 'n_irr_org': 1, 't_init': 0.0005, 'n_init_reactive': 11, 'n_init_org': 1, 't_lp_init': 0.0363}
+BIOMD0000000975 {'t_ours': 0.00249, 't_lp_irr': 0.02335, 'n_irr': 7, 'n_irr_org': 1, 't_init': 0.0005, 'n_init_reactive': 11, 'n_init_org': 1, 't_lp_init': 0.0348}
+BIOMD0000000943 {'t_ours': 0.00527, 't_lp_irr': 0.10857, 'n_irr': 29, 'n_irr_org': 10, 't_init': 41.2577, 'n_init_reactive': 208429, 'n_init_org': 73, 't_lp_init': 299.5222}
+BIOMD0000000407 {'t_ours': 0.00422, 't_lp_irr': 0.03536, 'n_irr': 5, 'n_irr_org': 1, 't_init': 0.0036, 'n_init_reactive': 7, 'n_init_org': 1, 't_lp_init': 0.0398}
+BIOMD0000000326 {'t_ours': 0.01802, 't_lp_irr': 0.17301, 'n_irr': 21, 'n_irr_org': 5, 't_init': 0.2923, 'n_init_reactive': 659, 'n_init_org': 7, 't_lp_init': 6.1234}
+BIOMD0000000410 {'t_ours': 0.00843, 't_lp_irr': 0.11715, 'n_irr': 2, 'n_irr_org': 1, 't_init': 0.004, 'n_init_reactive': 2, 'n_init_org': 1, 't_lp_init': 0.0244}
+BIOMD0000000105 {'t_ours': 0.00739, 't_lp_irr': 0.01096, 'n_irr': 2, 'n_irr_org': 0, 't_init': 0.102, 'n_init_reactive': 3, 'n_init_org': 0, 't_lp_init': 0.0143}
+BIOMD0000000056 {'t_ours': 0.00349, 't_lp_irr': 0.05788, 'n_irr': 17, 'n_irr_org': 5, 't_init': 0.0207, 'n_init_reactive': 284, 'n_init_org': 53, 't_lp_init': 1.5064}
+BIOMD0000000578 {'t_ours': 0.00754, 't_lp_irr': 0.05959, 'n_irr': 21, 'n_irr_org': 5, 't_init': 0.1161, 'n_init_reactive': 651, 'n_init_org': 7, 't_lp_init': 2.0664}
+BIOMD0000000339 {'t_ours': 0.00786, 't_lp_irr': 0.03693, 'n_irr': 12, 'n_irr_org': 2, 't_init': 0.0182, 'n_init_reactive': 57, 'n_init_org': 4, 't_lp_init': 0.2382}
+BIOMD0000000338 {'t_ours': 0.00787, 't_lp_irr': 0.03659, 'n_irr': 12, 'n_irr_org': 2, 't_init': 0.0177, 'n_init_reactive': 57, 'n_init_org': 4, 't_lp_init': 0.2044}
+BIOMD0000000340 {'t_ours': 0.00836, 't_lp_irr': 0.04192, 'n_irr': 12, 'n_irr_org': 2, 't_init': 0.0246, 'n_init_reactive': 57, 'n_init_org': 4, 't_lp_init': 0.2779}
+BIOMD0000000594 {'t_ours': 0.00585, 't_lp_irr': 0.01744, 'n_irr': 4, 'n_irr_org': 4, 't_init': 0.0026, 'n_init_reactive': 5, 'n_init_org': 5, 't_lp_init': 0.0168}
+BIOMD0000000939 {'t_ours': 0.00978, 't_lp_irr': 0.07873, 'n_irr': 17, 'n_irr_org': 5, 't_init': 3.0825, 'n_init_reactive': 8719, 'n_init_org': 73, 't_lp_init': 38.5212}
+BIOMD0000000109 {'t_ours': 0.0103, 't_lp_irr': 0.06893, 'n_irr': 8, 'n_irr_org': 6, 't_init': 0.095, 'n_init_reactive': 93, 'n_init_org': 27, 't_lp_init': 0.6816}
+BIOMD0000000608 {'t_ours': 0.00166, 't_lp_irr': 0.02372, 'n_irr': 2, 'n_irr_org': 1, 't_init': 0.0011, 'n_init_reactive': 2, 'n_init_org': 1, 't_lp_init': 0.0179}
+e_coli_core {'t_ours': 0.01106, 't_lp_irr': 0.10639, 'n_irr': 28, 'n_irr_org': 5, 't_init': 7.2672, 'n_init_reactive': 9595, 'n_init_org': 15, 't_lp_init': 44.5313}
+central_ecoli {'t_ours': 0.0055, 't_lp_irr': 0.04987, 'n_irr': 8, 'n_irr_org': 0, 't_init': 0.0015, 'n_init_reactive': 7, 'n_init_org': 0, 't_lp_init': 0.0405}
+BIOMD0000000911 {'t_ours': 4e-05, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000830 {'t_ours': 0.00011, 't_lp_irr': 0.00295, 'n_irr': 1, 'n_irr_org': 0, 't_init': 0.0001, 'n_init_reactive': 1, 'n_init_org': 0, 't_lp_init': 0.002}
+BIOMD0000000072 {'t_ours': 0.00013, 't_lp_irr': 0.00348, 'n_irr': 1, 'n_irr_org': 0, 't_init': 0.0001, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000573 {'t_ours': 3e-05, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000039 {'t_ours': 0.00011, 't_lp_irr': 0.00579, 'n_irr': 2, 'n_irr_org': 2, 't_init': 0.0001, 'n_init_reactive': 2, 'n_init_org': 2, 't_lp_init': 0.0041}
+BIOMD0000000784 {'t_ours': 3e-05, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000713 {'t_ours': 0.0001, 't_lp_irr': 0.00366, 'n_irr': 1, 'n_irr_org': 1, 't_init': 0.0001, 'n_init_reactive': 1, 'n_init_org': 1, 't_lp_init': 0.002}
+BIOMD0000000005 {'t_ours': 0.00019, 't_lp_irr': 0.00761, 'n_irr': 3, 'n_irr_org': 3, 't_init': 0.0002, 'n_init_reactive': 4, 'n_init_org': 3, 't_lp_init': 0.0067}
+BIOMD0000000805 {'t_ours': 4e-05, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000716 {'t_ours': 8e-05, 't_lp_irr': 0.00303, 'n_irr': 1, 'n_irr_org': 1, 't_init': 0.0001, 'n_init_reactive': 1, 'n_init_org': 1, 't_lp_init': 0.0019}
+BIOMD0000000689 {'t_ours': 0.00014, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0001, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000840 {'t_ours': 0.00012, 't_lp_irr': 0.00343, 'n_irr': 1, 'n_irr_org': 1, 't_init': 0.0001, 'n_init_reactive': 1, 'n_init_org': 1, 't_lp_init': 0.0023}
+BIOMD0000000879 {'t_ours': 5e-05, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0001, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000822 {'t_ours': 6e-05, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0002, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000202 {'t_ours': 0.00027, 't_lp_irr': 0.00948, 'n_irr': 5, 'n_irr_org': 2, 't_init': 0.0002, 'n_init_reactive': 9, 'n_init_org': 3, 't_lp_init': 0.0143}
+BIOMD0000000208 {'t_ours': 0.00013, 't_lp_irr': 0.00585, 'n_irr': 1, 'n_irr_org': 1, 't_init': 0.0001, 'n_init_reactive': 1, 'n_init_org': 1, 't_lp_init': 0.0038}
+BIOMD0000000364 {'t_ours': 0.0008, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0007, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000949 {'t_ours': 5e-05, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0001, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000530 {'t_ours': 0.00071, 't_lp_irr': 0.02303, 'n_irr': 7, 'n_irr_org': 3, 't_init': 0.0007, 'n_init_reactive': 23, 'n_init_org': 6, 't_lp_init': 0.0659}
+BIOMD0000000738 {'t_ours': 0.00037, 't_lp_irr': 0.006, 'n_irr': 1, 'n_irr_org': 1, 't_init': 0.0003, 'n_init_reactive': 1, 'n_init_org': 1, 't_lp_init': 0.0042}
+BIOMD0000000173 {'t_ours': 0.00051, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0005, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000895 {'t_ours': 0.0001, 't_lp_irr': 0.0, 'n_irr': 0, 'n_irr_org': 0, 't_init': 0.0001, 'n_init_reactive': 0, 'n_init_org': 0, 't_lp_init': 0.0}
+BIOMD0000000200 {'t_ours': 0.00187, 't_lp_irr': 0.05931, 'n_irr': 14, 'n_irr_org': 4, 't_init': 0.0062, 'n_init_reactive': 47, 'n_init_org': 7, 't_lp_init': 0.1963}
+BIOMD0000000270 {'t_ours': 0.00204, 't_lp_irr': 0.03166, 'n_irr': 15, 'n_irr_org': 1, 't_init': 0.0078, 'n_init_reactive': 157, 'n_init_org': 29, 't_lp_init': 0.4092}
+BIOMD0000000498 {'t_ours': 0.00109, 't_lp_irr': 0.0237, 'n_irr': 8, 'n_irr_org': 0, 't_init': 0.0004, 'n_init_reactive': 5, 'n_init_org': 0, 't_lp_init': 0.0137}
+BIOMD0000000096 {'t_ours': 0.00126, 't_lp_irr': 0.01963, 'n_irr': 3, 'n_irr_org': 1, 't_init': 0.0004, 'n_init_reactive': 3, 'n_init_org': 1, 't_lp_init': 0.0197}
+BIOMD0000000701 {'t_ours': 0.00225, 't_lp_irr': 0.01409, 'n_irr': 5, 'n_irr_org': 4, 't_init': 0.0015, 'n_init_reactive': 6, 'n_init_org': 4, 't_lp_init': 0.0132}
+BIOMD0000000702 {'t_ours': 0.00124, 't_lp_irr': 0.01427, 'n_irr': 5, 'n_irr_org': 4, 't_init': 0.0012, 'n_init_reactive': 6, 'n_init_org': 4, 't_lp_init': 0.0121}
+iAF1260 {'t_ours': 30.48037, 't_lp_irr': 31.21516, 'n_irr': 493, 'n_irr_org': 30, 't_init': 300.1675, 'n_init_reactive': None, 'n_init_org': None, 't_lp_init': None}
+iML1515 {'t_ours': 84.32031, 't_lp_irr': 87.91868, 'n_irr': 556, 'n_irr_org': 30, 't_init': 300.1256, 'n_init_reactive': None, 'n_init_org': None, 't_lp_init': None}

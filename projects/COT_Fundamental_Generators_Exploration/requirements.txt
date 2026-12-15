@@ -1,0 +1,13 @@
+# Versions with which every number, table and figure of the paper was computed
+# (Python 3.14.2, Windows 11). Install pyCOT itself from the repository root:
+#   pip install -e .            (run in the repository root)
+#   pip install -r projects/COT_Fundamental_Generators_Exploration/requirements.txt
+numpy==2.3.5
+scipy==1.16.3
+pandas==2.3.3
+matplotlib==3.10.7
+networkx==3.6
+bitarray==3.8.0
+rustworkx==0.17.1
+pyvis==0.3.2
+mplcursors==0.7

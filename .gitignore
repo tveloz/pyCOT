@@ -4,3 +4,17 @@ networks
 projects/COT_Fundamental_Generators_Exploration/outputs/gen_v2_checkpoints/
 # COT_EI_Link project removed from repo (large simulation outputs)
 projects/COT_EI_Link/
+# LaTeX build files and caches of the irreducible-organizations paper
+projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/*.aux
+projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/*.log
+projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/*.out
+projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/*.blg
+projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/*.bbl
+projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/*.toc
+projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/*.synctex.gz
+projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/old_versions/*.aux
+projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/old_versions/*.log
+projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/old_versions/*.out
+projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/old_versions/*.blg
+projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/old_versions/*.bbl
+projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/benchmarks/unbounded/*_bf.pkl

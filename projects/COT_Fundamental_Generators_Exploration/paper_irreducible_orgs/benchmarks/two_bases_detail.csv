@@ -1,0 +1,2 @@
+network,n_irr,n_irr_org,irr_sizes,n_conn,m2,m3,m4,m5,new_rx_min,new_rx_max,conn_allorg_org,conn_allorg_nonorg,conn_somenon_org,conn_somenon_nonorg,n_disc,disc2,disc2_org,disc3,disc3_org
+BIOMD0000000109,8,6,2 2 2 3 4 4 6 12,41,9,16,12,4,3,46,5,11,0,25,44,34,12,10,4
