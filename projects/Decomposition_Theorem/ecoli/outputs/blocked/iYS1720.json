@@ -1,0 +1,11 @@
+{
+ "glc_aer": {
+  "blocked": [
+   "fe3_c"
+  ],
+  "medium_missing": [
+   "sel",
+   "slnt"
+  ]
+ }
+}

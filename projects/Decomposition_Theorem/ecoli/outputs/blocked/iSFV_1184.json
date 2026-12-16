@@ -1,0 +1,9 @@
+{
+ "glc_aer": {
+  "blocked": [
+   "nad_c",
+   "nadp_c"
+  ],
+  "medium_missing": []
+ }
+}

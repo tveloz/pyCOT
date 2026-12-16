@@ -1,0 +1,23 @@
+{
+ "rich_aer": {
+  "blocked": [
+   "10fthf_c",
+   "mlthf_c",
+   "thf_c"
+  ],
+  "medium_missing": [
+   "ribflv",
+   "fol"
+  ]
+ },
+ "glc_aer": {
+  "blocked": [
+   "10fthf_c",
+   "mlthf_c",
+   "nad_c",
+   "nadp_c",
+   "thf_c"
+  ],
+  "medium_missing": []
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "glc_aer": {
+  "blocked": [],
+  "medium_missing": [
+   "fe3",
+   "mn2",
+   "zn2",
+   "mg2",
+   "ca2",
+   "ni2",
+   "cu2",
+   "sel",
+   "cobalt2",
+   "mobd",
+   "cl",
+   "tungs",
+   "slnt"
+  ]
+ },
+ "glyc_aer": {
+  "blocked": [],
+  "medium_missing": [
+   "fe3",
+   "mn2",
+   "zn2",
+   "mg2",
+   "ca2",
+   "ni2",
+   "cu2",
+   "sel",
+   "cobalt2",
+   "mobd",
+   "cl",
+   "tungs",
+   "slnt",
+   "o2"
+  ]
+ }
+}

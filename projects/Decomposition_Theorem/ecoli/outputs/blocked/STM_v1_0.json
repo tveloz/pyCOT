@@ -1,0 +1,29 @@
+{
+ "glc_aer": {
+  "blocked": [
+   "fe3_c"
+  ],
+  "medium_missing": [
+   "sel",
+   "slnt"
+  ]
+ },
+ "rich_aer": {
+  "blocked": [
+   "fe3_c"
+  ],
+  "medium_missing": [
+   "sel",
+   "slnt",
+   "ribflv",
+   "btn",
+   "fol"
+  ]
+ },
+ "default": {
+  "blocked": [
+   "fe3_c"
+  ],
+  "medium_missing": []
+ }
+}
