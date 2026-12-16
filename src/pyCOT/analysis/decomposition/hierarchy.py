@@ -1,9 +1,10 @@
 """
-hierarchy.py — Incremental decomposition over an entire EPM/ESPM lattice.
+hierarchy.py — Incremental decomposition over a Hasse diagram of semi-organizations.
 
-Walks a cot_gen SOLattice (cot_gen/deep_report.py: nodes = SO species
-masks, order_of = EPM/ESPM order, parents_of = immediate sub-SOs in the
-Hasse diagram) bottom-up, reusing two structural guarantees instead of
+Walks a pyCOT.analysis.organizations.SOLattice (nodes = SO species masks,
+order_of = height, parents_of = lower covers in the Hasse diagram; e.g.
+compute_organizations(rn).lattice) bottom-up, reusing two structural
+guarantees instead of
 re-deriving everything from scratch at every node:
 
   1. F monotonicity (Prop 2.19): if s in F(parent) and no reaction newly

@@ -187,6 +187,11 @@ def plot_organization_hasse(org_results, so_lattice, out_path, *,
                              title="Hasse diagram of organizations",
                              max_bar_width=1.6, bar_height=0.75, level_spacing=2.4):
     """
+    DEPRECATED (2026-12-16): use pyCOT.visualization.hasse.plot_hasse. The
+    arrows drawn here join decomposition SEGMENTS (E/F/circuits) that share
+    species; they are not the cover relation, so the figure is not a Hasse
+    diagram (several arrows per pair, none for some covers).
+
     org_results: dict[sp_mask -> DecompositionResult], PRE-FILTERED to
     is_organization == True (this is a diagram of organizations, not all
     semi-organizations -- see plot_decomposition_evolution / the SO lattice

@@ -2,7 +2,7 @@
 pyCOT.analysis.decomposition — Veloz's Decomposition Theorem, computational form.
 
 Given a semi-organization X (closed, req(X)=0 -- e.g. any node of the
-EPM/ESPM lattice produced by pyCOT.analysis.organizations.compute_organizations),
+lattice of pyCOT.analysis.organizations.compute_organizations(rn).lattice),
 decomposes it as
 
     X = (E ∪ F) ∪ D1 ∪ ... ∪ Dm
@@ -32,7 +32,8 @@ decompose(sp_mask, rn_data, S_full) -> DecompositionResult
     (core.decompose; also available as decomposition.core.decompose)
 decompose_hierarchy(so_lattice, rn_data, S_full, *, verbose=False)
         -> dict[int, DecompositionResult]
-    Incremental decomposition of every SO in an EPM/ESPM lattice, reusing
+    Incremental decomposition of every SO of a Hasse diagram (an
+    organizations.SOLattice, e.g. compute_organizations(rn).lattice), reusing
     monotonicity of F (Prop 2.19) and unchanged fragile circuits to skip
     recomputation where provably safe.
     (hierarchy.decompose_hierarchy)

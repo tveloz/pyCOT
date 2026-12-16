@@ -1,30 +1,34 @@
 """
-pyCOT.analysis.organizations — Genome-scale organization computation.
+pyCOT.analysis.organizations -- semi-organizations and organizations of
+reaction networks (Chemical Organization Theory).
 
-Implements the theory from Veloz & Bassi (2025) "Synergy and Complementarity:
-The Generative Basis of Chemical Organizations", ported from the
-projects/COT_Fundamental_Generators_Exploration/cot_gen research prototype into the
-core library as its canonical, actively-maintained home.
+Standard method (irreducibles.py, organizations.py): the algorithm of
+T. Veloz, "Computing irreducible organizations in reaction networks"
+(projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/):
 
-Pipeline (see organizations.py for the full narrative):
-  Stage 0: Preprocessing & E0            io_pyCOT, cot_types, closure_oracle
-  Stage 1: Closure + ERCs + MinBas       closure, erc
-  Stage 2: ERC Hierarchy                 hierarchy
-  Stage 3: Fundamental synergies         synergy
-  Stage 4: Fundamental complementarities complementarity
-  Stage 5: SO0 / SOi exploration          fundamental_graph, so_search
-  Stage 6: LP self-maintenance           self_maintenance
-  Orchestration                          organizations.compute_organizations
+  ERCs + hierarchy          erc.compute_ercs, hierarchy.build_hierarchy
+  live ERCs, X^max          irreducibles.live_ercs
+  Algorithm 1: Min(E)       irreducibles.minimal_sos
+  irreducibles              irreducibles.irreducible_sos
+  all semi-organizations    irreducibles.enumerate_sos
+  organizations (LP)        irreducibles.SelfMaintenanceLP
+  Hasse diagram             irreducibles.SOLattice
+  everything                organizations.compute_organizations
 
 Quick start
 -----------
     from pyCOT.io.functions import read_txt
     from pyCOT.analysis.organizations import compute_organizations
 
-    rn = read_txt("data/Examples_tests/Centler2006_EcoliSugar/centler_glucose.txt")
-    result = compute_organizations(rn, network_id="centler_glucose")
-    print(f"{len(result.organizations)} verified organizations "
-          f"out of {len(result.semiorganizations)} semi-organizations")
+    res = compute_organizations(read_txt("network.txt"))
+    print(res.stats)                       # |Irr|, |SO|, organizations, times
+    for so in res.organizations:
+        print(so.order, so.species_names)
+    hasse = res.organization_lattice()     # covers among organizations
+
+Legacy (kept importable for old scripts, not used by compute_organizations):
+so_search (SO0/SOi exploration through fundamental synergies and
+complementarities), synergy, complementarity, fundamental_graph.
 """
 from .cot_types import BitSet, RNData, ERCData
 from .io_pyCOT import build_rndata, load_rndata
@@ -35,6 +39,9 @@ from .complementarity import compute_complementarities, CompResult
 from .so_search import compute_elementary_sos, compute_so_hierarchy, ElementarySOResult, SOHierarchyResult
 from .max_semiorg import compute_max_semiorganization, max_semiorganization_species
 from .self_maintenance import minimize_sv, check_self_maintenance, diagnose_self_maintenance
+from .irreducibles import (live_ercs, minimal_producers, minimal_sos, MinimalSOs,
+                           irreducible_sos, Irreducibles, enumerate_sos, cover_relation,
+                           SOLattice, SelfMaintenanceLP, is_semiorganization)
 from .organizations import compute_organizations, OrganizationsResult, SemiOrganization
 
 __all__ = [
@@ -47,5 +54,8 @@ __all__ = [
     "compute_elementary_sos", "compute_so_hierarchy", "ElementarySOResult", "SOHierarchyResult",
     "compute_max_semiorganization", "max_semiorganization_species",
     "minimize_sv", "check_self_maintenance", "diagnose_self_maintenance",
+    "live_ercs", "minimal_producers", "minimal_sos", "MinimalSOs",
+    "irreducible_sos", "Irreducibles", "enumerate_sos", "cover_relation",
+    "SOLattice", "SelfMaintenanceLP", "is_semiorganization",
     "compute_organizations", "OrganizationsResult", "SemiOrganization",
 ]

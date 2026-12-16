@@ -1,4 +1,12 @@
 """
+LEGACY (2026-12): not used by compute_organizations any more. The standard
+computation is irreducibles.py (Algorithm 1 of "Computing irreducible
+organizations in reaction networks"); this module is kept importable for
+old scripts. Compared with the standard computation (checked 2026-12-16,
+no order cap): on e_coli_core it lists 308 sets, misses 25 of the 325
+semi-organizations, and 8 of its sets are not inflow-free connected; on
+Farm_agro_stages it misses 1 of 18.
+
 so_search.py — elementary and higher-order semi-organization search via the
 fundamental adjacency graph.
 
