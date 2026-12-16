@@ -1,7 +1,9 @@
 """
-run_decomposition.py — Decompose every semi-organization of a network's
-SO0/SOi lattice (E / F / fragile circuits) and show how the decomposition
-evolves order by order, from elementary SOs up to the maximal semi-organization.
+run_decomposition.py — Decompose every semi-organization of a network
+(E / F / fragile circuits) and show how the decomposition evolves along the
+Hasse diagram, from the elementary semi-organizations up to the maximal ones.
+Semi-organizations come from pyCOT's standard computation
+(compute_organizations: irreducibles + overlapping joins).
 
 HOW TO RUN
 ----------
@@ -14,9 +16,8 @@ HOW TO RUN
 from __future__ import annotations
 import os, sys, time
 _here = os.path.dirname(os.path.abspath(__file__))
-_cot_gen_proj = os.path.normpath(os.path.join(_here, "..", "..", "COT_Fundamental_Generators_Exploration"))
 _repo = os.path.normpath(os.path.join(_here, "..", "..", ".."))
-for _p in (_cot_gen_proj, os.path.join(_repo, "src")):
+for _p in (os.path.join(_repo, "src"),):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -26,21 +27,11 @@ for _stream in (sys.stdout, sys.stderr):
 
 # ── Imports (do not edit) ─────────────────────────────────────────────────────
 from pyCOT.io.functions      import read_txt
-from pyCOT.analysis.organizations import (
-    build_rndata,
-    compute_ercs,
-    build_hierarchy,
-    compute_synergies_basis_first,
-    compute_complementarities,
-    compute_elementary_sos, compute_so_hierarchy,
-)
-from cot_gen.deep_report     import build_so_lattice
+from pyCOT.analysis.organizations import compute_organizations
 
 from pyCOT.analysis.decomposition import build_full_stoich, decompose_hierarchy
-from pyCOT.visualization.decomposition_viz import (
-    plot_decomposition_evolution,
-    plot_organization_hasse, plot_organization_chains,
-)
+from pyCOT.visualization.decomposition_viz import plot_decomposition_evolution
+from pyCOT.visualization.hasse import plot_hasse
 
 # ╔══════════════════════════════════════════════════════════════════════════════╗
 # ║  CONFIGURATION — edit this block, then press Play                          ║
@@ -53,10 +44,8 @@ NETWORK        = "e_coli_core"
 #NETWORK  = "iMM904" #(2072 reaction)
 #NETWORK  = "iND750" #(1702 reactions)
 #NETWORK  = "iNF517"
-#NETWORK  = "iNJ661"     # genome-scale -- SO-hierarchy enumeration is not yet fast enough to
-#NETWORK  = "iAF692"     # finish at these sizes; the Stage H2 maxSemiOrganization
-                          # (a few ms) still works fine even here, but set
-                          # COMPUTE_SO_HIERARCHY = False (or a low SO_MAX_ORDER) if you pick one.
+#NETWORK  = "iNJ661"     # genome-scale: the irreducibles take seconds, but the list of all
+#NETWORK  = "iAF692"     # semi-organizations can be exponential -- set MAX_SOS if you pick one.
 #NETWORK  = "iSBO_1134"      #(3240 reactions)                      
 #NETWORK  = "iSDY_1059"     #(3182 reactions)                          
 #NETWORK  = "iSFV_1184"    #(3279 reactions)                           
@@ -68,7 +57,7 @@ NETWORK = "iIT341" #(737 REACTIONS)
 #NETWORK = "data/Examples_tests/FarmVariants/Farm.txt"
 #NETWORK = "data/Examples_tests/FarmVariants/Farm_r7_diff.txt"
 NETWORK = "data/Examples_tests/FarmVariants/Farm_agro_stages.txt"
-SO_MAX_ORDER   = 100
+MAX_SOS        = None   # stop listing semi-organizations after this many (None = all)
 VERIFY         = True
 
 # ── Visualizations ────────────────────────────────────────────────────────────
@@ -111,26 +100,16 @@ print(SEP)
 print(f"Decomposition Theorem — {NET_ID}")
 print(SEP)
 
-print("\n[Stage 0] Loading network + running cot_gen pipeline...")
+print("\n[Stage 0] Loading network + computing semi-organizations...")
 t0 = time.perf_counter()
 rn_pycot = read_txt(net_path)
-rn_data = build_rndata(rn_pycot, network_id=NET_ID)
-ercs = compute_ercs(rn_data, verify=VERIFY)
-hier = build_hierarchy(ercs)
-syn = compute_synergies_basis_first(ercs, hier)
-comp = compute_complementarities(ercs, hier, syn)
-elem_result = compute_elementary_sos(rn_data, ercs, hier, syn, comp, verbose=False)
-so_result = compute_so_hierarchy(rn_data, ercs, hier, syn, comp, elem_result,
-                            max_order=SO_MAX_ORDER, verbose=False)
+_org = compute_organizations(rn_pycot, network_id=NET_ID, verify_organizations=True,
+                             max_sos=MAX_SOS)
+rn_data, so_lattice = _org.rn_data, _org.lattice   # Hasse diagram of all semi-organizations
 pipeline_ms = (time.perf_counter() - t0) * 1000
-print(f"  ERCs={len(ercs)}  Elementary SOs={len(elem_result.all_elementary_masks)}  "
-      f"total SOs={len(so_result.all_so_masks)}  ({pipeline_ms:.0f} ms)")
-
-so_order = {sp: 0 for sp in elem_result.all_elementary_masks}
-for order, masks in so_result.so_by_order.items():
-    for sp in masks:
-        so_order[sp] = order
-so_lattice = build_so_lattice(so_result.all_so_masks, so_order)
+print(f"  ERCs={_org.stats['n_ercs']}  irreducible SOs={_org.stats['n_irr']}  "
+      f"total SOs={_org.stats['n_sos']}"
+      f"{'' if _org.enumeration_complete else ' (list stopped at MAX_SOS)'}  ({pipeline_ms:.0f} ms)")
 
 print("\n[Stage D] Decomposing every SO in the lattice (E / F / fragile circuits)...")
 t0 = time.perf_counter()
@@ -195,18 +174,14 @@ if MAKE_PLOTS:
           f"-- building organization-specific views...")
 
     if org_results:
-        hasse_path = plot_organization_hasse(
-            org_results, so_lattice, os.path.join(net_dir, "organization_hasse.png"),
-            title=f"{NET_ID} — Hasse diagram of organizations",
-        )
-        print(f"  wrote {hasse_path}")
-
-        chains_path = plot_organization_chains(
-            org_results, so_lattice, os.path.join(net_dir, "organization_chains.png"),
-            n_chains=5, title=f"{NET_ID} — organization chains",
-        )
-        print(f"  wrote {chains_path}")
+        # Hasse diagrams (Graphviz): lines are covers only. "organizations" draws
+        # all of them; "org_irreducible" the join-irreducible and maximal ones,
+        # which generate the rest by joins (readable when the poset is large).
+        for fam in ("organizations", "org_irreducible"):
+            p = plot_hasse(_org, os.path.join(net_dir, f"hasse_{fam}.png"),
+                           family=fam, decomposition=org_results)
+            print(f"  wrote {p}")
     else:
-        print("  (no full organizations found -- skipping organization_hasse / organization_chains)")
+        print("  (no organizations found -- no Hasse diagram)")
 
     print(f"\nAll deep-report files in: {os.path.relpath(net_dir, _repo)}")

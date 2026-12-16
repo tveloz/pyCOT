@@ -24,9 +24,8 @@ import sys
 import time
 
 _here = os.path.dirname(os.path.abspath(__file__))
-_cot_gen_proj = os.path.normpath(os.path.join(_here, "..", "..", "COT_Fundamental_Generators_Exploration"))
 _repo = os.path.normpath(os.path.join(_here, "..", "..", ".."))
-for _p in (_cot_gen_proj, os.path.join(_repo, "src")):
+for _p in (os.path.join(_repo, "src"),):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -37,15 +36,7 @@ for _stream in (sys.stdout, sys.stderr):
 from pyCOT.io.functions import read_txt
 from pyCOT.analysis.organizations import check_self_maintenance
 
-from pyCOT.analysis.organizations import (
-    build_rndata,
-    compute_ercs,
-    build_hierarchy,
-    compute_synergies_basis_first,
-    compute_complementarities,
-    compute_elementary_sos, compute_so_hierarchy,
-)
-from cot_gen.deep_report import build_so_lattice
+from pyCOT.analysis.organizations import compute_organizations
 
 from pyCOT.analysis.decomposition import build_full_stoich, decompose, decompose_hierarchy
 
@@ -65,23 +56,9 @@ def main():
     net_path = _find_network(NETWORK)
     print(f"Loading {NETWORK} ...")
     rn_pycot = read_txt(net_path)
-    rn_data = build_rndata(rn_pycot, network_id=NETWORK)
-
-    ercs = compute_ercs(rn_data, verify=True)
-    hier = build_hierarchy(ercs)
-    syn = compute_synergies_basis_first(ercs, hier)
-    comp = compute_complementarities(ercs, hier, syn)
-    elem_result = compute_elementary_sos(rn_data, ercs, hier, syn, comp)
-    so_result = compute_so_hierarchy(rn_data, ercs, hier, syn, comp, elem_result, max_order=6)
-
-    print(f"ERCs={len(ercs)}  Elementary SOs={len(elem_result.all_elementary_masks)}  "
-          f"SOs(order<=6)={len(so_result.all_so_masks)}")
-
-    so_order = {sp: 0 for sp in so_result.elementary_masks}
-    for order, masks in so_result.so_by_order.items():
-        for sp in masks:
-            so_order[sp] = order
-    so_lattice = build_so_lattice(so_result.all_so_masks, so_order)
+    _org = compute_organizations(rn_pycot, network_id=NETWORK, verify_organizations=False,
+                                 max_sos=None)
+    rn_data, so_lattice = _org.rn_data, _org.lattice   # Hasse diagram of all semi-organizations
 
     S_full = build_full_stoich(rn_pycot)
 

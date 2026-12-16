@@ -25,9 +25,8 @@ from __future__ import annotations
 
 import os, sys
 _here = os.path.dirname(os.path.abspath(__file__))
-_cot_gen_proj = os.path.normpath(os.path.join(_here, "..", "..", "COT_Fundamental_Generators_Exploration"))
 _repo = os.path.normpath(os.path.join(_here, "..", "..", ".."))
-for _p in (_cot_gen_proj, os.path.join(_repo, "src")):
+for _p in (os.path.join(_repo, "src"),):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
@@ -36,15 +35,7 @@ for _stream in (sys.stdout, sys.stderr):
         _stream.reconfigure(encoding="utf-8")
 
 from pyCOT.io.functions      import read_txt
-from pyCOT.analysis.organizations import (
-    build_rndata,
-    compute_ercs,
-    build_hierarchy,
-    compute_synergies_basis_first,
-    compute_complementarities,
-    compute_elementary_sos, compute_so_hierarchy,
-)
-from cot_gen.deep_report     import build_so_lattice
+from pyCOT.analysis.organizations import compute_organizations
 
 from pyCOT.analysis.decomposition import (
     build_full_stoich, so_domain,
@@ -57,7 +48,7 @@ from pyCOT.analysis.decomposition import (
 # ║  CONFIGURATION                                                       ║
 # ╚══════════════════════════════════════════════════════════════════════╝
 NETWORK = "data/Examples_tests/FarmVariants/Farm_agro_stages.txt"
-SO_MAX_ORDER = 100
+MAX_SOS        = None   # stop listing semi-organizations after this many (None = all)
 
 CHICKEN_SPECIES = {"chickens", "eggs"}
 GRAIN_SPECIES = {"grain", "straw"}
@@ -74,20 +65,9 @@ print(f"Semi-org / dependency deep dive — {NET_ID}")
 print(SEP)
 
 rn_pycot = read_txt(net_path)
-rn_data = build_rndata(rn_pycot, network_id=NET_ID)
-ercs = compute_ercs(rn_data, verify=True)
-hier = build_hierarchy(ercs)
-syn = compute_synergies_basis_first(ercs, hier)
-comp = compute_complementarities(ercs, hier, syn)
-elem_result = compute_elementary_sos(rn_data, ercs, hier, syn, comp, verbose=False)
-so_result = compute_so_hierarchy(rn_data, ercs, hier, syn, comp, elem_result,
-                            max_order=SO_MAX_ORDER, verbose=False)
-
-so_order = {sp: 0 for sp in elem_result.all_elementary_masks}
-for order, masks in so_result.so_by_order.items():
-    for sp in masks:
-        so_order[sp] = order
-so_lattice = build_so_lattice(so_result.all_so_masks, so_order)
+_org = compute_organizations(rn_pycot, network_id=NET_ID, verify_organizations=False,
+                             max_sos=MAX_SOS)
+rn_data, so_lattice = _org.rn_data, _org.lattice   # Hasse diagram of all semi-organizations
 
 S_full = build_full_stoich(rn_pycot)
 results = decompose_hierarchy(so_lattice, rn_data, S_full, verbose=False)
