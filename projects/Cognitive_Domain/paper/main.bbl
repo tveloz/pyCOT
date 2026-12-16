@@ -1,0 +1,323 @@
+\begin{thebibliography}{49}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aubin(1991)]{aubin1991viability}
+Jean-Pierre Aubin.
+\newblock \emph{Viability Theory}.
+\newblock Birkh{\"a}user, Boston, 1991.
+
+\bibitem[Barandiaran et~al.(2009)Barandiaran, Di~Paolo, and
+  Rohde]{barandiaran2009defining}
+Xabier~E. Barandiaran, Ezequiel~A. Di~Paolo, and Marieke Rohde.
+\newblock Defining agency: Individuality, normativity, asymmetry, and
+  spatio-temporality in action.
+\newblock \emph{Adaptive Behavior}, 17\penalty0 (5):\penalty0 367--386, 2009.
+
+\bibitem[Beer(2004)]{beer2004autopoiesis}
+Randall~D Beer.
+\newblock Autopoiesis and cognition in the game of life.
+\newblock \emph{Artificial Life}, 10\penalty0 (3):\penalty0 309--326, 2004.
+
+\bibitem[Beer(2014)]{beer2014cognitive}
+Randall~D. Beer.
+\newblock The cognitive domain of a glider in the {G}ame of {L}ife.
+\newblock \emph{Artificial Life}, 20\penalty0 (2):\penalty0 183--206, 2014.
+\newblock \doi{10.1162/ARTL_a_00125}.
+
+\bibitem[Beer(2020{\natexlab{a}})]{beer2020bittorio}
+Randall~D Beer.
+\newblock Bittorio revisited: structural coupling in the game of life.
+\newblock \emph{Adaptive Behavior}, 28\penalty0 (4):\penalty0 197--212,
+  2020{\natexlab{a}}.
+
+\bibitem[Beer(2020{\natexlab{b}})]{beer2020integrated}
+Randall~D. Beer.
+\newblock An integrated perspective on the constitutive and interactive
+  dimensions of autonomy.
+\newblock In \emph{Proceedings of the ALIFE 2020 Conference}, pages 202--209.
+  MIT Press, 2020{\natexlab{b}}.
+
+\bibitem[Beer and Di~Paolo(2023)]{beer2023precariousness}
+Randall~D. Beer and Ezequiel~A. Di~Paolo.
+\newblock The theoretical foundations of enaction: Precariousness.
+\newblock \emph{BioSystems}, 223:\penalty0 104823, 2023.
+\newblock \doi{10.1016/j.biosystems.2022.104823}.
+
+\bibitem[Centler et~al.(2008)Centler, Kaleta, di~Fenizio, and
+  Dittrich]{centler2008computing}
+Florian Centler, Christoph Kaleta, Pietro~Speroni di~Fenizio, and Peter
+  Dittrich.
+\newblock Computing chemical organizations in biological networks.
+\newblock \emph{Bioinformatics}, 24\penalty0 (14):\penalty0 1611--1618, 2008.
+
+\bibitem[Di~Paolo(2005)]{dipaolo2005autopoiesis}
+Ezequiel~A. Di~Paolo.
+\newblock Autopoiesis, adaptivity, teleology, agency.
+\newblock \emph{Phenomenology and the Cognitive Sciences}, 4\penalty0
+  (4):\penalty0 429--452, 2005.
+
+\bibitem[Dittrich and Di~Fenizio(2007)]{dittrich2007COT}
+Peter Dittrich and Pietro~Speroni Di~Fenizio.
+\newblock Chemical organisation theory.
+\newblock \emph{Bulletin of mathematical biology}, 69\penalty0 (4):\penalty0
+  1199--1231, 2007.
+
+\bibitem[Egbert and P{\'e}rez-Mercader(2018)]{egbert2018viability}
+Matthew~D. Egbert and Juan P{\'e}rez-Mercader.
+\newblock Methods for measuring viability and evaluating viability indicators.
+\newblock \emph{Artificial Life}, 24\penalty0 (2):\penalty0 106--118, 2018.
+
+\bibitem[Egbert et~al.(2010)Egbert, Barandiaran, and
+  Di~Paolo]{egbert2010minimal}
+Matthew~D. Egbert, Xabier~E. Barandiaran, and Ezequiel~A. Di~Paolo.
+\newblock A minimal model of metabolism-based chemotaxis.
+\newblock \emph{PLoS Computational Biology}, 6\penalty0 (12):\penalty0
+  e1001004, 2010.
+
+\bibitem[Famili and Palsson(2003)]{famili2003convex}
+Iman Famili and Bernhard~{\O}. Palsson.
+\newblock The convex basis of the left null space of the stoichiometric matrix
+  leads to the definition of metabolically meaningful pools.
+\newblock \emph{Biophysical Journal}, 85\penalty0 (1):\penalty0 16--26, 2003.
+
+\bibitem[Fontana and Buss(1994)]{fontana1994arrival}
+Walter Fontana and Leo~W. Buss.
+\newblock ``{T}he arrival of the fittest'': Toward a theory of biological
+  organization.
+\newblock \emph{Bulletin of Mathematical Biology}, 56\penalty0 (1):\penalty0
+  1--64, 1994.
+
+\bibitem[Fukuda and Prodon(1996)]{fukuda1996double}
+Komei Fukuda and Alain Prodon.
+\newblock Double description method revisited.
+\newblock In \emph{Combinatorics and Computer Science}, volume 1120 of
+  \emph{Lecture Notes in Computer Science}, pages 91--111. Springer, 1996.
+
+\bibitem[Gagneur and Klamt(2004)]{gagneur2004binary}
+Julien Gagneur and Steffen Klamt.
+\newblock Computation of elementary modes: A unifying framework and the new
+  binary approach.
+\newblock \emph{BMC Bioinformatics}, 5:\penalty0 175, 2004.
+
+\bibitem[Heylighen and Busenniers(2022 (submitted to this
+  issue))]{heylighen2022X}
+Francis Heylighen and Evo Busenniers.
+\newblock Modeling autopoiesis and cognition with reaction networks.
+\newblock \emph{Biosystems}, 2022 (submitted to this issue).
+
+\bibitem[Heylighen et~al.(2022)Heylighen, Beigi, and
+  Busseniers]{heylighen2022role}
+Francis Heylighen, Shima Beigi, and Evo Busseniers.
+\newblock The role of self-maintaining resilient reaction networks in the
+  origin and evolution of life.
+\newblock \emph{Biosystems}, page 104720, 2022.
+
+\bibitem[Hofmeyr(2020)]{hofmeyr2020kinetic}
+Jan-Hendrik~S Hofmeyr.
+\newblock Kinetic modelling of compartmentalised reaction networks.
+\newblock \emph{Biosystems}, 197:\penalty0 104203, 2020.
+
+\bibitem[King et~al.(2016)King, Lu, Dr{\"a}ger, Miller, Federowicz, Lerman,
+  Ebrahim, Palsson, and Lewis]{king2016bigg}
+Zachary~A. King, Justin Lu, Andreas Dr{\"a}ger, Philip Miller, Stephen
+  Federowicz, Joshua~A. Lerman, Ali Ebrahim, Bernhard~{\O}. Palsson, and
+  Nathan~E. Lewis.
+\newblock {BiGG} {M}odels: A platform for integrating, standardizing and
+  sharing genome-scale models.
+\newblock \emph{Nucleic Acids Research}, 44\penalty0 (D1):\penalty0 D515--D522,
+  2016.
+
+\bibitem[Klamt and Stelling(2002)]{klamt2002combinatorial}
+Steffen Klamt and J{\"o}rg Stelling.
+\newblock Combinatorial complexity of pathway analysis in metabolic networks.
+\newblock \emph{Molecular Biology Reports}, 29:\penalty0 233--236, 2002.
+
+\bibitem[Klamt et~al.(2017)Klamt, Regensburger, Gerstl, Jungreuthmayer,
+  Schuster, Mahadevan, Zanghellini, and M{\"u}ller]{klamt2017efv}
+Steffen Klamt, Georg Regensburger, Matthias~P. Gerstl, Christian
+  Jungreuthmayer, Stefan Schuster, Radhakrishnan Mahadevan, J{\"u}rgen
+  Zanghellini, and Stefan M{\"u}ller.
+\newblock From elementary flux modes to elementary flux vectors: Metabolic
+  pathway analysis with arbitrary linear flux constraints.
+\newblock \emph{PLoS Computational Biology}, 13\penalty0 (4):\penalty0
+  e1005409, 2017.
+
+\bibitem[Maturana and Varela(1980)]{maturana1980autopoiesis}
+Humberto~R. Maturana and Francisco~J. Varela.
+\newblock \emph{Autopoiesis and Cognition: The Realization of the Living}.
+\newblock D. Reidel, Dordrecht, 1980.
+
+\bibitem[Meincke(2019)]{meincke2019autopoiesis}
+Anne~Sophie Meincke.
+\newblock Autopoiesis, biological autonomy and the process view of life.
+\newblock \emph{European Journal for Philosophy of Science}, 9\penalty0
+  (1):\penalty0 1--16, 2019.
+
+\bibitem[Monk et~al.(2017)Monk, Lloyd, Brunk, Mih, Sastry, King, Takeuchi,
+  Nomura, Zhang, Mori, Feist, and Palsson]{monk2017iml1515}
+Jonathan~M. Monk, Colton~J. Lloyd, Elizabeth Brunk, Nathan Mih, Anand Sastry,
+  Zachary King, Rikiya Takeuchi, Wataru Nomura, Zhen Zhang, Hirotada Mori,
+  Adam~M. Feist, and Bernhard~{\O}. Palsson.
+\newblock {iML1515}, a knowledgebase that computes \emph{Escherichia coli}
+  traits.
+\newblock \emph{Nature Biotechnology}, 35\penalty0 (10):\penalty0 904--908,
+  2017.
+
+\bibitem[Moreno and Mossio(2015)]{moreno2015autonomy}
+Alvaro Moreno and Matteo Mossio.
+\newblock \emph{Biological Autonomy: A Philosophical and Theoretical Enquiry}.
+\newblock Springer, Dordrecht, 2015.
+
+\bibitem[Orth et~al.(2010)Orth, Fleming, and Palsson]{orth2010core}
+Jeffrey~D. Orth, Ronan M.~T. Fleming, and Bernhard~{\O}. Palsson.
+\newblock Reconstruction and use of microbial metabolic networks: The core
+  \emph{Escherichia coli} metabolic model as an educational guide.
+\newblock \emph{EcoSal Plus}, 4\penalty0 (1), 2010.
+\newblock \doi{10.1128/ecosalplus.10.2.1}.
+
+\bibitem[Peter and Dittrich(2011)]{peter2011relation}
+Stephan Peter and Peter Dittrich.
+\newblock On the relation between organizations and limit sets in chemical
+  reaction systems.
+\newblock \emph{Advances in Complex Systems}, 14\penalty0 (01):\penalty0
+  77--96, 2011.
+
+\bibitem[Peter et~al.(2010)Peter, Veloz, and Dittrich]{peter2010feasibility}
+Stephan Peter, Tomas Veloz, and Peter Dittrich.
+\newblock Feasibility of organizations-a refinement of chemical organization
+  theory with application to p systems.
+\newblock In \emph{Proceedings of the Eleventh International Conference on
+  Membrane Computing (CMC11): Friedrich Schiller University Jena, Germany,
+  24-27 August 2010}, page 369. book-on-demand. de, 2010.
+
+\bibitem[Peter et~al.(2021)Peter, Ibrahim, and Dittrich]{peter2021linking}
+Stephan Peter, Bashar Ibrahim, and Peter Dittrich.
+\newblock Linking network structure and dynamics to describe the set of
+  persistent species in reaction diffusion systems.
+\newblock \emph{SIAM Journal on Applied Dynamical Systems}, 20\penalty0
+  (4):\penalty0 2037--2076, 2021.
+
+\bibitem[Razeto-Barry(2012)]{razeto2012autopoiesis}
+Pablo Razeto-Barry.
+\newblock Autopoiesis 40 years later. a review and a reformulation.
+\newblock \emph{Origins of Life and Evolution of Biospheres}, 42\penalty0
+  (6):\penalty0 543--567, 2012.
+
+\bibitem[Schrijver(1998)]{schrijver1998theory}
+Alexander Schrijver.
+\newblock \emph{Theory of Linear and Integer Programming}.
+\newblock Wiley, Chichester, 1998.
+
+\bibitem[Schuster and H{\"o}fer(1991)]{schuster1991conservation}
+Stefan Schuster and Thomas H{\"o}fer.
+\newblock Determining all extreme semi-positive conservation relations in
+  chemical reaction systems: A test criterion for conservativity.
+\newblock \emph{Journal of the Chemical Society, Faraday Transactions},
+  87\penalty0 (16):\penalty0 2561--2566, 1991.
+
+\bibitem[Schuster et~al.(2000)Schuster, Fell, and
+  Dandekar]{schuster2000general}
+Stefan Schuster, David~A Fell, and Thomas Dandekar.
+\newblock A general definition of metabolic pathways useful for systematic
+  organization and analysis of complex metabolic networks.
+\newblock \emph{Nature biotechnology}, 18\penalty0 (3):\penalty0 326--332,
+  2000.
+
+\bibitem[Strogatz(2014)]{strogatz2014nonlinear}
+Steven~H Strogatz.
+\newblock \emph{Nonlinear dynamics and chaos: with applications to physics,
+  biology, chemistry, and engineering}.
+\newblock Westview press, 2014.
+
+\bibitem[Terzer and Stelling(2008)]{terzer2008large}
+Marco Terzer and J{\"o}rg Stelling.
+\newblock Large-scale computation of elementary flux modes with bit pattern
+  trees.
+\newblock \emph{Bioinformatics}, 24\penalty0 (19):\penalty0 2229--2235, 2008.
+
+\bibitem[Urbanczik and Wagner(2005)]{urbanczik2005functional}
+Robert Urbanczik and Clemens Wagner.
+\newblock Functional stoichiometric analysis of metabolic networks.
+\newblock \emph{Bioinformatics}, 21\penalty0 (22):\penalty0 4176--4180, 2005.
+
+\bibitem[Varela et~al.(1981)Varela, Maturana, and Uribe]{varela1981autopoiesis}
+Francisco Varela, HR~Maturana, and Ricardo Uribe.
+\newblock Autopoiesis: The organization of living systems, its characterization
+  and a model.
+\newblock In \emph{Cybernetics Forum}, volume~10, pages 7--13, 1981.
+
+\bibitem[Varela(1979)]{varela1979book}
+Francisco~J. Varela.
+\newblock \emph{Principles of Biological Autonomy}.
+\newblock North Holland, New York, 1979.
+
+\bibitem[Veloz(2020)]{veloz2020complexity}
+Tomas Veloz.
+\newblock The complexity--stability debate, chemical organization theory, and
+  the identification of non-classical structures in ecology.
+\newblock \emph{Foundations of Science}, 25\penalty0 (1):\penalty0 259--273,
+  2020.
+
+\bibitem[Veloz(2021)]{Veloz2021}
+Tomas Veloz.
+\newblock Goals as emergent autopoietic processes.
+\newblock \emph{Frontiers in Bioengineering and Biotechnology}, 9:\penalty0
+  998, 2021.
+\newblock ISSN 2296-4185.
+\newblock \doi{10.3389/fbioe.2021.720652}.
+\newblock URL
+  \url{https://www.frontiersin.org/article/10.3389/fbioe.2021.720652}.
+
+\bibitem[Veloz(2026)]{veloz2026irreducible}
+Tom{\'a}s Veloz.
+\newblock Computing irreducible organizations in reaction networks.
+\newblock Manuscript submitted, 2026.
+
+\bibitem[Veloz and Flores(2021)]{veloz2021reaction}
+Tomas Veloz and Daniela Flores.
+\newblock Reaction network modeling of complex ecological interactions:
+  endosymbiosis and multilevel regulation.
+\newblock \emph{Complexity}, 2021, 2021.
+
+\bibitem[Veloz and Hordijk(2026)]{veloz2026food}
+Tom{\'a}s Veloz and Wim Hordijk.
+\newblock The role of food in autocatalytic sets and chemical organizations.
+\newblock Manuscript submitted, 2026.
+
+\bibitem[Veloz and Razeto-Barry(2017{\natexlab{a}})]{veloz2017a}
+Tomas Veloz and Pablo Razeto-Barry.
+\newblock Reaction networks as a language for systemic modeling: Fundamentals
+  and examples.
+\newblock \emph{Systems}, 5\penalty0 (1):\penalty0 11, 2017{\natexlab{a}}.
+
+\bibitem[Veloz and Razeto-Barry(2017{\natexlab{b}})]{veloz2017b}
+Tomas Veloz and Pablo Razeto-Barry.
+\newblock Reaction networks as a language for systemic modeling: on the study
+  of structural changes.
+\newblock \emph{Systems}, 5\penalty0 (2):\penalty0 30, 2017{\natexlab{b}}.
+
+\bibitem[Veloz et~al.(2011)Veloz, Reynaert, Rojas, and
+  Dittrich]{veloz2011decomposition}
+Tomas Veloz, Bryan Reynaert, David Rojas, and Peter Dittrich.
+\newblock A decomposition theorem in chemical organizations.
+\newblock In \emph{Proc. of European Conference in Artificial Life (in press).
+  LNCS Springer}. Citeseer, 2011.
+
+\bibitem[Veloz et~al.(2022)Veloz, Maldonado, Bussseniers, Bassi, Beigi,
+  Lenartowicz, and Heylighen]{veloz2022towards}
+Tomas Veloz, Pedro Maldonado, Evo Bussseniers, Alejandro Bassi, Shima Beigi,
+  Marta Lenartowicz, and Francis Heylighen.
+\newblock Towards an analytic framework for system resilience based on reaction
+  networks.
+\newblock \emph{Complexity}, 2022, 2022.
+
+\bibitem[Ziegler(1995)]{ziegler1995lectures}
+G{\"u}nter~M. Ziegler.
+\newblock \emph{Lectures on Polytopes}.
+\newblock Springer, New York, 1995.
+
+\end{thebibliography}

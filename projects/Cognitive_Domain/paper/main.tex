@@ -1,0 +1,547 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{authblk}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{cleveref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rs}{\mathcal{R}}
+\newcommand{\Ms}{\mathcal{M}}
+\newcommand{\Ss}{\mathbf{S}}
+\newcommand{\vs}{\mathbf{v}}
+\newcommand{\ws}{\mathbf{w}}
+\newcommand{\us}{\mathbf{u}}
+\newcommand{\xs}{\mathbf{x}}
+\newcommand{\ys}{\mathbf{y}}
+\newcommand{\ds}{\mathbf{d}}
+\newcommand{\ks}{\mathbf{k}}
+\newcommand{\Cone}{\mathcal{C}}
+\newcommand{\Dom}{\mathcal{V}}
+\newcommand{\Law}{\mathcal{L}}
+\newcommand{\Ctl}{\mathcal{D}}
+\newcommand{\Resp}{\mathcal{U}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\spc}[1]{\textsf{#1}}
+
+\title{The Cognitive Domain of a Chemical Organization:\\ What Perturbations Can a Self-Maintaining System Withstand?}
+\author[1,2,3]{Tom\'as Veloz}
+\author[4]{Yvan Baldera}
+\affil[1]{Departamento de Matem\'aticas, Universidad Tecnol\'ogica Metropolitana, Santiago, Chile}
+\affil[2]{Centre Leo Apostel, Vrije Universiteit Brussel, Brussels, Belgium}
+\affil[3]{Fundaci\'on para el Desarrollo Interdisciplinario de la Ciencia, la Tecnolog\'ia y las Artes, Santiago, Chile}
+\affil[4]{Departamento de Matem\'atica, Universidad Cat\'olica del Maule, Talca, Chile}
+\date{}
+
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Varela defined the cognitive domain of an autopoietic system as the domain of all the interactions it can enter into without loss of identity. Beer made the notion operational for a glider in the Game of Life by enumerating perturbations and recording which ones destroy the glider. We give a formalization for systems described by reaction networks, where the identity of a system is a chemical organization (a closed and self-maintaining set of species), and where the processes available to the organization form a polyhedral cone in the space of reaction rates. The framework is possibilistic: it does not predict what the system will do, which depends on kinetics, but determines what it can do within a fixed chemistry, under a changing environment, and when it meets other organizations. We prove four results. First, the species that an organization cannot overproduce are exactly the supports of its semipositive conservation laws. Second, the cone of processes is computed constructively from the decomposition of the organization into overproducible species, catalysts and fragile circuits, and the Decomposition Theorem becomes a statement about this cone. Third, a perturbation can be compensated by some process of the organization if and only if it does not erode any conservation law; the controllable perturbations thus form a polyhedral cone, decided by a finite set of linear inequalities, and every uncontrollable perturbation comes with an exact certificate and a decay rate that no process can alter. Fourth, under bounded reaction rates the same construction yields tolerances, recovery times and trade-offs between simultaneous perturbations. We illustrate the framework on an agro-ecological farm, where it shows that the integration of crops and pasture is viable only in the presence of poultry, and on the central metabolism of \emph{Escherichia coli}, where it separates energy and redox challenges, which the organization can always compensate, from the erosion of cofactor pools, which none of its processes can compensate unless cofactor biosynthesis is part of the model. The method scales to genome-scale networks at the level of linear programs.
+\end{abstract}
+
+\noindent\textbf{Keywords:} cognitive domain; autopoiesis; chemical organization theory; agency; elementary modes; conservation laws; viability.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Introduction}\label{sec:intro}
+
+In \emph{Principles of Biological Autonomy}, Varela derived from the notion of autopoiesis a second notion that he regarded as equally fundamental, the cognitive domain~\citep{varela1979book}:
+\begin{quote}
+\emph{The domain of all the interactions an autopoietic system can enter into without loss of identity is its cognitive domain; or, in other words, the cognitive domain of an autopoietic system is the domain of all the descriptions that it can possibly make.}
+\end{quote}
+Autopoiesis and operational closure have been formalized and modelled in many ways~\citep{varela1981autopoiesis,maturana1980autopoiesis,razeto2012autopoiesis,meincke2019autopoiesis,moreno2015autonomy,heylighen2022X}. The cognitive domain, in contrast, has remained mostly a philosophical notion. The main exception is the work of Beer, who studied a glider in Conway's Game of Life as a minimal autopoietic entity~\citep{beer2004autopoiesis}, computed its cognitive domain by applying every perturbation of its immediate environment and recording whether the glider survived, and organized the results as a graph of the glider's states connected by nondestructive perturbations~\citep{beer2014cognitive,beer2020bittorio,beer2020integrated}. Beer's analysis shows that the concept is operational once three ingredients are fixed: what counts as the identity of the system, what counts as a perturbation, and what counts as a loss of identity. The same analysis also shows the limits of an enumerative approach. The glider's perturbation space is finite and small, the outcome of each perturbation is obtained by simulation, and nothing in the enumeration explains \emph{why} a perturbation is destructive.
+
+In this article we formalize the cognitive domain for systems described by reaction networks, using Chemical Organization Theory (COT)~\citep{fontana1994arrival,dittrich2007COT}. A reaction network describes what can transform into what, and a chemical organization is a set of species that is closed (it produces nothing outside itself) and self-maintaining (its reactions can all run at positive rates without depleting any of its species). Organizations are the natural candidates for the identity of a system: every fixed point of a reaction network's dynamics is supported by an organization~\citep{dittrich2007COT}, the persistent species of a broad class of dynamics form organizations~\citep{peter2011relation,peter2021linking}, and organizations have been used as an abstract model of autopoiesis~\citep{veloz2017a,heylighen2022X,heylighen2022role}.
+
+Three features distinguish our formalization from Beer's. Each is a consequence of working with stoichiometry instead of with a cellular automaton.
+\begin{enumerate}
+\item \emph{The framework is possibilistic.} We do not simulate. We ask which processes are available to an organization, and which perturbations can be compensated by some available process, under the sole assumption that reaction rates are non-negative and, when relevant, bounded. Whether a specific kinetics realizes a compensating process is a separate question, which we call the level of the \emph{actual} and leave aside. This separation follows the distinction between the possible, the feasible and the actual proposed in an earlier draft of this work, and it is what makes the analysis independent of kinetic parameters that are usually unknown.
+\item \emph{The perturbation space is continuous and the answer is exact.} A perturbation is any vector of rates of change imposed on the species of the organization. The set of perturbations the organization can compensate is a polyhedral cone, described by finitely many linear inequalities that we compute. Each perturbation outside this cone is certified by a conservation law that it erodes, which explains why it is destructive.
+\item \emph{The framework is evolutionary in a restricted sense.} The chemistry (the set of possible reactions) is fixed, but the environment (which species are supplied) can change, and organizations can meet each other. Both events become perturbations of the same kind, so the analysis covers growth, maintenance and decay of organizations when their environment changes or when they interact.
+\end{enumerate}
+
+The technical backbone is the cone of processes of an organization, which earlier work identified but did not compute~\citep{veloz2017b}. The contributions of the article are the following.
+\begin{enumerate}
+\item A definition of the cognitive domain of an organization as the set of processes that run every reaction of the organization while depleting none of its species, and a link to dynamics: the time-integral of any trajectory that does not lose ground lies in this set (\cref{sec:dynamics}).
+\item A duality between overproduction and conservation: the species an organization cannot overproduce are exactly the supports of its semipositive conservation laws (\cref{prop:duality}).
+\item A constructive computation of the cone of processes from the Decomposition Theorem of~\citet{veloz2017b}, which also restates that theorem as a property of the cone (\cref{thm:constructive,cor:decomposition}).
+\item A characterization of the perturbations an organization can control, together with certificates and decay rates for those it cannot (\cref{thm:control}), and a bounded-capacity refinement that yields tolerances and recovery times (\cref{sec:capacity}).
+\item Software in the pyCOT library, validated on randomly generated and curated networks, and two case studies: an agro-ecological farm and the central metabolism of \emph{E.~coli} (\cref{sec:farm,sec:ecoli}).
+\end{enumerate}
+
+The article focuses on the capacity of a fixed organization to respond to challenges, which we call its \emph{cognitive control}. Transitions between organizations, including those that a system enacts on itself, such as the elimination of one of its own parts, are cognitive acts in Varela's sense as well; we comment on them in \cref{rem:killing} and leave their typology for a separate article.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{The cognitive domain: from Varela and Beer to reaction networks}\label{sec:concept}
+
+\paragraph{Identity.} For Varela the identity of an autopoietic system is its organization, the network of processes that produces the components that realize the network~\citep{maturana1980autopoiesis}. In COT the corresponding object is a chemical organization $X$: its reactions produce its species and its species trigger its reactions. Beer's glider has an identity of the same kind, a pattern of cells that regenerates itself under the rules of the automaton~\citep{beer2004autopoiesis}. We take the identity of a system to be an organization, so that losing identity means that the system can no longer sustain all the species of $X$.
+
+\paragraph{Perturbation.} In the Game of Life a perturbation is a change of the state of cells near the glider. In a reaction network an organization interacts with its surroundings by exchanging species, so we model a perturbation as a vector $\ds\in\R^X$ of rates of change imposed on the species of $X$. A negative coordinate is a loss (degradation, predation, harvesting, leakage) and a positive coordinate is an import. Three sources of perturbation are relevant: (i) external challenges, such as a toxin or a harvest; (ii) changes of the environment, such as the removal of a supplied species; and (iii) encounters with other organizations, whose reactions with $X$ remove or add species of $X$ (\cref{sec:sources}).
+
+\paragraph{Loss of identity.} A perturbation does not destroy an organization instantly. It forces the organization to respond with processes that compensate it, and destroys the organization only if no such process exists. We therefore separate two sets. The \emph{cognitive domain} $\Dom_X$ is the set of processes that sustain $X$; it describes what the organization can do. The \emph{cognitive control} of a perturbation $\ds$ is the set of processes of $\Dom_X$ that compensate $\ds$; the perturbations whose cognitive control is non-empty are those the organization can withstand, and they form the set that corresponds to Varela's ``domain of all the interactions''. Beer's classification of perturbations into destructive and nondestructive corresponds to the classification of $\ds$ into uncontrollable and controllable. In both cases the classification refers to the identity of the system and not to its state.
+
+\paragraph{Three levels.} A process available to $X$ need not be realized by its kinetics. We distinguish three levels of description. A process is \emph{possible} if it is a non-negative vector of reaction rates with the required stoichiometric effect; it is \emph{feasible} if it is compatible with the constraints on rates that kinetics and states impose, of which we consider only upper bounds; and it is \emph{actual} if a given kinetic law produces it from a given state. This article works at the first two levels. The first level already decides which perturbations are uncontrollable whatever the kinetics, because no possible process compensates them, and this is the strongest negative statement that can be made without kinetic information.
+
+\Cref{tab:correspondence} summarizes the correspondence between Beer's setting and ours.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+& Glider in the Game of Life~\citep{beer2014cognitive} & Organization of a reaction network (this article)\\
+\midrule
+Identity & self-regenerating pattern of cells & closed, self-maintaining set of species $X$\\
+Perturbation & change of cells in the environment & rate vector $\ds\in\R^X$; change of supply; encounter with another organization\\
+Space of perturbations & finite, enumerated & $\R^X$, continuous\\
+Response & determined by the rules & any process $\vs\in\Dom_X$; kinetics left open\\
+Classification & destructive / nondestructive, by simulation & uncontrollable / controllable, by linear inequalities (\cref{thm:control})\\
+Explanation of destruction & none & erosion of a conservation law, with exact certificate\\
+Graded answer & -- & tolerance, recovery time, trade-offs (\cref{sec:capacity})\\
+\bottomrule
+\end{tabularx}
+\caption{Correspondence between Beer's analysis of the glider and the present formalization.}
+\label{tab:correspondence}
+\end{table}
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Reaction networks, dynamics and processes}\label{sec:dynamics}
+
+\subsection{Reaction networks}
+A reaction network is a pair $(\Ms,\Rs)$ of a finite set of species and a finite set of reactions. A reaction $r$ consumes $a_{sr}\in\mathbb{N}_0$ units of each species $s$ and produces $b_{sr}\in\mathbb{N}_0$ units; its reactants are $\rho(r)=\{s:a_{sr}>0\}$ and its products $\pi(r)=\{s:b_{sr}>0\}$. The stoichiometric matrix $\Ss\in\mathbb{Z}^{\Ms\times\Rs}$ has entries $S_{sr}=b_{sr}-a_{sr}$. A reaction with no reactants is an inflow and a reaction with no products is an outflow. Throughout we use the network
+\begin{equation}\label{eq:RN0}
+r_1:\ \emptyset\to l,\quad r_2:\ s_1+l\to 2s_1,\quad r_3:\ s_1\to s_2,\quad r_4:\ s_2+l\to s_1,\quad r_5:\ s_2\to\emptyset,
+\end{equation}
+in which $l$ is a resource (light) supplied from outside, $s_1$ replicates by consuming $l$, $s_1$ turns into $s_2$, $s_2$ is recycled into $s_1$ by consuming $l$, and $s_2$ decays. The set $\{s_1,s_2\}$ plays the role of a minimal metabolism that depends on $l$.
+
+\subsection{Dynamics as processes}
+Under mass-action kinetics with rate constants $k_1,\dots,k_5$, the concentrations $\xs=(l,s_1,s_2)$ of~\eqref{eq:RN0} obey
+\begin{equation}\label{eq:RN0-ode}
+\dot l=k_1-k_2s_1l-k_4s_2l,\qquad
+\dot s_1=k_2s_1l-k_3s_1+k_4s_2l,\qquad
+\dot s_2=k_3s_1-k_4s_2l-k_5s_2.
+\end{equation}
+Depending on the constants the system settles into a steady state where both $s_1$ and $s_2$ are present, into a state dominated by $s_1$, or into slowly damped oscillations (\cref{fig:dyn}). The equations~\eqref{eq:RN0-ode} have the general form
+\begin{equation}\label{eq:xSv}
+\dot\xs(t)=\Ss\,\vs(\xs(t)),
+\end{equation}
+where $\vs(\xs)\in\R^{\Rs}_{\ge0}$ is the \emph{process} (or flux) vector, here $\vs=(k_1,\,k_2s_1l,\,k_3s_1,\,k_4s_2l,\,k_5s_2)$. Equation~\eqref{eq:xSv} separates two components of the dynamics. The stoichiometric matrix $\Ss$ is fixed by the chemistry and says what each reaction does. The process $\vs(\xs)$ depends on the kinetic law, on the state and on the environment, and says how much each reaction happens. Other kinetic laws, such as saturating rates, periodic inflows or regulated rates~\citep{hofmeyr2020kinetic}, change $\vs(\xs)$ and leave $\Ss$ unchanged. The dynamics is therefore a permanent co-determination: the state fixes the process, the process changes the state, and the new state fixes a new process (\cref{fig:dynposs}). A fixed point is a state whose process satisfies $\Ss\vs=0$; expansion, contraction and complex attractors are regions of the state space mapped to regions of the process space~\citep{strogatz2014nonlinear}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/Dyn0.png}
+\caption{Three behaviours of the network~\eqref{eq:RN0} under mass-action kinetics from $\xs(0)=(0,1,0)$ and the rate constants indicated in each panel: coexistence of $s_1$ and $s_2$, dominance of $s_1$, and damped oscillations.}
+\label{fig:dyn}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/dyn-possibilities.png}
+\caption{Co-determination of state and process. In each panel the left plot is the concentration space and the right plot the process space; dashed arrows represent the state fixing the process and the process changing the state. A fixed point (top left), an expansion (top right), a contraction (bottom left) and complex stability (bottom right).}
+\label{fig:dynposs}
+\end{figure}
+
+\subsection{Aggregation: from trajectories to processes}
+Integrating~\eqref{eq:xSv} over an interval gives
+\begin{equation}\label{eq:aggregation}
+\xs(T)-\xs(0)=\Ss\,\mathbf{V}(T),\qquad \mathbf{V}(T)=\int_0^T\vs(\xs(t))\,dt\in\R^{\Rs}_{\ge0}.
+\end{equation}
+The integrated process $\mathbf{V}(T)$ is again a process, and~\eqref{eq:aggregation} is the basis of the link between dynamics and stoichiometry that we use throughout.
+
+\begin{lemma}[Aggregation]\label{lem:aggregation}
+Let $\xs(t)$ be a solution of~\eqref{eq:xSv} with continuous kinetics.
+\begin{enumerate}
+\item If $\xs(T)\ge\xs(0)$, then $\Ss\mathbf{V}(T)\ge0$. If moreover every reaction of $\Rs$ fired during $[0,T]$, then $\mathbf{V}(T)$ has strictly positive coordinates.
+\item If $\xs(t)$ is bounded on $[0,\infty)$, then every accumulation point $\bar\vs$ of $\mathbf{V}(T)/T$ as $T\to\infty$ satisfies $\Ss\bar\vs=0$ and $\bar\vs\ge0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) follows from~\eqref{eq:aggregation} and from $\vs\ge0$. (2) The process is continuous on the bounded closure of the trajectory, hence bounded, so $\mathbf{V}(T)/T$ is bounded and has accumulation points; $\Ss\mathbf{V}(T)/T=(\xs(T)-\xs(0))/T\to0$.
+\end{proof}
+
+\Cref{lem:aggregation} says that, at the time scale at which a trajectory returns to or above its starting point, the trajectory has realized a process with non-negative net production, and that bounded long-run dynamics realizes, on average, a stationary process. Instantaneous processes need not have this property. The following discrete example, taken from the earlier draft and corrected, shows a challenge followed by a counteraction.
+
+\begin{example}\label{ex:aggregation}
+In~\eqref{eq:RN0} let $\xs(0)=(2,2,2)$ and let the process at the first step be $\vs(0)=(2,2,1,2,1)$, which mass-action kinetics with $k_1=2$ and $k_2=\dots=k_5=\tfrac12$ produces. Then $\Ss\vs(0)=(-2,3,-2)$ and $\xs(1)=(0,5,0)$: the first step depletes $l$ and $s_2$. At $\xs(1)$ only $r_1$ and $r_3$ can fire, and the same kinetics gives $\vs(1)=(2,0,2.5,0,0)$, with $\Ss\vs(1)=(2,-2.5,2.5)$ and $\xs(2)=(2,2.5,2.5)\ge\xs(0)$. Each step depletes some species, but the aggregated process $\vs(0)+\vs(1)=(4,2,3.5,2,1)$ is strictly positive and has $\Ss(\vs(0)+\vs(1))=(0,0.5,0.5)\ge0$. The second step compensates the first.
+\end{example}
+
+The time it takes for compensation to close, two steps in \cref{ex:aggregation}, is a property of the organization and of its kinetics. In the earlier draft we called these time scales the \emph{natural rhythms} of the organization. \Cref{sec:capacity} gives a kinetics-free lower bound for them.
+
+\subsection{Chemical organizations}
+For $X\subseteq\Ms$ let $\Rs_X=\{r\in\Rs:\rho(r)\subseteq X\}$ be the reactions that $X$ can trigger, and let $\Ss_X$ be the submatrix of $\Ss$ with rows $X$ and columns $\Rs_X$.
+
+\begin{definition}[\citealp{dittrich2007COT}]\label{def:org}
+$X$ is \emph{closed} if $\pi(\Rs_X)\subseteq X$. $X$ is \emph{self-maintaining} if there is $\vs\in\R^{\Rs_X}$ with $\vs>0$ (every coordinate strictly positive) and $\Ss_X\vs\ge0$. $X$ is an \emph{organization} if it is closed and self-maintaining. $X$ is a \emph{semi-organization} if it is closed and every species of $X$ consumed by a reaction of $\Rs_X$ is produced by a reaction of $\Rs_X$.
+\end{definition}
+
+Closure means that no new species appear; self-maintenance means that all the reactions of $X$ can run together without depleting any species. By \cref{lem:aggregation}, a trajectory that keeps all the reactions of $X$ firing and does not lose ground realizes the self-maintenance condition. The organizations of a network, ordered by inclusion, form its \emph{organizational structure}, which can be computed for networks of the size of genome-scale metabolic models~\citep{centler2008computing,veloz2026irreducible}. The organizations of~\eqref{eq:RN0} are $\{l\}$ and $\{l,s_1,s_2\}$.
+
+\subsection{The Decomposition Theorem}
+Let $X$ be a semi-organization. A species $s\in X$ is \emph{overproducible} if there is $\vs\ge0$ with $\Ss_X\vs\ge0$ and $(\Ss_X\vs)_s>0$; the set of such species is $F_X$. A species is a \emph{catalyst} of $X$ if its row of $\Ss_X$ is zero; the set of catalysts is $E_X$. \citet{veloz2017b} proved that $X$ decomposes as $X=E_X\cup F_X\cup D_1\cup\dots\cup D_m$, where the $D_i$ are \emph{fragile circuits}: groups of species that can only be recycled, not overproduced. Their main theorem states that $X$ is self-maintaining if and only if each fragile circuit can be maintained by the reactions that involve it~\citep{veloz2017b,veloz2011decomposition}. In \cref{sec:geometry} we show that this decomposition determines the cone of processes of $X$.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{The geometry of the cognitive domain}\label{sec:geometry}
+
+\subsection{Definitions}
+\begin{definition}\label{def:domain}
+Let $X$ be a semi-organization. The \emph{cognitive cone} of $X$ is
+\[
+\Cone_X=\{\vs\in\R^{\Rs_X}:\ \vs\ge0,\ \Ss_X\vs\ge0\},
+\]
+and the \emph{cognitive domain} of $X$ is $\Dom_X=\{\vs\in\Cone_X:\ \vs>0\}$.
+\end{definition}
+
+$\Cone_X$ is a pointed polyhedral cone. It contains every process that depletes no species of $X$, including those that leave some reactions of $X$ idle. $\Dom_X$ contains the processes that, in addition, run every reaction of $X$, and $X$ is self-maintaining exactly when $\Dom_X\neq\emptyset$. We call $\Dom_X$ the cognitive domain because its elements are the ways in which the organization can be the organization that it is: every reaction of $X$ operates and no component of $X$ is lost. The processes of $\R^{\Rs_X}_{\ge0}$ fall into three classes, which correspond to the three possibilities we want to describe:
+\begin{enumerate}
+\item \emph{maintenance}: $\Ss_X\vs=0$;
+\item \emph{growth}: $\Ss_X\vs\ge0$ and $\Ss_X\vs\neq0$, so that some species accumulate and none is depleted;
+\item \emph{decay}: $(\Ss_X\vs)_s<0$ for some $s$, so that the process depletes some species of $X$.
+\end{enumerate}
+The first two classes make up $\Cone_X$. A decaying process is what the earlier draft called a \emph{challenge}, and a process $\ws$ with $\Ss_X(\vs+\ws)\ge0$ is a \emph{counteraction} to $\vs$ (\cref{ex:aggregation}).
+
+By the Minkowski--Weyl theorem~\citep{ziegler1995lectures}, $\Cone_X$ is generated by its finitely many extreme rays, which we call the \emph{elementary modes} of $X$: $\Cone_X=\{\sum_i\lambda_i\mathbf{e}_i:\lambda_i\ge0\}$. They are the elementary flux vectors of the system $\Ss_X\vs\ge0$, $\vs\ge0$~\citep{klamt2017efv,urbanczik2005functional}.
+
+\begin{lemma}\label{lem:modes}
+\begin{enumerate}
+\item The stationary elementary modes ($\Ss_X\mathbf{e}=0$) of $X$ are exactly the elementary flux modes of $\Ss_X$, that is, the extreme rays of $\{\vs\ge0:\Ss_X\vs=0\}$~\citep{schuster2000general}.
+\item $\Dom_X=\{\sum_i\lambda_i\mathbf{e}_i:\ \lambda\ge0,\ \bigcup_{i:\lambda_i>0}\supp\mathbf{e}_i=\Rs_X\}$. Hence $X$ is self-maintaining if and only if the supports of its elementary modes cover $\Rs_X$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) The inequality $\mathbf{1}^\top\Ss_X\vs\ge0$ is valid on $\Cone_X$ and is tight exactly when $\Ss_X\vs=0$, because every coordinate of $\Ss_X\vs$ is non-negative. Hence $\{\vs\ge0:\Ss_X\vs=0\}$ is a face of $\Cone_X$, and the extreme rays of a face are the extreme rays of the cone that lie in it. (2) For $\vs=\sum_i\lambda_i\mathbf{e}_i$ with $\lambda,\mathbf{e}_i\ge0$, $\supp\vs=\bigcup_{\lambda_i>0}\supp\mathbf{e}_i$.
+\end{proof}
+
+A mode that alone covers some reaction is \emph{indispensable}: every element of $\Dom_X$ uses it. Indispensable modes identify the ways of operating that the organization cannot give up without giving up a reaction.
+
+\begin{example}\label{ex:rn0modes}
+For the organization $X=\{l,s_1,s_2\}$ of~\eqref{eq:RN0}, $\Cone_X$ has five elementary modes:
+\[
+\begin{array}{lll}
+\mathbf{e}_1=(1,0,0,0,0), & \Ss\mathbf{e}_1=(1,0,0) & \text{supply of } l,\\
+\mathbf{e}_2=(1,1,0,0,0), & \Ss\mathbf{e}_2=(0,1,0) & \text{replication of } s_1,\\
+\mathbf{e}_3=(1,1,1,0,0), & \Ss\mathbf{e}_3=(0,0,1) & \text{production of } s_2,\\
+\mathbf{e}_4=(1,0,1,1,0), & \Ss\mathbf{e}_4=(0,0,0) & \text{cycle } s_1\rightleftarrows s_2,\\
+\mathbf{e}_5=(1,1,1,0,1), & \Ss\mathbf{e}_5=(0,0,0) & \text{replication balancing decay}.
+\end{array}
+\]
+$\mathbf{e}_4$ and $\mathbf{e}_5$ are stationary and $\mathbf{e}_1,\mathbf{e}_2,\mathbf{e}_3$ are overproducing. $\mathbf{e}_4$ is the only mode that uses $r_4$ and $\mathbf{e}_5$ the only one that uses $r_5$, so both are indispensable. The earlier draft proposed five processes $\vs_1,\dots,\vs_5$ as a basis of the cognitive domain; these vectors satisfy $\vs_5=\vs_3+\vs_4-\vs_1$, so they span a space of dimension four, and the cone they generate is strictly smaller than $\Cone_X$ (it contains none of $\mathbf{e}_1,\dots,\mathbf{e}_5$). Linear independence is not the relevant notion: $\Cone_X$ is generated by its extreme rays, and their number can exceed the number of reactions.
+\end{example}
+
+\subsection{Overproduction and conservation}
+A \emph{semipositive conservation law} of $X$ is a vector $\ys\in\R^X_{\ge0}$, $\ys\neq0$, with $\ys^\top\Ss_X=0$; along any trajectory of~\eqref{eq:xSv} restricted to $X$ the weighted total $\ys^\top\xs$ is constant~\citep{schuster1991conservation,famili2003convex}. We write $\Law_X=\{\ys\ge0:\ys^\top\Ss_X=0\}$ for the cone of conservation laws.
+
+\begin{proposition}[Duality]\label{prop:duality}
+Let $X$ be a semi-organization.
+\begin{enumerate}
+\item $s\in X\setminus F_X$ if and only if there is $\ys\ge0$ with $y_s>0$ and $\ys^\top\Ss_X\le0$.
+\item If $X$ is self-maintaining, every $\ys\ge0$ with $\ys^\top\Ss_X\le0$ satisfies $\ys^\top\Ss_X=0$. Consequently $X\setminus F_X=\bigcup_{\ys\in\Law_X}\supp\ys$: the species that the organization cannot overproduce are exactly those that belong to some conservation law.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) $s\notin F_X$ if and only if the system $\vs\ge0$, $\Ss_X\vs\ge0$, $(\Ss_X\vs)_s>0$ has no solution. By Motzkin's transposition theorem~\citep[\S7.8]{schrijver1998theory} this happens if and only if there is $\ys\ge0$ with $\ys^\top\Ss_X\le0$ and $y_s>0$. The direction from $\ys$ to infeasibility is direct: if both existed, $0\ge\ys^\top\Ss_X\vs\ge y_s(\Ss_X\vs)_s>0$.
+(2) Let $\vs\in\Dom_X$. Then $\ys^\top\Ss_X\vs\ge0$ because $\ys\ge0$ and $\Ss_X\vs\ge0$. On the other hand $\ys^\top\Ss_X\vs=\sum_r(\ys^\top\Ss_X)_rv_r$ is a sum of non-positive terms. Hence every term is zero, and since $v_r>0$ for all $r$, $\ys^\top\Ss_X=0$.
+\end{proof}
+
+Part (1) appears, for semi-organizations, as a remark in~\citet{veloz2026food}. Part (2) is what makes the duality useful for organizations: the obstruction to overproducing a species is not a mere non-increasing function but a conserved quantity, which every process of the organization leaves invariant. Catalysts are the simplest case, with conservation law $\mathbf{e}_s$. The species of the fragile circuits are the other case: each circuit is covered by conservation laws, which in biochemical terms are conserved moieties. Since $F_X$ is the union of the supports of $\Ss_X\vs$ over $\vs\in\Cone_X$, and $\Cone_X$ is closed under addition, a single process overproduces every species of $F_X$ simultaneously.
+
+\subsection{Constructive computation of the cone}
+
+\begin{theorem}[Constructive cone]\label{thm:constructive}
+Let $X$ be a semi-organization with overproducible set $F=F_X$, catalysts $E=E_X$, and $D=X\setminus(F\cup E)$. Then
+\begin{equation}\label{eq:constructive}
+\Cone_X=\{\vs\ge0:\ \Ss_{D}\vs=0,\ \Ss_{F}\vs\ge0\},
+\end{equation}
+where $\Ss_D$ and $\Ss_F$ are the rows of $\Ss_X$ indexed by $D$ and $F$. Let $B_1,\dots,B_m$ be the connected components of the bipartite graph that joins $s\in D$ to $r\in\Rs_X$ when $S_{sr}\neq0$, with species $D_b$ and reactions $\Rs_b$, and let $\Rs_0$ be the reactions that involve no species of $D$. Then
+\begin{equation}\label{eq:blocks}
+\{\vs\ge0:\Ss_D\vs=0\}=K_1\times\dots\times K_m\times\R^{\Rs_0}_{\ge0},\qquad K_b=\{\us\in\R^{\Rs_b}_{\ge0}:\ \Ss_{D_b,\Rs_b}\us=0\},
+\end{equation}
+so that $\Cone_X$ is obtained from the generators of the local cones $K_b$ and the unit vectors of $\Rs_0$ by imposing the $|F|$ inequalities $\Ss_F\vs\ge0$.
+\end{theorem}
+\begin{proof}
+If $\vs\in\Cone_X$ and $s\notin F$, then $(\Ss_X\vs)_s=0$, because otherwise $s$ would be overproducible; this gives the inclusion $\subseteq$ in~\eqref{eq:constructive}, and the rows of $E$ are zero. The inclusion $\supseteq$ is immediate. For~\eqref{eq:blocks}, the equations $\Ss_D\vs=0$ involve only the reactions of $\bigcup_b\Rs_b$, and the equations of $D_b$ involve only the reactions of $\Rs_b$; the components are disjoint by construction, so the system splits into independent blocks.
+\end{proof}
+
+The local cones $K_b$ are small, because each involves only one fragile circuit and its reactions. The gluing step adds $|F|$ inequalities to a cone whose generators are known, which is one pass of the double description method~\citep{fukuda1996double}. Computing $F$ requires two linear programs (\cref{sec:computation}). The decomposition of $X$ thus organizes the computation of its cone: the catalysts drop out, the fragile circuits are solved locally, and only the overproducible species couple the blocks.
+
+\begin{corollary}[Decomposition Theorem, cone form]\label{cor:decomposition}
+With the notation of \cref{thm:constructive}, $X$ is self-maintaining if and only if every local cone $K_b$ contains a strictly positive vector, that is, every block can recycle its circuit using all of its reactions.
+\end{corollary}
+\begin{proof}
+If $\vs\in\Dom_X$, its restriction to $\Rs_b$ is a strictly positive element of $K_b$ by~\eqref{eq:constructive}. Conversely, let $\us_b>0$ in $K_b$ for each $b$ and let $\us$ be the vector that equals $\us_b$ on $\Rs_b$ and $1$ on $\Rs_0$; then $\us>0$ and $\Ss_D\us=0$. Let $\ws\in\Cone_X$ overproduce all of $F$, so $(\Ss_F\ws)_s>0$ for $s\in F$. For $\mu$ large enough $\vs=\us+\mu\ws$ satisfies $\Ss_F\vs\ge0$, $\Ss_D\vs=0$ and $\vs>0$, so $\vs\in\Dom_X$.
+\end{proof}
+
+\Cref{cor:decomposition} is the statement of the Decomposition Theorem~\citep{veloz2017b} with the blocks of \cref{thm:constructive} in the role of the fragile circuits. Its proof also says how the organization is maintained: the overproducing modes pay for every loss of the overproducible species, and each circuit is kept in balance by its own reactions. A circuit that cannot be balanced by its own reactions cannot be helped by the rest of the organization, because nothing else can produce its species in net terms.
+
+\subsection{Sub-organizations are faces}
+
+\begin{proposition}[Faces]\label{prop:faces}
+Let $Y\subseteq X$ be semi-organizations. Extending vectors of $\R^{\Rs_Y}$ by zero on $\Rs_X\setminus\Rs_Y$, $\Cone_Y=\Cone_X\cap\{\vs:\ v_r=0\ \forall r\in\Rs_X\setminus\Rs_Y\}$, which is a face of $\Cone_X$. In particular every elementary mode of $Y$ is an elementary mode of $X$.
+\end{proposition}
+\begin{proof}
+Let $\vs\in\Cone_X$ vanish outside $\Rs_Y$. The rows of $Y$ of $\Ss_X\vs$ are those of $\Ss_Y\vs$, so $\vs\in\Cone_Y$. Conversely, for $\vs\in\Cone_Y$ the reactions of $\Rs_Y$ consume only species of $Y$ and, since $Y$ is closed, produce only species of $Y$, so the rows of $X\setminus Y$ of $\Ss_X\vs$ vanish and $\vs\in\Cone_X$. The constraints $v_r\ge0$ are valid on $\Cone_X$, so setting some of them to equality defines a face.
+\end{proof}
+
+\Cref{prop:faces} gives a geometric picture of the organizational structure. The lattice of organizations is a lattice of faces of the cone of the largest organization, and the contraction of an organization to a smaller one is a retreat from the interior of a cone to one of its faces. The repertoire of a sub-organization is not lost when the system grows: it remains available as a face of the larger cone. The converse does not hold. A union of organizations need not be an organization, because the reactions that appear when two organizations meet can break the balance of a circuit (\cref{sec:farm}).
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Cognitive control}\label{sec:control}
+
+\subsection{Controllable perturbations}
+\begin{definition}\label{def:control}
+Let $X$ be an organization and $\ds\in\R^X$ a perturbation. The \emph{response set} of $\ds$ is $\Resp_X(\ds)=\{\vs\in\R^{\Rs_X}_{\ge0}:\ \Ss_X\vs+\ds\ge0\}$, and the \emph{cognitive control} of $\ds$ is $\Resp_X(\ds)\cap\Dom_X$. The perturbation $\ds$ is \emph{controllable} if its cognitive control is non-empty, and the set of controllable perturbations is $\Ctl_X$.
+\end{definition}
+
+A controllable perturbation is one that the organization can compensate while remaining itself: some process runs every reaction of $X$ and, added to $\ds$, depletes no species. The earlier draft defined cognitive control in the same way for the special case where $\ds=\Ss\vs_p$ is the effect of a ``problem'' process $\vs_p$.
+
+\begin{theorem}[Controllability]\label{thm:control}
+Let $X$ be an organization. For $\ds\in\R^X$ the following are equivalent:
+\begin{enumerate}
+\item $\ds$ is controllable;
+\item $\Resp_X(\ds)\neq\emptyset$;
+\item $\ys^\top\ds\ge0$ for every conservation law $\ys\in\Law_X$.
+\end{enumerate}
+Hence $\Ctl_X=\{\ds:\ \ys_k^\top\ds\ge0,\ k=1,\dots,K\}$ is the dual cone of $\Law_X$, where $\ys_1,\dots,\ys_K$ are the extreme rays of $\Law_X$. If $\ds\notin\Ctl_X$ and $\ys\in\Law_X$ has $\ys^\top\ds<0$, then along every trajectory of the perturbed system $\dot\xs=\Ss_X\vs(t)+\ds$ with $\vs(t)\ge0$,
+\begin{equation}\label{eq:erosion}
+\frac{d}{dt}\,\ys^\top\xs(t)=\ys^\top\ds<0,
+\end{equation}
+whatever the process $\vs(t)$.
+\end{theorem}
+\begin{proof}
+(1)$\Rightarrow$(2) is immediate. (2)$\Rightarrow$(3): if $\Ss_X\vs+\ds\ge0$ and $\ys\in\Law_X$, then $0\le\ys^\top(\Ss_X\vs+\ds)=\ys^\top\ds$. (3)$\Rightarrow$(1): by Farkas' lemma~\citep{schrijver1998theory}, the system $\vs\ge0$, $\Ss_X\vs\ge-\ds$ is infeasible if and only if there is $\ys\ge0$ with $\ys^\top\Ss_X\le0$ and $\ys^\top\ds<0$. Since $X$ is self-maintaining, \cref{prop:duality}(2) gives $\ys^\top\Ss_X=0$, so $\ys\in\Law_X$ and (3) fails. Hence under (3) there is $\vs_0\ge0$ with $\Ss_X\vs_0+\ds\ge0$. For any $\ws\in\Dom_X$, $\vs=\vs_0+\ws$ is strictly positive and satisfies $\Ss_X\vs+\ds\ge\Ss_X\ws\ge0$. Equation~\eqref{eq:erosion} follows from $\ys^\top\Ss_X=0$.
+\end{proof}
+
+The theorem has three consequences that we use in the case studies.
+
+\paragraph{Classes of perturbations.} Since every conservation law is supported in $X\setminus F_X$ (\cref{prop:duality}), the perturbations fall into three classes:
+\begin{enumerate}
+\item \emph{losses of overproducible species}: if $d_s<0$ only for $s\in F_X$, then $\ys^\top\ds\ge0$ for every $\ys\in\Law_X$ and $\ds$ is controllable, whatever its size and however many species it affects;
+\item \emph{moiety-neutral perturbations}: if $\ys^\top\ds=0$ for every $\ys$ whose support $\ds$ touches, $\ds$ is controllable; this class contains conversions inside a conserved moiety, such as the hydrolysis of ATP into ADP or the reduction of NAD$^+$;
+\item \emph{moiety-eroding perturbations}: if $\ys^\top\ds<0$ for some conservation law, $\ds$ is uncontrollable.
+\end{enumerate}
+
+\paragraph{Certificates.} An uncontrollable perturbation is certified by a conservation law $\ys$ with $\ys^\top\ds<0$, which says which conserved pool the perturbation erodes. By~\eqref{eq:erosion} the pool decreases at the rate $|\ys^\top\ds|$ \emph{whatever the organization does}, so a sustained uncontrollable perturbation exhausts the pool in time at most $\ys^\top\xs(0)/|\ys^\top\ds|$, after which some species of $\supp\ys$ disappear and the system contracts to an organization that does not contain them. The time to exhaustion depends only on the state and on the perturbation, and no response can extend it. This is the sense in which the analysis is possibilistic: it identifies the perturbations whose outcome does not depend on the response.
+
+\paragraph{Positivity is free.} In the proof of \cref{thm:control} the requirement that the response runs every reaction costs nothing, because any response can be combined with an element of $\Dom_X$. For an organization, the obstacle to compensating a perturbation is therefore never the requirement of remaining whole, but only the conservation laws. This is a property of organizations; for a semi-organization that is not self-maintaining, $\Dom_X$ is empty and every perturbation is uncontrollable.
+
+\subsection{Responses}
+By the Minkowski--Weyl theorem the response set is a polyhedron, $\Resp_X(\ds)=\operatorname{conv}\{\vs^1,\dots,\vs^p\}+\Cone_X$, where the vertices $\vs^i$ are the \emph{minimal responses} to $\ds$. They are computed from the homogenized cone $\{(\vs,t)\ge0:\ \Ss_X\vs+t\ds\ge0\}$: its extreme rays with $t>0$, scaled to $t=1$, are the minimal responses, and its extreme rays with $t=0$ are the elementary modes of $X$. Each minimal response is a distinct way of compensating $\ds$ that cannot be reduced to another way plus a process of $\Cone_X$. Their number measures how many alternative compensations the organization has, and the cheapest among them under a cost $\mathbf{c}^\top\vs$ is obtained by one linear program.
+
+\subsection{Bounded capacity}\label{sec:capacity}
+\Cref{thm:control} allows arbitrarily large rates. Real processes are bounded, and the feasible level of description adds bounds $\varepsilon\le\vs\le\boldsymbol\kappa$, where $\boldsymbol\kappa$ represents the maximal rates the kinetics, the available enzymes or the available labour allow, and the small floor $\varepsilon>0$ keeps every reaction running. For a perturbation direction $\ds$ we define the \emph{tolerance}
+\begin{equation}\label{eq:tolerance}
+\lambda^*_{\boldsymbol\kappa}(\ds)=\max\{\lambda\ge0:\ \Ss_X\vs+\lambda\ds\ge0,\ \varepsilon\le\vs\le\boldsymbol\kappa\},
+\end{equation}
+the largest intensity of $\ds$ that the organization can compensate indefinitely within its capacity. $\lambda^*_{\boldsymbol\kappa}(\ds)=0$ when $\ds$ is uncontrollable, and $\lambda^*_{\boldsymbol\kappa}(\ds)>0$ when $\ds$ is controllable and some $\ws\in\Dom_X$ satisfies $\varepsilon\le\ws$ and $\ws<\boldsymbol\kappa$ (take $\vs=\ws+\lambda\vs_0$ with $\Ss_X\vs_0+\ds\ge0$ and $\lambda$ small). Three derived quantities are useful.
+\begin{enumerate}
+\item The \emph{recovery time} after a one-time loss of an amount $\delta\ge0$ of species is $\tau_{\boldsymbol\kappa}(\delta)=1/\lambda^*_{\boldsymbol\kappa}(-\delta)$: the organization cannot rebuild the lost amount, without depleting other species, in less time. These are lower bounds on the natural rhythms of the organization, obtained without kinetic information.
+\item The \emph{tolerance profile} is the vector of tolerances to the loss of each species, $\lambda^*_{\boldsymbol\kappa}(-\mathbf{e}_s)$, which ranks the species by how much loss the organization can absorb.
+\item The \emph{trade-off curve} between two species is the boundary of the set of pairs $(\lambda_1,\lambda_2)$ such that the simultaneous loss $\lambda_1\mathbf{e}_{s_1}+\lambda_2\mathbf{e}_{s_2}$ is compensable; it is computed by evaluating~\eqref{eq:tolerance} along directions.
+\end{enumerate}
+The capacity vector $\boldsymbol\kappa$ is also how the environment enters the analysis without changing the chemistry: reducing the bound on an inflow reaction represents a scarcer supply.
+
+\subsection{Sources of perturbation}\label{sec:sources}
+\paragraph{Environmental change.} The supply of a species is an inflow reaction. Removing it changes the network, so the organizations must be recomputed. For an organization $X$ of the original network that is no longer an organization, we call \emph{retreat} the largest organization of the new network contained in $X$. When the removed inflow is not among the reactions of the retreat, the retreat's cone is a face of $\Cone_X$ by \cref{prop:faces}, so the system loses part of its repertoire but keeps the rest unchanged.
+
+\paragraph{Encounters between organizations.} Let $X$ and $Y$ be organizations that come into contact. The reactions of $\Rs_{X\cup Y}$ that belong neither to $\Rs_X$ nor to $\Rs_Y$ are \emph{encounter reactions}. Restricted to the species of $X$, the column of an encounter reaction is a perturbation of $X$, and \cref{thm:control} decides whether $X$ can compensate it. If $X$ cannot, the encounter erodes a conserved pool of $X$, and the union $X\cup Y$ is not an organization unless $Y$ supplies the eroded pool. The interaction between organizations is thus reduced to the controllability of a few perturbation vectors.
+
+\begin{example}\label{ex:toxin}
+The earlier draft added a toxin $d$ to~\eqref{eq:RN0}: $r_6:\emptyset\to d$, $r_7:d+s_1\to\emptyset$, $r_8:s_1+l+d\to s_1$. The toxin enters from outside, destroys $s_1$, and is destroyed by $s_1$ using $l$. The set $\{l,s_1,s_2,d\}$ is an organization. Its cone has eight elementary modes, four of them stationary, among which the mode $r_1+r_2+r_6+r_7$, in which replication of $s_1$ balances its destruction by the toxin, and the mode $r_1+r_6+r_8$, in which the toxin is cleared. All four species are overproducible and there is no conservation law, so by \cref{thm:control} every perturbation, including any intensification of the toxin attack, is controllable in principle, and with unit capacity the tolerance to the loss of $s_1$ is $1$. The earlier draft discussed a scenario in which the toxin drives the system to the organization $\{l,d\}$. The present analysis shows that this outcome is not structurally forced: it can occur only through kinetics or through capacity limits, that is, at the feasible or the actual level.
+\end{example}
+
+\begin{remark}[Enacted transitions]\label{rem:killing}
+The cognitive domain describes what an organization can do as itself. An organization can also act on its own identity: it can run processes outside $\Dom_X$ that eliminate some of its parts and lead it to a face of its cone, as when a cell sacrifices a function under starvation or an organism kills part of itself. Such enacted contractions are positive actions and belong to an extended notion of cognitive domain, whose typology (maintained, undergone and enacted transitions) requires the transitions between organizations and is the subject of a separate article.
+\end{remark}
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Computation and validation}\label{sec:computation}
+
+All the objects above are implemented in the module \texttt{pyCOT.analysis.cognitive\_domain} of the open-source library pyCOT. The computations split into two layers with different costs.
+
+\paragraph{Linear-programming layer.} The overproducible set $F_X$ is computed by one primal linear program that maximizes the number of species with positive net production (variables $(\vs,\mathbf{t})$ with $0\le t_s\le1$, $t_s\le(\Ss_X\vs)_s$), and the conserved core $X\setminus F_X$ by the dual program that maximizes the support of $\ys\ge0$ with $\ys^\top\Ss_X\le0$. By \cref{prop:duality} the two supports are complementary, and the implementation checks this complementarity and, if numerical tolerance makes them overlap, decides the disputed species one at a time. A cover of $X\setminus F_X$ by rational conservation laws is obtained by repeated support-maximizing programs. Controllability, minimal-cost responses and tolerances are single linear programs. This layer runs in polynomial time and is the part of the analysis that scales to genome-scale networks.
+
+The dual certificate matters in practice. The decomposition engine of pyCOT previously decided overproducibility by thresholding the net production of a numerical witness; on the BioModels network BIOMD0000000183 this declared calcium overproducible in a 67-species organization because a slack of $10^{-9}$ was amplified past the threshold. The dual program finds the exact law $\ys=\tfrac14\mathbf{e}_{\text{Ca}}$, $\ys^\top\Ss_X=0$, and settles the question. After the correction the results on \texttt{e\_coli\_core} were unchanged and the computation was three times faster.
+
+\paragraph{Cone layer.} Elementary modes are computed by the double description method in exact integer arithmetic, with bit-packed zero sets and the combinatorial adjacency test~\citep{fukuda1996double,gagneur2004binary,terzer2008large}. The constructive variant of \cref{thm:constructive} first computes $F_X$ and the blocks, then the local cones, and then adds the $|F_X|$ inequalities. The number of elementary modes can grow exponentially with the size of the network~\citep{klamt2002combinatorial}, so this layer is limited to organizations with up to a few tens of reactions in our implementation.
+
+\paragraph{Validation.} The module has 95 unit tests. They check the double description against brute-force enumeration on random matrices, \cref{prop:duality} on 20 random networks, \cref{thm:control} against its dual statement on 15 random organizations with 25 perturbations each, the equality of the constructive and the direct computation of the cone on 40 random networks and on every organization of the farm, and the face property (\cref{prop:faces}) on the 15 nested pairs of farm organizations. The constructive and the direct computation also agree on the six organizations of \texttt{e\_coli\_core} with at most 47 reactions. A validation script applies the linear-programming layer to every semi-organization of three curated networks and compares it with independent computations: \texttt{e\_coli\_core} (325 semi-organizations, 12 organizations, 480 controllability tests), BIOMD0000000183 (8 organizations, 320 tests) and the human erythrocyte model iAB\_RBC\_283 (3341 semi-organizations, 140 organizations, 5600 tests). No check failed. The scripts that produce every number and figure of this article are \texttt{projects/Cognitive\_Domain/scripts/run\_paper\_analysis.py} and \texttt{make\_figures.py} in the pyCOT repository.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Case study 1: an agro-ecological farm}\label{sec:farm}
+
+\subsection{The model}
+Reaction networks describe socio-ecological systems as well as chemical ones~\citep{veloz2017a,veloz2020complexity}. We use the farm model of~\citet{veloz2022towards}, which describes a family farm with crops, pasture, cattle and poultry (\cref{tab:farm}). Its 16 species are \spc{water}, \spc{cows}, \spc{infr} (infrastructure), \spc{grass}, \spc{dung}, \spc{milk}, \spc{worms}, \spc{fertilizer}, \spc{chickens}, \spc{chickens\_resting}, \spc{eggs}, \spc{grain}, \spc{compost}, \spc{straw}, \spc{farmer} and \spc{money}. Water is the only supplied species. The model is small enough to show every object of \cref{sec:geometry,sec:control} explicitly, and its components have a direct interpretation, which makes it possible to check whether the results are meaningful.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+& Reaction & Interpretation\\
+\midrule
+R1 & $\emptyset\to\spc{water}$ & rain and irrigation\\
+R2 & $\spc{cows}+\spc{infr}+\spc{grass}+\spc{water}\to\spc{cows}+\spc{infr}+\spc{dung}+\spc{milk}$ & grazing\\
+R3 & $\spc{dung}\to\spc{worms}+\spc{fertilizer}$ & decomposition\\
+R4 & $\spc{infr}+\spc{chickens}+\spc{worms}+\spc{water}\to\spc{infr}+\spc{chickens\_resting}+\spc{eggs}+\spc{fertilizer}$ & foraging hens\\
+R5 & $\spc{infr}+\spc{chickens}+\spc{grain}\to\spc{infr}+\spc{chickens\_resting}+\spc{eggs}+\spc{fertilizer}$ & grain-fed hens\\
+R6 & $\spc{grass}+\spc{water}+\spc{fertilizer}\to2\,\spc{grass}$ & pasture growth\\
+R7 & $\spc{chickens\_resting}+\spc{worms}+\spc{water}\to\spc{chickens}+\spc{fertilizer}$ & hens recover\\
+R8 & $\spc{infr}+\spc{compost}+\spc{water}+\spc{grain}\to\spc{infr}+10\,\spc{grain}+\spc{straw}$ & cropping\\
+R9 & $\spc{infr}+\spc{straw}+\spc{cows}+\spc{water}\to\spc{milk}+\spc{cows}+\spc{infr}$ & straw-fed cattle\\
+R10--R13 & $\spc{eggs}\,|\,\spc{milk}\,|\,\spc{grain}\,|\,\spc{straw}+\spc{farmer}\to\spc{money}+\spc{farmer}$ & sales\\
+R15, R16 & $\spc{worms}\to\emptyset$, $\spc{infr}\to\emptyset$ & death, depreciation\\
+R17 & $\spc{money}+\spc{farmer}+\spc{infr}\to\spc{farmer}+2\,\spc{infr}$ & investment\\
+R18 & $\spc{money}+\spc{farmer}\to\spc{compost}+\spc{farmer}$ & purchase of compost\\
+R19 & $\spc{grain}+\spc{fertilizer}\to\spc{compost}$ & composting\\
+R20 & $\spc{straw}+\spc{compost}\to\spc{worms}+\spc{compost}$ & worm culture\\
+\bottomrule
+\end{tabular}
+\caption{The farm network~\citep{veloz2022towards}.}
+\label{tab:farm}
+\end{table}
+
+\subsection{Organizations and their cones}
+The farm has 18 semi-organizations, of which 8 are organizations. We name them by their productive components: crops (Cr), pasture (Pa), cattle (Ca) and poultry (Po). \Cref{fig:farmlattice} shows the organizations with the sizes of their cones and their conservation laws. Four observations follow.
+
+\begin{enumerate}
+\item \emph{The cones are computed exactly and quickly.} The full farm has 918 elementary modes, of which 12 are stationary (maintenance) and 906 overproducing (growth); the constructive computation takes a fraction of a second. The crop organization Cr has 21 modes, of which 2 are stationary.
+\item \emph{The conserved core is small and interpretable.} In every organization \spc{farmer} is a catalyst: no reaction creates or removes farmers. \spc{cows} is a catalyst wherever cattle are present. Poultry forms a two-species moiety, $\spc{chickens}+\spc{chickens\_resting}$, which R4, R5 and R7 convert into each other without changing their sum. Every other species is overproducible in every organization that contains it, except in Pa+Ca, discussed below.
+\item \emph{The nutrient cycle of the pasture is closed.} In Pa+Ca the sum $\spc{grass}+\spc{dung}+\spc{fertilizer}$ is a conservation law: grazing turns grass into dung (R2), decomposition turns dung into fertilizer (R3), and pasture growth turns fertilizer back into grass (R6), each time one unit for one unit. These three species form the only fragile circuit of Pa+Ca, and the circuit is balanced by its own reactions, as \cref{cor:decomposition} requires. When poultry is added (Pa+Ca+Po), R4, R5 and R7 produce fertilizer without consuming grass or dung, the law disappears, and the three species become overproducible.
+\item \emph{Sub-organizations are faces.} The 21 modes of Cr appear among the 918 modes of the full farm, in agreement with \cref{prop:faces}.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/farm_lattice.png}
+\caption{Organizations of the farm, ordered by inclusion. Each box gives the number of species, reactions and overproducible species, the number of elementary modes (stationary in parentheses) and the conservation laws (Fm: farmer; Ca: cows; Po+Po$_r$: chickens + chickens\_resting; Pa+Du+Fe: grass + dung + fertilizer). The dashed box is the union of Cr and Pa+Ca, which is closed but not self-maintaining.}
+\label{fig:farmlattice}
+\end{figure}
+
+\subsection{What the full farm can withstand}
+By \cref{thm:control} the controllable perturbations of the full farm are those that do not erode its three conservation laws: $\ds$ is controllable if and only if $d_{\spc{farmer}}\ge0$, $d_{\spc{cows}}\ge0$ and $d_{\spc{chickens}}+d_{\spc{chickens\_resting}}\ge0$. The farm can thus compensate the loss of any combination of its twelve overproducible species, at any intensity if its capacity is unbounded. It can compensate a perturbation that moves hens from foraging to resting (a moiety-neutral perturbation). It cannot compensate the loss of a cow, a hen or the farmer: the certificates are the corresponding conservation laws, and by~\eqref{eq:erosion} the herd, the flock or the farm household decreases at the imposed rate whatever the farm does. In this model the farm cannot breed cattle or hens, and the analysis identifies exactly the components that the modeller has placed outside the farm's own production. Livestock breeding or purchase would be the reactions that remove these laws.
+
+The tolerance profile with unit capacity on every reaction (\cref{fig:farmcap}a) ranks the overproducible species. The farm can absorb a continuous loss of grain of up to 9 units per unit time, because cropping (R8) returns ten units of grain for one; of money up to 1.8; of compost up to 1.61; and of milk, grass and eggs only up to 0.5. The corresponding recovery times range from $0.11$ for grain to $3$ for dung, which is the slowest species to rebuild because it comes only from grazing. The losses of grain and milk compete for the same water and infrastructure, and the trade-off curve (\cref{fig:farmcap}b) shows that the farm can absorb a milk loss of 0.5 together with a grain loss of up to about 3.2, after which every additional unit of grain loss costs milk tolerance.
+
+The responses are explicit. The loss of one unit of grain has 222 minimal responses; the cheapest one, of total flux $4/9$, runs R1, R8, R13 and R18 at rate $1/9$ each: water and compost go into cropping, the straw is sold, and the money buys the compost. The loss of worms has 27 minimal responses, and the cheapest one regenerates them through grazing, decomposition and pasture growth (R1 twice, R2, R3, R6). The number of minimal responses is a measure of the redundancy with which the organization can answer a perturbation, and it differs by an order of magnitude between grain and worms.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/farm_capacity.png}
+\caption{Bounded capacity of the full farm ($\boldsymbol\kappa=\mathbf{1}$). (a) Tolerance to the sustained loss of each species; the four conserved species are uncontrollable. (b) Pairs of simultaneous grain and milk losses that the farm can compensate. (c) Tolerance to the loss of grain, money and milk as a function of the maximal water inflow.}
+\label{fig:farmcap}
+\end{figure}
+
+\subsection{A changing environment}
+Reducing the capacity of the water inflow R1 represents a drought without changing the chemistry (\cref{fig:farmcap}c). The grain tolerance drops from 9 to 2.25 when the water supply is reduced to a quarter, and saturates at 9 once water is no longer limiting ($\kappa_{\text{R1}}\ge1$), because the other reactions then limit cropping. The milk and money tolerances keep growing up to $\kappa_{\text{R1}}=4$, because grazing and straw feeding consume water in proportion to the milk they produce. The ranking of the species by tolerance therefore depends on the environment, which is the kind of statement that a static list of organizations cannot make.
+
+\subsection{An encounter: crops meet pasture}
+Consider the crop organization Cr and the pasture--cattle organization Pa+Ca as two systems that come into contact. Their union, with 13 species, is closed but not self-maintaining (\cref{fig:farmlattice}), and the framework explains why. Two encounter reactions appear: R9 (cattle fed with straw) and R19 (grain composted with fertilizer). Restricted to Pa+Ca, R9 consumes water and produces milk, which is a loss of an overproducible species and is controllable. R19 consumes one unit of fertilizer, which belongs to the conserved nutrient cycle of the pasture, and is uncontrollable for Pa+Ca, with certificate $\tfrac13(\spc{grass}+\spc{dung}+\spc{fertilizer})$. The crops would drain the pasture's nutrient pool, which the pasture cannot replenish. The same perturbation is controllable for Pa+Ca+Po, because poultry makes fertilizer overproducible. Accordingly, the organizations of the farm that combine crops and pasture (Cr+Pa+Po and the full farm) all contain poultry. Integration of crops and pasture is viable in this farm only through the hens, and the analysis finds this without simulating any trajectory.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Case study 2: central metabolism of \emph{Escherichia coli}}\label{sec:ecoli}
+
+\subsection{The model}
+The network \texttt{e\_coli\_core}~\citep{orth2010core,king2016bigg} describes the central carbon metabolism of \emph{E.~coli}: glycolysis, the pentose phosphate pathway, the tricarboxylic acid cycle, fermentation, oxidative phosphorylation and nitrogen assimilation. In our reaction-network form it has 72 species and 141 reactions, and the supplied species are glucose, oxygen, ammonium, phosphate, carbon dioxide, water and protons, together with their cytosolic counterparts. It has 325 semi-organizations and 12 organizations (\cref{fig:ecoli}a and \cref{tab:ecoli}).
+
+\begin{table}[!htbp]
+\centering\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.2cm}rrr>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+& Content added to its sub-organizations & $|X|$ & $|\Rs_X|$ & $|F_X|$ & Conservation laws\\
+\midrule
+O1 & hexose phosphates & 15 & 26 & 13 & $\spc{f6p}+\spc{g6p}$\\
+O2 & fumarate, malate & 15 & 26 & 13 & $\spc{fum}+\spc{mal}$\\
+O3 & CoA, acetyl-CoA, acetyl-P & 16 & 26 & 13 & $\spc{coa}+\spc{accoa}$, $\spc{accoa}+\spc{actp}$\\
+O4 & adenylates & 16 & 29 & 13 & $\spc{atp}+\spc{adp}+\spc{amp}$\\
+O5 & NAD(P)(H) & 17 & 26 & 13 & $\spc{nad}+\spc{nadh}$, $\spc{nadh}+\spc{nadph}$, $\spc{nad}+\spc{nadp}$\\
+O6 & upper glycolysis, pentose phosphates & 26 & 47 & 13 & adenylates; carbon of sugar phosphates$^{a}$\\
+O7 & lower glycolysis, lactate, quinones & 43 & 80 & 36 & adenylates; $\spc{nad}+\spc{nadh}$; $\spc{q8}+\spc{q8h2}$\\
+O8 & oxidative pentose phosphate & 47 & 87 & 38 & O7 and $\spc{nadp}+\spc{nadph}$\\
+O9 & TCA cycle, fermentation & 57 & 107 & 49 & adenylates; CoA pool$^{b}$; $\spc{nad}+\spc{nadh}$\\
+O10 & union of O7 and O9 & 59 & 111 & 49 & O9 and $\spc{q8}+\spc{q8h2}$\\
+O11 & oxidative pentose phosphate, nitrogen assimilation & 66 & 129 & 56 & O9 and $\spc{nadp}+\spc{nadph}$\\
+O12 & union of O8, O10 and O11 (whole core) & 68 & 133 & 56 & adenylates, CoA pool, NAD, NADP, quinones\\
+\bottomrule
+\end{tabular}
+\caption{Organizations of \texttt{e\_coli\_core}. Species are cytosolic. $^{a}$ $6(\spc{g6p}+\spc{f6p}+\spc{fdp})+7\,\spc{s7p}+5(\spc{r5p}+\spc{ru5p}+\spc{xu5p})+4\,\spc{e4p}+3(\spc{g3p}+\spc{dhap})$, the number of carbon atoms in the sugar-phosphate pool. $^{b}$ $\spc{coa}+\spc{accoa}+\spc{succoa}$.}
+\label{tab:ecoli}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/ecoli_organizations.png}
+\caption{(a) The 12 organizations of \texttt{e\_coli\_core} ordered by inclusion, with the content each adds to the organizations below it; for the five smallest and O6 the number of elementary modes is given, for the others the sizes of the overproducible set and of the conserved core. (b) Retreat under the removal of one inflow: each cell gives the size of the largest organization of the new network contained in the original organization (``='' when the organization persists unchanged), and the colour gives that size relative to the original.}
+\label{fig:ecoli}
+\end{figure}
+
+\subsection{Organizations are built around conserved cycles}
+The five minimal organizations O1--O5 have the same structure. Each consists of the 13 supplied species, which are all overproducible, together with exactly one conserved cycle: the hexose phosphates, the fumarate--malate pair, the CoA--acetyl pool, the adenylates, or the pyridine nucleotides. By \cref{prop:duality} the cycle is the conserved core, and by \cref{cor:decomposition} each of these organizations is self-maintaining because its cycle can be turned over by its own reactions. Their cones have 25 to 27 elementary modes. The organization O6 joins O1 and O4 with the pentose phosphate pathway and upper glycolysis; its conservation laws are the adenylate pool and the carbon content of the sugar-phosphate pool, which says that in O6 sugar phosphates are rearranged but no carbon enters them, because glucose uptake through the phosphotransferase system requires phosphoenolpyruvate, which O6 lacks. From O7 upward the organizations contain lower glycolysis, so glucose carbon enters the network, every carbon intermediate becomes overproducible, and the conserved core shrinks to the cofactor moieties. In the whole core O12, 56 of the 68 species are overproducible and the conserved core consists of the 12 species of five cofactor pools: adenylates, coenzyme A, NAD, NADP and ubiquinone.
+
+\subsection{Classes of perturbations}
+By \cref{thm:control} the perturbations of O12 divide as follows.
+\begin{enumerate}
+\item The loss of any combination of the 56 overproducible species is controllable. We checked the extreme case, the simultaneous loss of all of them, which is controllable.
+\item Conversions within a cofactor pool are controllable. The hydrolysis of ATP into ADP, the conversion of CoA into acetyl-CoA, the reduction of NAD$^+$ and NADP$^+$ and the oxidation of ubiquinol are all compensable. Energy-charge and redox challenges are therefore within the cognitive control of the organization.
+\item The loss of a cofactor, for instance the degradation of ATP or the leakage of NAD$^+$, is uncontrollable. The certificate is the corresponding pool, which decreases at the rate of the loss whatever the metabolic response.
+\end{enumerate}
+The separation agrees with what is known of cellular physiology: central metabolism regenerates ATP from ADP and NAD$^+$ from NADH, but replenishes the cofactor pools only through biosynthetic pathways that lie outside the core model. The analysis makes this boundary of the model visible and attaches to it a precise statement about which perturbations the modelled system can and cannot answer.
+
+\subsection{Changing environments}
+We removed each of the seven inflows in turn, recomputed the organizations, and recorded the retreat of each original organization (\cref{fig:ecoli}b). Four patterns appear.
+\begin{enumerate}
+\item \emph{Glucose is the only carbon source.} Without glucose no organization persists, and every organization retreats to at most 25 species, the sugar-phosphate recycling of O6 without its supply of glucose. The whole core loses 43 of its 68 species.
+\item \emph{Oxygen and ammonium are dispensable at a cost.} Without oxygen, O12 retreats to an organization of 66 species that lacks only the two oxygen species: the core switches to an anaerobic organization. Without ammonium, it retreats to 63 species, losing nitrogen assimilation (cytosolic and external ammonium, glutamine, cytosolic and external glutamate). In both cases the retreat is a large face of the original cone.
+\item \emph{Phosphate is indispensable.} Without phosphate, the adenylate organization O4 has no organization left inside it, and every other organization retreats to at most 15 species.
+\item \emph{Larger organizations depend on fewer inflows.} Without supplied CO$_2$, water or protons, the organizations O8--O12 (and O7 for water and protons) persist unchanged, because they produce these species internally through decarboxylations, respiration and proton pumping, whereas the minimal organizations depend on their supply and do not persist.
+\end{enumerate}
+The last pattern describes a form of autonomy that increases along the lattice: the larger organizations generate internally some of the conditions that the smaller ones must receive from the environment.
+
+\subsection{Genome scale}
+We applied the linear-programming layer to the genome-scale model iML1515~\citep{monk2017iml1515}, with 1877 species and 3375 reactions. Its maximal semi-organization has 1753 species and 3234 reactions and is not self-maintaining as a whole. Its overproducible set (1126 species), its conserved core (627 species) and a cover of the core by 207 conservation laws were obtained in 60 to 90 seconds on a laptop, in addition to the organizational computation. The largest law is the acyl-carrier-protein pool of fatty-acid synthesis (61 species); others are pools of degradation pathways, such as those of phenylacetate and carnitine, and many pools of two or three exchange metabolites that the model contains but does not supply. Each law is an uncontrollable direction for the organizations that contain its support. In contrast with \texttt{e\_coli\_core}, ATP, ADP, NAD$^+$, NADH, NADP$^+$, coenzyme A, ubiquinone, FAD and tetrahydrofolate are all overproducible, because iML1515 contains their biosynthesis. The loss of a cofactor, which is uncontrollable in the core model, is therefore controllable in principle in the genome-scale model. The class of a perturbation depends on how much of the organism the model contains, and \cref{thm:control} states exactly which part of the model decides it. The cone of an organization of this size cannot be enumerated, but \cref{thm:control} does not require the cone: controllability, certificates and tolerances are linear programs.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Relation to Beer's analysis.} Beer's study of the glider established that the cognitive domain can be computed once identity and perturbation are fixed, and that it has structure: nondestructive perturbations change the glider's state and organize into a graph~\citep{beer2014cognitive}. The present formalization keeps both points and changes the method. The identity is an organization, which is defined for any reaction network; the perturbations form a continuous space; the classification into controllable and uncontrollable perturbations is decided by finitely many linear inequalities instead of by enumeration and simulation; and every destructive perturbation is explained by the conserved pool it erodes. The analogue of Beer's state graph is the response polyhedron: a controllable perturbation moves the organization to a different process within its cognitive domain, and the minimal responses enumerate the distinct ways of doing so. Beer and Di Paolo have argued that an enactive theory requires precariousness, the condition that the system's identity is under permanent threat and is sustained only by its own activity~\citep{beer2023precariousness}. In our setting, precariousness is visible in the cone: the decay processes are always present, and the organization persists only as long as its responses stay in the cone. \Cref{thm:control} adds a second, sharper form of precariousness: the directions in which the organization is threatened and has no answer are the erosions of its conservation laws.
+
+\paragraph{Agency and intrinsic goal-directedness.} Accounts of minimal agency require that a system regulate its interaction with its environment according to norms that derive from its own self-maintenance~\citep{dipaolo2005autopoiesis,barandiaran2009defining,moreno2015autonomy}. The cognitive domain gives these norms an operational form. The norm of an organization $X$ is $\Ss_X\vs\ge0$ with $\vs>0$: it is defined by the organization itself, it refers to all its components, and it is violated exactly by the processes that would dissolve it. A response in the cognitive control of a perturbation is a process that satisfies the norm under perturbation, and the set of such responses is what the organization \emph{can} do to remain itself. This is a possibilistic notion of goal-directedness: it describes the space within which an adaptive regulation~\citep{dipaolo2005autopoiesis,egbert2010minimal} would have to operate, without assuming that the system has such regulation. In earlier work we proposed that goals can be understood as emergent autopoietic processes~\citep{Veloz2021}; the cognitive domain is the set of these processes for a given organization, and cognitive control is their restriction to a given challenge. The tolerances and recovery times of \cref{sec:capacity} are related to viability measures~\citep{aubin1991viability,egbert2018viability}, with the difference that they are derived from stoichiometry and capacity bounds alone.
+
+\paragraph{Evolutionary setting.} Within a fixed chemistry, the organizational structure is the space of possible identities, the cone of each organization is its repertoire, and the controllable cone $\Ctl_X$ is the class of perturbations it can withstand. A change of environment changes the organizational structure and forces a retreat to a face; an encounter adds perturbations whose controllability decides whether the union can be an organization. The analysis therefore describes which organizations can grow into which, and under which environments and encounters, without fixing kinetics. The farm example shows that the viability of an integration can depend on a third component (the hens), and the \emph{E.~coli} example shows that environmental autonomy increases along the lattice of organizations.
+
+\paragraph{Limits.} Five limits deserve mention. (1) The analysis is stoichiometric. It decides what is impossible for every kinetics and what is possible for some kinetics, but not what a given kinetics will do. (2) The conservation laws depend on the boundary of the model: a law that reflects a biosynthetic pathway left out of the model is a property of the model, not of the organism, as the comparison of the cofactor pools in \texttt{e\_coli\_core} and iML1515 shows. (3) Regulation and signalling, which select among the processes of the cone, are not represented; reaction-network models of regulation~\citep{veloz2021reaction} could be combined with the present analysis by restricting the cone. (4) The bounded-capacity analysis uses fixed bounds on rates; state-dependent bounds, such as those obtained from intervals of concentrations and rate constants~\citep{peter2010feasibility}, would bring it closer to the feasible level. (5) Exact enumeration of the cone is exponential in the worst case and was not completed for the organizations of \texttt{e\_coli\_core} with 80 or more reactions; the linear-programming layer has no such limit.
+
+% ════════════════════════════════════════════════════════════════════════════
+\section{Conclusions}\label{sec:conclusions}
+We have formalized Varela's cognitive domain for systems described by reaction networks. The identity of a system is a chemical organization, its cognitive domain is the set of processes that run all of its reactions without depleting any of its species, and its cognitive control of a perturbation is the set of such processes that also compensate the perturbation. The cognitive domain is the interior of a polyhedral cone, whose elementary modes separate into maintenance and growth, and which can be computed constructively from the decomposition of the organization into overproducible species, catalysts and fragile circuits. The species an organization cannot overproduce are exactly those in its conservation laws, and a perturbation can be controlled if and only if it erodes none of them. The controllable perturbations thus form a polyhedral cone, every uncontrollable perturbation has a certificate and a decay rate that no response can change, and bounded capacities turn the analysis into tolerances, recovery times and trade-offs. Applied to an agro-ecological farm and to the central metabolism of \emph{E.~coli}, the framework identifies what each organization can and cannot withstand, why, and how this changes when its environment changes or when it meets other organizations.
+
+The approach is possibilistic. It does not replace the study of dynamics, but it delimits it: it identifies which outcomes kinetics can still decide and which are already decided by the stoichiometry. The next steps are the typology of the transitions between organizations, including those that a system enacts on itself, and the coupling of the cognitive domain with models of regulation, which would describe how a system selects, among the responses available to it, the one it actually performs.
+
+\section*{Acknowledgments}
+% TODO(authors): check grant numbers and acknowledgments.
+This research was funded by the John Templeton Foundation as part of the project ``The Origins of Goal-Directedness'' (grant ID61733). We thank our VUB colleagues collaborating on this project~\citep{veloz2022towards}, Peter Dittrich's group (Stephan Peter, Simon Hegele, Fionn Daire Keogh), and Michael Levin and Olaf Witkowski for discussions.
+
+\section*{Data and code availability}
+All computations use the open-source Python library pyCOT. The scripts \texttt{run\_paper\_analysis.py} and \texttt{make\_figures.py} in \texttt{projects/Cognitive\_Domain/scripts} regenerate every number and figure; the network files are in \texttt{data/} and \texttt{projects/Cognitive\_Domain/networks}.
+
+\bibliographystyle{plainnat}
+\bibliography{biblio,new_refs}
+
+\end{document}

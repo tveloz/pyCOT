@@ -1,0 +1,1700 @@
+{
+ "species": [
+  "water",
+  "cows",
+  "infr",
+  "grass",
+  "dung",
+  "milk",
+  "worms",
+  "fertilizer",
+  "chickens",
+  "chickens_resting",
+  "eggs",
+  "grain",
+  "compost",
+  "straw",
+  "farmer",
+  "money"
+ ],
+ "reactions": {
+  "R1": "Reaction R1 (rate = None):  => water",
+  "R2": "Reaction R2 (rate = None): water + grass + infr + cows => milk + dung + infr + cows",
+  "R3": "Reaction R3 (rate = None): dung => fertilizer + worms",
+  "R4": "Reaction R4 (rate = None): water + worms + chickens + infr => fertilizer + eggs + chickens_resting + infr",
+  "R5": "Reaction R5 (rate = None): grain + chickens + infr => fertilizer + eggs + chickens_resting + infr",
+  "R6": "Reaction R6 (rate = None): fertilizer + water + grass => 2*grass",
+  "R7": "Reaction R7 (rate = None): water + worms + chickens_resting => fertilizer + chickens",
+  "R8": "Reaction R8 (rate = None): grain + water + compost + infr => straw + 1e+01*grain + infr",
+  "R9": "Reaction R9 (rate = None): water + cows + straw + infr => infr + cows + milk",
+  "R10": "Reaction R10 (rate = None): farmer + eggs => farmer + money",
+  "R11": "Reaction R11 (rate = None): farmer + milk => farmer + money",
+  "R12": "Reaction R12 (rate = None): farmer + grain => farmer + money",
+  "R13": "Reaction R13 (rate = None): farmer + straw => farmer + money",
+  "R15": "Reaction R15 (rate = None): worms => ",
+  "R16": "Reaction R16 (rate = None): infr => ",
+  "R17": "Reaction R17 (rate = None): infr + farmer + money => 2*infr + farmer",
+  "R18": "Reaction R18 (rate = None): farmer + money => farmer + compost",
+  "R19": "Reaction R19 (rate = None): fertilizer + grain => compost",
+  "R20": "Reaction R20 (rate = None): compost + straw => compost + worms"
+ },
+ "food": [
+  "water"
+ ],
+ "n_so": 18,
+ "orgs": [
+  {
+   "label": "Cr",
+   "species": [
+    "compost",
+    "farmer",
+    "grain",
+    "infr",
+    "money",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "n_species": 8,
+   "n_reactions": 9,
+   "F": [
+    "compost",
+    "grain",
+    "infr",
+    "money",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "E": [
+    "farmer"
+   ],
+   "conserved": [
+    "farmer"
+   ],
+   "laws": [
+    "farmer"
+   ],
+   "blocks": [],
+   "n_modes": 21,
+   "n_stationary": 2,
+   "is_organization": true,
+   "t_cone_s": 0.030205500006559305
+  },
+  {
+   "label": "Cr+Ca",
+   "species": [
+    "compost",
+    "cows",
+    "farmer",
+    "grain",
+    "infr",
+    "milk",
+    "money",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "n_species": 10,
+   "n_reactions": 11,
+   "F": [
+    "compost",
+    "grain",
+    "infr",
+    "milk",
+    "money",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "E": [
+    "cows",
+    "farmer"
+   ],
+   "conserved": [
+    "cows",
+    "farmer"
+   ],
+   "laws": [
+    "cows",
+    "farmer"
+   ],
+   "blocks": [],
+   "n_modes": 31,
+   "n_stationary": 3,
+   "is_organization": true,
+   "t_cone_s": 0.07034430000931025
+  },
+  {
+   "label": "Pa+Ca",
+   "species": [
+    "compost",
+    "cows",
+    "dung",
+    "farmer",
+    "fertilizer",
+    "grass",
+    "infr",
+    "milk",
+    "money",
+    "water",
+    "worms"
+   ],
+   "n_species": 11,
+   "n_reactions": 9,
+   "F": [
+    "compost",
+    "infr",
+    "milk",
+    "money",
+    "water",
+    "worms"
+   ],
+   "E": [
+    "cows",
+    "farmer"
+   ],
+   "conserved": [
+    "cows",
+    "dung",
+    "farmer",
+    "fertilizer",
+    "grass"
+   ],
+   "laws": [
+    "cows",
+    "grass + dung + fertilizer",
+    "farmer"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "grass",
+      "dung",
+      "fertilizer"
+     ],
+     "covers": true,
+     "local_modes": 1
+    }
+   ],
+   "n_modes": 11,
+   "n_stationary": 1,
+   "is_organization": true,
+   "t_cone_s": 0.05064660000789445
+  },
+  {
+   "label": "Cr+Po",
+   "species": [
+    "chickens",
+    "chickens_resting",
+    "compost",
+    "eggs",
+    "farmer",
+    "fertilizer",
+    "grain",
+    "infr",
+    "money",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "n_species": 12,
+   "n_reactions": 14,
+   "F": [
+    "compost",
+    "eggs",
+    "fertilizer",
+    "grain",
+    "infr",
+    "money",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "E": [
+    "farmer"
+   ],
+   "conserved": [
+    "chickens",
+    "chickens_resting",
+    "farmer"
+   ],
+   "laws": [
+    "chickens + chickens_resting",
+    "farmer"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "chickens",
+      "chickens_resting"
+     ],
+     "covers": true,
+     "local_modes": 2
+    }
+   ],
+   "n_modes": 126,
+   "n_stationary": 5,
+   "is_organization": true,
+   "t_cone_s": 0.0967945000011241
+  },
+  {
+   "label": "Cr+Pa+Po",
+   "species": [
+    "chickens",
+    "chickens_resting",
+    "compost",
+    "eggs",
+    "farmer",
+    "fertilizer",
+    "grain",
+    "grass",
+    "infr",
+    "money",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "n_species": 13,
+   "n_reactions": 15,
+   "F": [
+    "compost",
+    "eggs",
+    "fertilizer",
+    "grain",
+    "grass",
+    "infr",
+    "money",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "E": [
+    "farmer"
+   ],
+   "conserved": [
+    "chickens",
+    "chickens_resting",
+    "farmer"
+   ],
+   "laws": [
+    "chickens + chickens_resting",
+    "farmer"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "chickens",
+      "chickens_resting"
+     ],
+     "covers": true,
+     "local_modes": 2
+    }
+   ],
+   "n_modes": 157,
+   "n_stationary": 5,
+   "is_organization": true,
+   "t_cone_s": 0.08220819999405649
+  },
+  {
+   "label": "Pa+Ca+Po",
+   "species": [
+    "chickens",
+    "chickens_resting",
+    "compost",
+    "cows",
+    "dung",
+    "eggs",
+    "farmer",
+    "fertilizer",
+    "grass",
+    "infr",
+    "milk",
+    "money",
+    "water",
+    "worms"
+   ],
+   "n_species": 14,
+   "n_reactions": 12,
+   "F": [
+    "compost",
+    "dung",
+    "eggs",
+    "fertilizer",
+    "grass",
+    "infr",
+    "milk",
+    "money",
+    "water",
+    "worms"
+   ],
+   "E": [
+    "cows",
+    "farmer"
+   ],
+   "conserved": [
+    "chickens",
+    "chickens_resting",
+    "cows",
+    "farmer"
+   ],
+   "laws": [
+    "cows",
+    "chickens + chickens_resting",
+    "farmer"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "chickens",
+      "chickens_resting"
+     ],
+     "covers": true,
+     "local_modes": 1
+    }
+   ],
+   "n_modes": 50,
+   "n_stationary": 1,
+   "is_organization": true,
+   "t_cone_s": 0.03930439999385271
+  },
+  {
+   "label": "Cr+Ca+Po",
+   "species": [
+    "chickens",
+    "chickens_resting",
+    "compost",
+    "cows",
+    "eggs",
+    "farmer",
+    "fertilizer",
+    "grain",
+    "infr",
+    "milk",
+    "money",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "n_species": 14,
+   "n_reactions": 16,
+   "F": [
+    "compost",
+    "eggs",
+    "fertilizer",
+    "grain",
+    "infr",
+    "milk",
+    "money",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "E": [
+    "cows",
+    "farmer"
+   ],
+   "conserved": [
+    "chickens",
+    "chickens_resting",
+    "cows",
+    "farmer"
+   ],
+   "laws": [
+    "cows",
+    "chickens + chickens_resting",
+    "farmer"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "chickens",
+      "chickens_resting"
+     ],
+     "covers": true,
+     "local_modes": 2
+    }
+   ],
+   "n_modes": 160,
+   "n_stationary": 7,
+   "is_organization": true,
+   "t_cone_s": 0.14662319999479223
+  },
+  {
+   "label": "Cr+Pa+Ca+Po",
+   "species": [
+    "chickens",
+    "chickens_resting",
+    "compost",
+    "cows",
+    "dung",
+    "eggs",
+    "farmer",
+    "fertilizer",
+    "grain",
+    "grass",
+    "infr",
+    "milk",
+    "money",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "n_species": 16,
+   "n_reactions": 19,
+   "F": [
+    "compost",
+    "dung",
+    "eggs",
+    "fertilizer",
+    "grain",
+    "grass",
+    "infr",
+    "milk",
+    "money",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "E": [
+    "cows",
+    "farmer"
+   ],
+   "conserved": [
+    "chickens",
+    "chickens_resting",
+    "cows",
+    "farmer"
+   ],
+   "laws": [
+    "cows",
+    "chickens + chickens_resting",
+    "farmer"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "chickens",
+      "chickens_resting"
+     ],
+     "covers": true,
+     "local_modes": 2
+    }
+   ],
+   "n_modes": 918,
+   "n_stationary": 12,
+   "is_organization": true,
+   "t_cone_s": 0.23343670000031125
+  }
+ ],
+ "sos": [
+  {
+   "label": "Cr",
+   "species": [
+    "compost",
+    "grain",
+    "infr",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "n_species": 6,
+   "n_reactions": 5,
+   "F": [
+    "water"
+   ],
+   "E": [],
+   "conserved": [
+    "compost",
+    "grain",
+    "infr",
+    "straw",
+    "worms"
+   ],
+   "laws": [
+    "infr",
+    "worms + compost + straw",
+    "grain + 9\\,compost"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "infr"
+     ],
+     "covers": false,
+     "local_modes": 0
+    },
+    {
+     "species": [
+      "worms",
+      "grain",
+      "compost",
+      "straw"
+     ],
+     "covers": false,
+     "local_modes": 0
+    }
+   ],
+   "n_modes": 1,
+   "n_stationary": 0,
+   "is_organization": false,
+   "t_cone_s": 0.019487800003844313
+  },
+  {
+   "label": "Pa+Ca",
+   "species": [
+    "cows",
+    "dung",
+    "fertilizer",
+    "grass",
+    "infr",
+    "milk",
+    "water",
+    "worms"
+   ],
+   "n_species": 8,
+   "n_reactions": 6,
+   "F": [
+    "milk",
+    "water",
+    "worms"
+   ],
+   "E": [
+    "cows"
+   ],
+   "conserved": [
+    "cows",
+    "dung",
+    "fertilizer",
+    "grass",
+    "infr"
+   ],
+   "laws": [
+    "cows",
+    "infr",
+    "grass + dung + fertilizer"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "infr"
+     ],
+     "covers": false,
+     "local_modes": 0
+    },
+    {
+     "species": [
+      "grass",
+      "dung",
+      "fertilizer"
+     ],
+     "covers": true,
+     "local_modes": 1
+    }
+   ],
+   "n_modes": 3,
+   "n_stationary": 0,
+   "is_organization": false,
+   "t_cone_s": 0.020315200003096834
+  },
+  {
+   "label": "Cr+Ca",
+   "species": [
+    "compost",
+    "cows",
+    "grain",
+    "infr",
+    "milk",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "n_species": 8,
+   "n_reactions": 6,
+   "F": [
+    "water"
+   ],
+   "E": [
+    "cows"
+   ],
+   "conserved": [
+    "compost",
+    "cows",
+    "grain",
+    "infr",
+    "milk",
+    "straw",
+    "worms"
+   ],
+   "laws": [
+    "cows",
+    "infr",
+    "milk + compost + straw",
+    "worms + compost + straw",
+    "grain + 9\\,compost"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "infr"
+     ],
+     "covers": false,
+     "local_modes": 0
+    },
+    {
+     "species": [
+      "milk",
+      "worms",
+      "grain",
+      "compost",
+      "straw"
+     ],
+     "covers": false,
+     "local_modes": 0
+    }
+   ],
+   "n_modes": 1,
+   "n_stationary": 0,
+   "is_organization": false,
+   "t_cone_s": 0.029891799989854917
+  },
+  {
+   "label": "Cr+Po",
+   "species": [
+    "chickens",
+    "chickens_resting",
+    "compost",
+    "eggs",
+    "fertilizer",
+    "grain",
+    "infr",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "n_species": 10,
+   "n_reactions": 9,
+   "F": [
+    "compost",
+    "eggs",
+    "fertilizer",
+    "grain",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "E": [],
+   "conserved": [
+    "chickens",
+    "chickens_resting",
+    "infr"
+   ],
+   "laws": [
+    "infr",
+    "chickens + chickens_resting"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "infr"
+     ],
+     "covers": false,
+     "local_modes": 0
+    },
+    {
+     "species": [
+      "chickens",
+      "chickens_resting"
+     ],
+     "covers": true,
+     "local_modes": 2
+    }
+   ],
+   "n_modes": 7,
+   "n_stationary": 0,
+   "is_organization": false,
+   "t_cone_s": 0.035456099998555146
+  },
+  {
+   "label": "Pa+Ca+Po",
+   "species": [
+    "chickens",
+    "chickens_resting",
+    "cows",
+    "dung",
+    "eggs",
+    "fertilizer",
+    "grass",
+    "infr",
+    "milk",
+    "water",
+    "worms"
+   ],
+   "n_species": 11,
+   "n_reactions": 8,
+   "F": [
+    "dung",
+    "eggs",
+    "fertilizer",
+    "grass",
+    "milk",
+    "water",
+    "worms"
+   ],
+   "E": [
+    "cows"
+   ],
+   "conserved": [
+    "chickens",
+    "chickens_resting",
+    "cows",
+    "infr"
+   ],
+   "laws": [
+    "cows",
+    "infr",
+    "chickens + chickens_resting"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "infr"
+     ],
+     "covers": false,
+     "local_modes": 0
+    },
+    {
+     "species": [
+      "chickens",
+      "chickens_resting"
+     ],
+     "covers": true,
+     "local_modes": 1
+    }
+   ],
+   "n_modes": 6,
+   "n_stationary": 0,
+   "is_organization": false,
+   "t_cone_s": 0.024503900000127032
+  },
+  {
+   "label": "Cr+Pa+Ca",
+   "species": [
+    "compost",
+    "cows",
+    "dung",
+    "fertilizer",
+    "grain",
+    "grass",
+    "infr",
+    "milk",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "n_species": 11,
+   "n_reactions": 10,
+   "F": [
+    "milk",
+    "water",
+    "worms"
+   ],
+   "E": [
+    "cows"
+   ],
+   "conserved": [
+    "compost",
+    "cows",
+    "dung",
+    "fertilizer",
+    "grain",
+    "grass",
+    "infr",
+    "straw"
+   ],
+   "laws": [
+    "cows",
+    "infr",
+    "grass + dung + fertilizer",
+    "8\\,grass + 8\\,dung + 8\\,fertilizer + grain + 9\\,compost",
+    "grass + dung + fertilizer + compost + straw"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "infr"
+     ],
+     "covers": false,
+     "local_modes": 0
+    },
+    {
+     "species": [
+      "grass",
+      "dung",
+      "fertilizer",
+      "grain",
+      "compost",
+      "straw"
+     ],
+     "covers": false,
+     "local_modes": 1
+    }
+   ],
+   "n_modes": 3,
+   "n_stationary": 0,
+   "is_organization": false,
+   "t_cone_s": 0.03445629999623634
+  },
+  {
+   "label": "Cr+Pa+Po",
+   "species": [
+    "chickens",
+    "chickens_resting",
+    "compost",
+    "eggs",
+    "fertilizer",
+    "grain",
+    "grass",
+    "infr",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "n_species": 11,
+   "n_reactions": 10,
+   "F": [
+    "compost",
+    "eggs",
+    "fertilizer",
+    "grain",
+    "grass",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "E": [],
+   "conserved": [
+    "chickens",
+    "chickens_resting",
+    "infr"
+   ],
+   "laws": [
+    "infr",
+    "chickens + chickens_resting"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "infr"
+     ],
+     "covers": false,
+     "local_modes": 0
+    },
+    {
+     "species": [
+      "chickens",
+      "chickens_resting"
+     ],
+     "covers": true,
+     "local_modes": 2
+    }
+   ],
+   "n_modes": 8,
+   "n_stationary": 0,
+   "is_organization": false,
+   "t_cone_s": 0.06977550000010524
+  },
+  {
+   "label": "Cr+Ca+Po",
+   "species": [
+    "chickens",
+    "chickens_resting",
+    "compost",
+    "cows",
+    "eggs",
+    "fertilizer",
+    "grain",
+    "infr",
+    "milk",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "n_species": 12,
+   "n_reactions": 10,
+   "F": [
+    "compost",
+    "eggs",
+    "fertilizer",
+    "grain",
+    "milk",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "E": [
+    "cows"
+   ],
+   "conserved": [
+    "chickens",
+    "chickens_resting",
+    "cows",
+    "infr"
+   ],
+   "laws": [
+    "cows",
+    "infr",
+    "chickens + chickens_resting"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "infr"
+     ],
+     "covers": false,
+     "local_modes": 0
+    },
+    {
+     "species": [
+      "chickens",
+      "chickens_resting"
+     ],
+     "covers": true,
+     "local_modes": 2
+    }
+   ],
+   "n_modes": 8,
+   "n_stationary": 0,
+   "is_organization": false,
+   "t_cone_s": 0.07751010000356473
+  },
+  {
+   "label": "Cr+Pa+Ca",
+   "species": [
+    "compost",
+    "cows",
+    "dung",
+    "farmer",
+    "fertilizer",
+    "grain",
+    "grass",
+    "infr",
+    "milk",
+    "money",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "n_species": 13,
+   "n_reactions": 15,
+   "F": [
+    "compost",
+    "grain",
+    "infr",
+    "milk",
+    "money",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "E": [
+    "cows",
+    "farmer"
+   ],
+   "conserved": [
+    "cows",
+    "dung",
+    "farmer",
+    "fertilizer",
+    "grass"
+   ],
+   "laws": [
+    "cows",
+    "grass + dung + fertilizer",
+    "farmer"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "grass",
+      "dung",
+      "fertilizer"
+     ],
+     "covers": false,
+     "local_modes": 1
+    }
+   ],
+   "n_modes": 45,
+   "n_stationary": 4,
+   "is_organization": false,
+   "t_cone_s": 0.0877314999961527
+  },
+  {
+   "label": "Cr+Pa+Ca+Po",
+   "species": [
+    "chickens",
+    "chickens_resting",
+    "compost",
+    "cows",
+    "dung",
+    "eggs",
+    "fertilizer",
+    "grain",
+    "grass",
+    "infr",
+    "milk",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "n_species": 14,
+   "n_reactions": 13,
+   "F": [
+    "compost",
+    "dung",
+    "eggs",
+    "fertilizer",
+    "grain",
+    "grass",
+    "milk",
+    "straw",
+    "water",
+    "worms"
+   ],
+   "E": [
+    "cows"
+   ],
+   "conserved": [
+    "chickens",
+    "chickens_resting",
+    "cows",
+    "infr"
+   ],
+   "laws": [
+    "cows",
+    "infr",
+    "chickens + chickens_resting"
+   ],
+   "blocks": [
+    {
+     "species": [
+      "infr"
+     ],
+     "covers": false,
+     "local_modes": 0
+    },
+    {
+     "species": [
+      "chickens",
+      "chickens_resting"
+     ],
+     "covers": true,
+     "local_modes": 2
+    }
+   ],
+   "n_modes": 34,
+   "n_stationary": 0,
+   "is_organization": false,
+   "t_cone_s": 0.03321180000784807
+  }
+ ],
+ "org_covers": [
+  [
+   "Cr",
+   "Cr+Ca"
+  ],
+  [
+   "Cr",
+   "Cr+Po"
+  ],
+  [
+   "Cr+Ca",
+   "Cr+Ca+Po"
+  ],
+  [
+   "Pa+Ca",
+   "Pa+Ca+Po"
+  ],
+  [
+   "Cr+Po",
+   "Cr+Pa+Po"
+  ],
+  [
+   "Cr+Po",
+   "Cr+Ca+Po"
+  ],
+  [
+   "Cr+Pa+Po",
+   "Cr+Pa+Ca+Po"
+  ],
+  [
+   "Pa+Ca+Po",
+   "Cr+Pa+Ca+Po"
+  ],
+  [
+   "Cr+Ca+Po",
+   "Cr+Pa+Ca+Po"
+  ]
+ ],
+ "full_label": "Cr+Pa+Ca+Po",
+ "full_perturbations": [
+  {
+   "species": "water",
+   "controllable": true,
+   "certificate": null,
+   "tolerance": 0.9999889999999999,
+   "recovery_time": 1.0000110001210014
+  },
+  {
+   "species": "cows",
+   "controllable": false,
+   "certificate": {
+    "cows": 1.0
+   },
+   "tolerance": -0.0,
+   "recovery_time": null
+  },
+  {
+   "species": "infr",
+   "controllable": true,
+   "certificate": null,
+   "tolerance": 0.999999,
+   "recovery_time": 1.000001000001
+  },
+  {
+   "species": "grass",
+   "controllable": true,
+   "certificate": null,
+   "tolerance": 0.499996,
+   "recovery_time": 2.000016000128001
+  },
+  {
+   "species": "dung",
+   "controllable": true,
+   "certificate": null,
+   "tolerance": 0.33333066666666666,
+   "recovery_time": 3.0000240001920018
+  },
+  {
+   "species": "milk",
+   "controllable": true,
+   "certificate": null,
+   "tolerance": 0.4999965,
+   "recovery_time": 2.0000140000980005
+  },
+  {
+   "species": "worms",
+   "controllable": true,
+   "certificate": null,
+   "tolerance": 0.999989,
+   "recovery_time": 1.0000110001210014
+  },
+  {
+   "species": "fertilizer",
+   "controllable": true,
+   "certificate": null,
+   "tolerance": 0.999992,
+   "recovery_time": 1.0000080000640006
+  },
+  {
+   "species": "chickens",
+   "controllable": false,
+   "certificate": {
+    "chickens": 0.5,
+    "chickens_resting": 0.5
+   },
+   "tolerance": -0.0,
+   "recovery_time": null
+  },
+  {
+   "species": "chickens_resting",
+   "controllable": false,
+   "certificate": {
+    "chickens": 0.5,
+    "chickens_resting": 0.5
+   },
+   "tolerance": -0.0,
+   "recovery_time": null
+  },
+  {
+   "species": "eggs",
+   "controllable": true,
+   "certificate": null,
+   "tolerance": 0.4999955,
+   "recovery_time": 2.0000180001620014
+  },
+  {
+   "species": "grain",
+   "controllable": true,
+   "certificate": null,
+   "tolerance": 8.999943,
+   "recovery_time": 0.11111181481927163
+  },
+  {
+   "species": "compost",
+   "controllable": true,
+   "certificate": null,
+   "tolerance": 1.608689391304348,
+   "recovery_time": 0.6216240409151862
+  },
+  {
+   "species": "straw",
+   "controllable": true,
+   "certificate": null,
+   "tolerance": 0.9999889999999999,
+   "recovery_time": 1.0000110001210014
+  },
+  {
+   "species": "farmer",
+   "controllable": false,
+   "certificate": {
+    "farmer": 1.0
+   },
+   "tolerance": -0.0,
+   "recovery_time": null
+  },
+  {
+   "species": "money",
+   "controllable": true,
+   "certificate": null,
+   "tolerance": 1.7999949999999998,
+   "recovery_time": 0.5555570987697188
+  }
+ ],
+ "full_moiety": {
+  "rest": true,
+  "erosion": false
+ },
+ "minimal_responses": {
+  "grain": {
+   "n_minimal_responses": 222,
+   "cheapest": {
+    "R1": 0.1111,
+    "R8": 0.1111,
+    "R13": 0.1111,
+    "R18": 0.1111
+   },
+   "cheapest_total_flux": 0.4444444444444444
+  },
+  "money": {
+   "n_minimal_responses": 220,
+   "cheapest": {
+    "R1": 0.1111,
+    "R8": 0.1111,
+    "R12": 1.0,
+    "R13": 0.1111,
+    "R18": 0.1111
+   },
+   "cheapest_total_flux": 1.4444444444444446
+  },
+  "infr": {
+   "n_minimal_responses": 220,
+   "cheapest": {
+    "R1": 0.1111,
+    "R8": 0.1111,
+    "R12": 1.0,
+    "R13": 0.1111,
+    "R17": 1.0,
+    "R18": 0.1111
+   },
+   "cheapest_total_flux": 2.4444444444444446
+  },
+  "worms": {
+   "n_minimal_responses": 27,
+   "cheapest": {
+    "R1": 2.0,
+    "R2": 1.0,
+    "R3": 1.0,
+    "R6": 1.0
+   },
+   "cheapest_total_flux": 5.0
+  }
+ },
+ "pareto_grain_milk": [
+  [
+   8.999943,
+   0.0
+  ],
+  [
+   6.461300944728575,
+   0.25386520552714265
+  ],
+  [
+   5.036299406380455,
+   0.3963653593619545
+  ],
+  [
+   4.121654007691187,
+   0.48782989923088127
+  ],
+  [
+   3.1568536592072207,
+   0.4999965
+  ],
+  [
+   2.5136521503747016,
+   0.4999965
+  ],
+  [
+   2.0826353064960137,
+   0.4999965000000001
+  ],
+  [
+   1.7728538612159672,
+   0.49999650000000007
+  ],
+  [
+   1.538830996695247,
+   0.49999650000000007
+  ],
+  [
+   1.3552998175023203,
+   0.4999965
+  ],
+  [
+   1.2070983314390793,
+   0.49999650000000007
+  ],
+  [
+   1.084576250590227,
+   0.4999965
+  ],
+  [
+   0.981298383615806,
+   0.49999649999999995
+  ],
+  [
+   0.8928079926772741,
+   0.4999965
+  ],
+  [
+   0.81592013208349,
+   0.49999649999999995
+  ],
+  [
+   0.7482976432125753,
+   0.4999965
+  ],
+  [
+   0.688186142898865,
+   0.4999964999999999
+  ],
+  [
+   0.6342425366438277,
+   0.49999649999999995
+  ],
+  [
+   0.5854206850827882,
+   0.4999965
+  ],
+  [
+   0.5408931663750535,
+   0.49999649999999995
+  ],
+  [
+   0.49999650000000007,
+   0.49999650000000007
+  ],
+  [
+   0.4621920104623828,
+   0.49999650000000007
+  ],
+  [
+   0.4270373534493342,
+   0.49999649999999995
+  ],
+  [
+   0.3941654581150252,
+   0.49999649999999995
+  ],
+  [
+   0.36326872110383246,
+   0.49999650000000007
+  ],
+  [
+   0.3340869803344168,
+   0.4999965
+  ],
+  [
+   0.30639824926720755,
+   0.4999965
+  ],
+  [
+   0.28001149414285886,
+   0.4999965
+  ],
+  [
+   0.2547609414081412,
+   0.49999649999999995
+  ],
+  [
+   0.23050154369155865,
+   0.4999965
+  ],
+  [
+   0.20710533143907928,
+   0.49999650000000007
+  ],
+  [
+   0.18445844733674369,
+   0.4999965
+  ],
+  [
+   0.1624587108975164,
+   0.49999650000000007
+  ],
+  [
+   0.14101359704898753,
+   0.4999965
+  ],
+  [
+   0.12003853926440128,
+   0.4999965
+  ],
+  [
+   0.09945548749654322,
+   0.4999965
+  ],
+  [
+   0.07919166581672704,
+   0.49999650000000007
+  ],
+  [
+   0.0591784855680852,
+   0.4999965
+  ],
+  [
+   0.03935057795633537,
+   0.49999650000000007
+  ],
+  [
+   0.019644915988460323,
+   0.49999649999999995
+  ],
+  [
+   3.061595566549398e-17,
+   0.4999965
+  ]
+ ],
+ "water_supply": [
+  {
+   "kappa_water": 0.25,
+   "grain": 2.24998575,
+   "milk": 0.124999125,
+   "money": 1.1833319999999998
+  },
+  {
+   "kappa_water": 0.5,
+   "grain": 4.4999715,
+   "milk": 0.24999825,
+   "money": 1.3999975
+  },
+  {
+   "kappa_water": 1,
+   "grain": 8.999943,
+   "milk": 0.4999965,
+   "money": 1.7999949999999998
+  },
+  {
+   "kappa_water": 2,
+   "grain": 8.999997000000002,
+   "milk": 0.9999965000000001,
+   "money": 2.5999950000000007
+  },
+  {
+   "kappa_water": 4,
+   "grain": 8.999997000000002,
+   "milk": 1.9999965,
+   "money": 3.999994666666667
+  },
+  {
+   "kappa_water": 8,
+   "grain": 8.999997000000002,
+   "milk": 1.999997,
+   "money": 3.999995
+  },
+  {
+   "kappa_water": 16,
+   "grain": 8.999997000000002,
+   "milk": 1.999997,
+   "money": 3.999995
+  }
+ ],
+ "tolerance_by_org": {
+  "Cr": {
+   "water": 0.999998,
+   "infr": 0.9999979999999998,
+   "worms": 0.9999979999999999,
+   "grain": 8.999998,
+   "compost": 0.8999998,
+   "straw": 0.9999979999999999,
+   "farmer": -0.0,
+   "money": 0.999998
+  },
+  "Cr+Ca": {
+   "water": 0.999996,
+   "cows": -0.0,
+   "infr": 0.9999979999999998,
+   "milk": 0.499998,
+   "worms": 0.999996,
+   "grain": 8.999989,
+   "compost": 0.8999998,
+   "straw": 0.999996,
+   "farmer": -0.0,
+   "money": 0.9999979999999999
+  },
+  "Pa+Ca": {
+   "water": 0.9999960000000001,
+   "cows": -0.0,
+   "infr": 0.49999800000000005,
+   "grass": -0.0,
+   "dung": -0.0,
+   "milk": 0.499998,
+   "worms": 0.499999,
+   "fertilizer": -0.0,
+   "compost": 0.499999,
+   "farmer": -0.0,
+   "money": 0.499998
+  },
+  "Cr+Po": {
+   "water": 0.999992,
+   "infr": 0.999999,
+   "worms": 0.9999920000000001,
+   "fertilizer": 0.999995,
+   "chickens": -0.0,
+   "chickens_resting": -0.0,
+   "eggs": 0.499997,
+   "grain": 8.999969,
+   "compost": 1.4999950000000002,
+   "straw": 0.999992,
+   "farmer": -0.0,
+   "money": 1.6666623333333335
+  },
+  "Cr+Pa+Po": {
+   "water": 0.999991,
+   "infr": 0.999999,
+   "grass": 0.4999975,
+   "worms": 0.9999910000000001,
+   "fertilizer": 0.999993,
+   "chickens": -0.0,
+   "chickens_resting": -0.0,
+   "eggs": 0.4999965,
+   "grain": 8.99996,
+   "compost": 1.4999935,
+   "straw": 0.999991,
+   "farmer": -0.0,
+   "money": 1.6666613333333333
+  },
+  "Pa+Ca+Po": {
+   "water": 0.999992,
+   "cows": -0.0,
+   "infr": 0.4999980000000001,
+   "grass": 0.24999950000000015,
+   "dung": 0.19999960000000003,
+   "milk": 0.499998,
+   "worms": 0.499996,
+   "fertilizer": 0.33333266666666667,
+   "chickens": -0.0,
+   "chickens_resting": -0.0,
+   "eggs": 0.16666533333333336,
+   "compost": 0.4999990000000001,
+   "farmer": -0.0,
+   "money": 0.49999800000000005
+  },
+  "Cr+Ca+Po": {
+   "water": 0.99999,
+   "cows": -0.0,
+   "infr": 0.999999,
+   "milk": 0.499995,
+   "worms": 0.9999900000000002,
+   "fertilizer": 0.9999929999999999,
+   "chickens": -0.0,
+   "chickens_resting": -0.0,
+   "eggs": 0.499996,
+   "grain": 8.99996,
+   "compost": 1.499993,
+   "straw": 0.9999899999999999,
+   "farmer": -0.0,
+   "money": 1.6666616666666665
+  },
+  "Cr+Pa+Ca+Po": {
+   "water": 0.9999889999999999,
+   "cows": -0.0,
+   "infr": 0.999999,
+   "grass": 0.499996,
+   "dung": 0.33333066666666666,
+   "milk": 0.4999965,
+   "worms": 0.999989,
+   "fertilizer": 0.999992,
+   "chickens": -0.0,
+   "chickens_resting": -0.0,
+   "eggs": 0.4999955,
+   "grain": 8.999943,
+   "compost": 1.608689391304348,
+   "straw": 0.9999889999999999,
+   "farmer": -0.0,
+   "money": 1.7999949999999998
+  }
+ },
+ "interaction": {
+  "A": "Cr",
+  "B": "Pa+Ca",
+  "union": [
+   "compost",
+   "cows",
+   "dung",
+   "farmer",
+   "fertilizer",
+   "grain",
+   "grass",
+   "infr",
+   "milk",
+   "money",
+   "straw",
+   "water",
+   "worms"
+  ],
+  "union_is_organization": false,
+  "encounter_reactions": [
+   "R9",
+   "R19"
+  ],
+  "effects": {
+   "R9": {
+    "reaction": "Reaction R9 (rate = None): water + cows + straw + infr => infr + cows + milk",
+    "effect_on_PaCa": {
+     "water": -1.0,
+     "milk": 1.0
+    },
+    "controllable_by_PaCa": true,
+    "certificate": null,
+    "controllable_by_PaCaPo": true
+   },
+   "R19": {
+    "reaction": "Reaction R19 (rate = None): fertilizer + grain => compost",
+    "effect_on_PaCa": {
+     "fertilizer": -1.0,
+     "compost": 1.0
+    },
+    "controllable_by_PaCa": false,
+    "certificate": {
+     "grass": 0.333333,
+     "dung": 0.333333,
+     "fertilizer": 0.333333
+    },
+    "controllable_by_PaCaPo": true
+   }
+  },
+  "union_blocks": [
+   {
+    "species": [
+     "grass",
+     "dung",
+     "fertilizer"
+    ],
+    "covers": false,
+    "local_modes": 1
+   }
+  ]
+ }
+}

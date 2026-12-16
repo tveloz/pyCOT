@@ -287,25 +287,27 @@ def classify_response_to_disturbance(v, S, v_pert=None, x_pert=None, tol=1e-3, v
             if verbose:
                 print("In Cognitive Domain")
             # Cognitive Domain controla Challenge
-            if v_pert_class[0] == "Challenge":
+            # (classify_process_mode returns "Challenge Mode"/"Problem Mode"; comparing
+            # against "Challenge"/"Problem" made these branches unreachable and the
+            # function returned None when verbose=False.)
+            if v_pert_class[0] == "Challenge Mode":
                 if v_combined_cognitive_domain:
                     return ["Cognitive Controls Challenge"]
                 else:
                     return ["Cognitive Breakdown by Challenge"]
             # Cognitive Domain controla Problem
-            if v_pert_class[0] == "Problem": 
+            if v_pert_class[0] == "Problem Mode":
                 if v_combined_cognitive_domain:
                     return ["Cognitive Controls Problem"]
                 else:
                     return ["Cognitive Breakdown by Problem"]
             # Cognitive Domain se sostiene por proceso automantenido o sobreproducido
-            if (v_pert_class[0] == "Stationary Mode" or v_pert_class[0] == "Overproduction Mode"): 
-                if v_combined_cognitive_domain:
-                    return ["Cognitive Domain Sustained"]
-            else:
-                if verbose:
-                    print("Check Cognitive Breakdown by Glitch!!" + str(v_mode) + " + " + str(v_pert_class) + " =>" + str(v_combined_class))
-                    return ["Cognitive Breakdown by Glitch"]
+            if (v_pert_class[0] == "Stationary Mode" or v_pert_class[0] == "Overproduction Mode") \
+                    and v_combined_cognitive_domain:
+                return ["Cognitive Domain Sustained"]
+            if verbose:
+                print("Check Cognitive Breakdown by Glitch!!" + str(v_mode) + " + " + str(v_pert_class) + " =>" + str(v_combined_class))
+            return ["Cognitive Breakdown by Glitch"]
         else:
             if verbose:
                 print("Out of Cognitive Domain")
