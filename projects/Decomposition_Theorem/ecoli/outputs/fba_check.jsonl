@@ -341,3 +341,6 @@
 {"model": "STM_v1_0", "medium": "glyc_aer", "lp_growth": false}
 {"model": "iYS1720", "medium": "glyc_aer", "lp_growth": false}
 {"model": "iYL1228", "medium": "glyc_aer", "lp_growth": true}
+{"model": "iJR904", "medium": "glc_aer", "lp_growth": true}
+{"model": "iJR904", "medium": "glc_anaer", "lp_growth": true}
+{"model": "iJR904", "medium": "rich_aer", "lp_growth": true}

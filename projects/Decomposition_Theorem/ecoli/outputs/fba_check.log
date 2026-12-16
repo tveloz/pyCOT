@@ -334,3 +334,6 @@ iSbBS512_1146 glyc_aer False
 STM_v1_0 glyc_aer False
 iYS1720 glyc_aer False
 iYL1228 glyc_aer True
+iJR904 glc_aer True
+iJR904 glc_anaer True
+iJR904 rich_aer True
