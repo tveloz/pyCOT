@@ -1,0 +1,255 @@
+{
+ "case": "S_cerevisiae_iMM904__L_lactis_iNF517__standard",
+ "mode": "engulfed",
+ "E0_gain": [],
+ "host_food": {
+  "replenished": [
+   "h2o_e",
+   "h_e",
+   "pi_e",
+   "so4_e",
+   "so3_e",
+   "nh4_e",
+   "k_e",
+   "na1_e",
+   "fe2_e",
+   "4abz_e",
+   "nac_e",
+   "glc__D_e",
+   "ac_e",
+   "co2_e",
+   "o2_e"
+  ],
+  "nonreplenished": [],
+  "pool": null
+ },
+ "symb_food": {
+  "replenished": [
+   "h2o_e",
+   "h_e",
+   "pi_e",
+   "so4_e",
+   "h2s_e",
+   "nh4_e",
+   "mn2_e",
+   "zn2_e",
+   "fe2_e",
+   "fe3_e",
+   "4abz_e",
+   "nac_e",
+   "glc__D_e",
+   "ac_e",
+   "co2_e",
+   "o2_e"
+  ],
+  "nonreplenished": [],
+  "pool": null
+ },
+ "symb_direct_food": [
+  "o2_e"
+ ],
+ "n_interface_given": 0,
+ "n_engulf_mapped": 77,
+ "n_secretion": 0,
+ "host": {
+  "E0": 61,
+  "ercs": 1035,
+  "live": 890,
+  "irr": {
+   "n": 458,
+   "max": 351,
+   "median": 10
+  },
+  "F": 1300,
+  "complete": true,
+  "times": {
+   "read": 0.2589020000305027,
+   "ercs": 12.243191800022032,
+   "search": 1.2670095000066794
+  },
+  "irr_organizations": 78
+ },
+ "symbiont": {
+  "E0": 29,
+  "ercs": 552,
+  "live": 436,
+  "irr": {
+   "n": 233,
+   "max": 287,
+   "median": 12
+  },
+  "F": 445,
+  "complete": true,
+  "times": {
+   "read": 0.0741037999978289,
+   "ercs": 1.6217724999878556,
+   "search": 0.28482360002817586
+  },
+  "irr_organizations": 49
+ },
+ "merged": {
+  "E0": 73,
+  "ercs": 1516,
+  "live": 1313,
+  "irr": {
+   "n": 666,
+   "max": 405,
+   "median": 13
+  },
+  "F": 1790,
+  "complete": true,
+  "times": {
+   "read": 0.24635819997638464,
+   "ercs": 28.60156709997682,
+   "search": 2.266545500024222
+  },
+  "irr_organizations": 136
+ },
+ "classes": {
+  "host": 221,
+  "symbiont": 123,
+  "juxtaposed": 180,
+  "novel": 141,
+  "interdependent": 1
+ },
+ "autonomy_host_irr": {
+  "autonomous": 221,
+  "absorbed": 237,
+  "not_in_M": 0
+ },
+ "autonomy_symb_irr": {
+  "autonomous": 121,
+  "absorbed": 112,
+  "not_in_M": 0
+ },
+ "classes_novel_metabolic": 18,
+ "lp_mode": "all",
+ "lp_seconds": 7.1,
+ "organizations": {
+  "host": 73,
+  "symbiont": 63,
+  "juxtaposed": 0,
+  "novel": 0,
+  "interdependent": 0
+ },
+ "organizations_novel_metabolic": 0,
+ "autonomy_host_org": {
+  "autonomous": 73,
+  "absorbed": 5
+ },
+ "autonomy_symb_org": {
+  "autonomous": 44,
+  "absorbed": 5
+ },
+ "pair": {
+  "host": "S_cerevisiae_iMM904",
+  "symbiont": "L_lactis_iNF517",
+  "scenario": "standard",
+  "host_label": "S. cerevisiae iMM904",
+  "symbiont_label": "L. lactis iNF517"
+ },
+ "similarity": {
+  "all": {
+   "jaccard": 0.386,
+   "shared": 352,
+   "n_host": 711,
+   "n_symbiont": 553
+  },
+  "live": {
+   "jaccard": 0.3321,
+   "shared": 272,
+   "n_host": 624,
+   "n_symbiont": 467
+  }
+ },
+ "fates_host": {
+  "kept_autonomous": 73,
+  "undecided": 3,
+  "lost": 2
+ },
+ "fates_symb": {
+  "kept_autonomous": 44,
+  "undecided": 5
+ },
+ "env_screen": {
+  "merger": {
+   "cytosol": {
+    "host:environment": 87,
+    "host:needs_inherited": 61,
+    "juxtaposed:environment": 131,
+    "novel:environment": 66,
+    "symbiont:needs_inherited": 48,
+    "symbiont:environment": 12,
+    "juxtaposed:needs_inherited": 49,
+    "novel:needs_inherited": 75,
+    "interdependent:environment": 1
+   },
+   "external": {
+    "host:environment": 48,
+    "host:not_importable": 38,
+    "host:-": 61,
+    "juxtaposed:environment": 41,
+    "novel:environment": 28,
+    "symbiont:-": 48,
+    "symbiont:not_importable": 10,
+    "host:fails_after_closure": 1,
+    "symbiont:environment": 1,
+    "juxtaposed:-": 49,
+    "juxtaposed:not_importable": 86,
+    "novel:not_importable": 38,
+    "symbiont:fails_after_closure": 1,
+    "novel:-": 75,
+    "interdependent:environment": 1,
+    "juxtaposed:fails_after_closure": 4
+   }
+  },
+  "host_alone": {
+   "cytosol": {
+    "host:environment": 221,
+    "host:needs_inherited": 159
+   },
+   "external": {
+    "host:environment": 113,
+    "host:not_importable": 104,
+    "host:-": 159,
+    "host:fails_after_closure": 4
+   }
+  },
+  "symbiont_alone": {
+   "cytosol": {
+    "symbiont:environment": 110,
+    "symbiont:needs_inherited": 74
+   },
+   "external": {
+    "symbiont:environment": 48,
+    "symbiont:not_importable": 61,
+    "symbiont:-": 74,
+    "symbiont:fails_after_closure": 1
+   }
+  }
+ },
+ "env_top": {
+  "cytosol": [
+   "dhap",
+   "nad",
+   "amp",
+   "xtsn",
+   "adn",
+   "ins",
+   "ump",
+   "imp",
+   "amet",
+   "udpg",
+   "gdp",
+   "gmp",
+   "uri",
+   "xmp",
+   "dump"
+  ],
+  "external": [
+   "asn__L"
+  ]
+ },
+ "fates_env_minutes": 10.08,
+ "minutes": 11.1
+}

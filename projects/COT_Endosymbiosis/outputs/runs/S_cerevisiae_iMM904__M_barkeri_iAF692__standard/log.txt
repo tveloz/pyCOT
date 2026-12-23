@@ -1,0 +1,49 @@
+=== case S_cerevisiae_iMM904__M_barkeri_iAF692__standard  (mode engulfed) ===
+host S. cerevisiae iMM904, symbiont M. barkeri iAF692, scenario standard
+engulfment: 39 extracellular symbiont species mapped to the host cytosol, 0 symbiont outflows turned into secretion to the host
+  mapped: 4abz_e->4abz_c, ac_e->ac_c, actn__R_e->actn__R_c, ala__L_e->ala__L_c, btn_e->btn_c, ch4s_e->ch4s_c, cit_e->cit_c, co2_e->co2_c, cys__L_e->cys__L_c, etha_e->etha_c, fe2_e->fe2_c, gcald_e->gcald_c, glu__L_e->glu__L_c, gly_e->gly_c, glyald_e->glyald_c, glyc_e->glyc_c, h2o_e->h2o_c, h2s_e->h2s_c, h_e->h_c, ile__L_e->ile__L_c, ind3ac_e->ind3ac_c, k_e->k_c, leu__L_e->leu__L_c, lys__L_e->lys__L_c, na1_e->na1_c, nac_e->nac_c, nh4_e->nh4_c, pac_e->pac_c, pi_e->pi_c, pnto__R_e->pnto__R_c, pro__L_e->pro__L_c, pyr_e->pyr_c, ribflv_e->ribflv_c, s_e->s_c, so3_e->so3_c, so4_e->so4_c, thm_e->thm_c, urea_e->urea_c, val__L_e->val__L_c
+networks: host 2077 rxn, symbiont 911 rxn, merged 2893 rxn (interface 0)
+  [host] species=1226 reactions=2077 |E0|=61 ERCs=1035 live=890 |F|=1300 |Irr|=458 (elementary 162) complete=True t: ercs 14.8s, search 1.7s
+  [symbiont] species=628 reactions=911 |E0|=46 ERCs=507 live=431 |F|=603 |Irr|=210 (elementary 73) complete=True t: ercs 1.2s, search 0.3s
+  [merged] species=1815 reactions=2893 |E0|=72 ERCs=1534 live=1324 |F|=2032 |Irr|=677 (elementary 227) complete=True t: ercs 31.2s, search 2.7s
+LP: 1345 programs in 6.6 s
+E0: host 61, symbiont 46, merged 72; gained by the merger (0): 
+
+Irr(H)=458  Irr(S)=210  Irr(M)=677
+classes of Irr(M): {'host': 353, 'symbiont': 181, 'interdependent': 1, 'juxtaposed': 108, 'novel': 34}
+host irreducibles in M: {'autonomous': 353, 'absorbed': 105, 'not_in_M': 0};  symbiont irreducibles in M: {'autonomous': 159, 'absorbed': 51, 'not_in_M': 0}
+organizations among Irr(M), by class: {'host': 75, 'symbiont': 72, 'interdependent': 0, 'juxtaposed': 1, 'novel': 0}
+  novel I208 (4 sp): host-novel [] symb-novel [R675__endo] host needs [] symb needs [pro__L_c]
+  novel I226 (5 sp): host-novel [] symb-novel [R31__endo] host needs [] symb needs [btn_c]
+  novel I266 (6 sp): host-novel [] symb-novel [R717__endo] host needs [] symb needs [ribflv_c]
+  novel I427 (14 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I470 (17 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I471 (17 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I488 (19 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I489 (19 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I497 (20 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I526 (24 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I527 (24 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I537 (27 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I538 (27 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I555 (33 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I560 (33 sp): host-novel [] symb-novel [R717__endo] host needs [] symb needs [ribflv_c]
+  novel I615 (48 sp): host-novel [] symb-novel [R717__endo] host needs [] symb needs [ribflv_c]
+  novel I616 (48 sp): host-novel [] symb-novel [R717__endo] host needs [] symb needs [ribflv_c]
+  novel I617 (50 sp): host-novel [] symb-novel [R717__endo] host needs [] symb needs [ribflv_c]
+  novel I618 (50 sp): host-novel [] symb-novel [R717__endo] host needs [] symb needs [ribflv_c]
+  novel I620 (51 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I621 (51 sp): host-novel [] symb-novel [R717__endo] host needs [] symb needs [ribflv_c]
+  novel I622 (51 sp): host-novel [] symb-novel [R717__endo] host needs [] symb needs [ribflv_c]
+  novel I623 (52 sp): host-novel [] symb-novel [R717__endo] host needs [] symb needs [ribflv_c]
+  novel I628 (55 sp): host-novel [] symb-novel [R717__endo] host needs [] symb needs [ribflv_c]
+  novel I633 (57 sp): host-novel [] symb-novel [R717__endo] host needs [] symb needs [ribflv_c]
+  novel I659 (63 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I661 (72 sp): host-novel [] symb-novel [R717__endo] host needs [] symb needs [ribflv_c]
+  novel I670 (146 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I671 (146 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I672 (147 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I673 (151 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I674 (154 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I675 (155 sp): host-novel [] symb-novel [R703__endo] host needs [] symb needs [pyr_c]
+  novel I676 (372 sp): host-novel [] symb-novel [R675__endo R703__endo R717__endo] host needs [] symb needs [pro__L_c pyr_c ribflv_c]

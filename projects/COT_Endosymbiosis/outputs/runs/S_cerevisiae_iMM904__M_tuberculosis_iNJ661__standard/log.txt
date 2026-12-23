@@ -1,0 +1,87 @@
+=== case S_cerevisiae_iMM904__M_tuberculosis_iNJ661__standard  (mode engulfed) ===
+host S. cerevisiae iMM904, symbiont M. tuberculosis iNJ661, scenario standard
+engulfment: 60 extracellular symbiont species mapped to the host cytosol, 1 symbiont outflows turned into secretion to the host
+  mapped: ala_B_e->ala_B_c, ala__L_e->ala__L_c, arab__D_e->arab__D_c, arab__L_e->arab__L_c, arg__L_e->arg__L_c, asn__L_e->asn__L_c, asp__L_e->asp__L_c, atp_e->atp_c, chol_e->chol_c, cit_e->cit_c, co2_e->co2_c, coa_e->coa_c, crn_e->crn_c, cytd_e->cytd_c, etha_e->etha_c, fe2_e->fe2_c, fum_e->fum_c, gal_e->gal_c, glc__D_e->glc__D_c, glu__L_e->glu__L_c, gly_e->gly_c, glyc3p_e->glyc3p_c, glyc_e->glyc_c, gthrd_e->gthrd_c, h2o_e->h2o_c, h2s_e->h2s_c, h_e->h_c, hdca_e->hdca_c, his__L_e->his__L_c, id3acald_e->id3acald_c, ile__L_e->ile__L_c, k_e->k_c, lac__L_e->lac__L_c, leu__L_e->leu__L_c, lys__L_e->lys__L_c, mal__L_e->mal__L_c, malt_e->malt_c, met__L_e->met__L_c, na1_e->na1_c, nh4_e->nh4_c, o2_e->o2_c, ocdca_e->ocdca_c, orn_e->orn_c, pac_e->pac_c, phe__L_e->phe__L_c, pi_e->pi_c, pro__L_e->pro__L_c, pyr_e->pyr_c, rib__D_e->rib__D_c, ser__L_e->ser__L_c, skm_e->skm_c, so4_e->so4_c, succ_e->succ_c, thr__L_e->thr__L_c, tre_e->tre_c, trp__L_e->trp__L_c, ttdca_e->ttdca_c, tyr__L_e->tyr__L_c, val__L_e->val__L_c, xyl__D_e->xyl__D_c
+  secreted: atp_c->atp_c
+networks: host 2077 rxn, symbiont 1300 rxn, merged 3271 rxn (interface 1)
+  [host] species=1226 reactions=2077 |E0|=61 ERCs=1035 live=890 |F|=1300 |Irr|=458 (elementary 162) complete=True t: ercs 13.5s, search 1.6s
+  [symbiont] species=825 reactions=1300 |E0|=39 ERCs=749 live=639 |F|=1373 |Irr|=509 (elementary 81) complete=True t: ercs 3.3s, search 1.7s
+  [merged] species=1991 reactions=3271 |E0|=73 ERCs=1705 live=1476 |F|=2486 |Irr|=882 (elementary 221) complete=True t: ercs 38.4s, search 5.8s
+LP: 1849 programs in 10.9 s
+E0: host 61, symbiont 39, merged 73; gained by the merger (0): 
+
+Irr(H)=458  Irr(S)=509  Irr(M)=882
+classes of Irr(M): {'host': 325, 'symbiont': 184, 'juxtaposed': 301, 'novel': 71, 'interdependent': 1}
+host irreducibles in M: {'autonomous': 325, 'absorbed': 133, 'not_in_M': 0};  symbiont irreducibles in M: {'autonomous': 215, 'absorbed': 294, 'not_in_M': 0}
+organizations among Irr(M), by class: {'host': 75, 'symbiont': 52, 'juxtaposed': 0, 'novel': 0, 'interdependent': 0}
+  novel I176 (4 sp): host-novel [] symb-novel [R693__endo] host needs [] symb needs [ocdca_c]
+  novel I182 (4 sp): host-novel [] symb-novel [R334__endo] host needs [] symb needs [ttdca_c]
+  novel I184 (4 sp): host-novel [] symb-novel [R562__endo] host needs [] symb needs [gal_c]
+  novel I185 (4 sp): host-novel [] symb-novel [R562__endo] host needs [] symb needs [gal_c]
+  novel I207 (5 sp): host-novel [] symb-novel [R645__endo] host needs [] symb needs [hdca_c]
+  novel I213 (5 sp): host-novel [] symb-novel [R562__endo] host needs [] symb needs [gal_c]
+  novel I217 (5 sp): host-novel [] symb-novel [R787__endo] host needs [] symb needs [gthrd_c]
+  novel I218 (5 sp): host-novel [] symb-novel [R787__endo] host needs [] symb needs [gthrd_c]
+  novel I251 (6 sp): host-novel [] symb-novel [R334__endo] host needs [] symb needs [ttdca_c]
+  novel I252 (6 sp): host-novel [] symb-novel [R562__endo] host needs [] symb needs [gal_c]
+  novel I302 (8 sp): host-novel [] symb-novel [R787__endo] host needs [] symb needs [gthrd_c]
+  novel I303 (8 sp): host-novel [] symb-novel [R787__endo] host needs [] symb needs [gthrd_c]
+  novel I777 (77 sp): host-novel [] symb-novel [R693__endo] host needs [] symb needs [ocdca_c]
+  novel I778 (77 sp): host-novel [] symb-novel [R645__endo] host needs [] symb needs [hdca_c]
+  novel I780 (85 sp): host-novel [] symb-novel [R693__endo] host needs [] symb needs [ocdca_c]
+  novel I781 (85 sp): host-novel [] symb-novel [R645__endo] host needs [] symb needs [hdca_c]
+  novel I785 (87 sp): host-novel [] symb-novel [R693__endo] host needs [] symb needs [ocdca_c]
+  novel I786 (87 sp): host-novel [] symb-novel [R693__endo] host needs [] symb needs [ocdca_c]
+  novel I787 (87 sp): host-novel [] symb-novel [R693__endo] host needs [] symb needs [ocdca_c]
+  novel I788 (87 sp): host-novel [] symb-novel [R693__endo] host needs [] symb needs [ocdca_c]
+  novel I789 (87 sp): host-novel [] symb-novel [R645__endo] host needs [] symb needs [hdca_c]
+  novel I790 (87 sp): host-novel [] symb-novel [R645__endo] host needs [] symb needs [hdca_c]
+  novel I791 (87 sp): host-novel [] symb-novel [R645__endo] host needs [] symb needs [hdca_c]
+  novel I792 (87 sp): host-novel [] symb-novel [R645__endo] host needs [] symb needs [hdca_c]
+  novel I795 (89 sp): host-novel [] symb-novel [R693__endo] host needs [] symb needs [ocdca_c]
+  novel I796 (89 sp): host-novel [] symb-novel [R645__endo] host needs [] symb needs [hdca_c]
+  novel I797 (90 sp): host-novel [] symb-novel [R693__endo] host needs [] symb needs [ocdca_c]
+  novel I798 (90 sp): host-novel [] symb-novel [R645__endo] host needs [] symb needs [hdca_c]
+  novel I800 (91 sp): host-novel [] symb-novel [R693__endo] host needs [] symb needs [ocdca_c]
+  novel I801 (91 sp): host-novel [] symb-novel [R693__endo] host needs [] symb needs [ocdca_c]
+  novel I802 (91 sp): host-novel [] symb-novel [R645__endo] host needs [] symb needs [hdca_c]
+  novel I803 (91 sp): host-novel [] symb-novel [R645__endo] host needs [] symb needs [hdca_c]
+  novel I807 (97 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I808 (100 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I809 (100 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I810 (102 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I811 (104 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I834 (129 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I835 (137 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I836 (139 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I837 (139 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I838 (139 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I839 (139 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I840 (141 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I841 (142 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I842 (142 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I843 (143 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I844 (143 sp): host-novel [] symb-novel [R334__endo R645__endo R693__endo] host needs [] symb needs [hdca_c ocdca_c ttdca_c]
+  novel I858 (276 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I859 (276 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I860 (276 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I861 (276 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I862 (276 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I863 (276 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I864 (276 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I865 (277 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I866 (278 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I867 (278 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I868 (279 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I869 (280 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I870 (282 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I871 (282 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I872 (285 sp): host-novel [] symb-novel [R310__endo R489__endo R645__endo] host needs [] symb needs [glyc3p_c hdca_c rib__D_c]
+  novel I873 (288 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I874 (303 sp): host-novel [] symb-novel [R310__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c]
+  novel I875 (321 sp): host-novel [] symb-novel [R310__endo R355__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c tre_c]
+  novel I876 (323 sp): host-novel [] symb-novel [R310__endo R355__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c tre_c]
+  novel I877 (330 sp): host-novel [] symb-novel [R310__endo R355__endo R489__endo] host needs [] symb needs [glyc3p_c rib__D_c tre_c]
+  novel I878 (331 sp): host-novel [] symb-novel [R310__endo R325__endo R334__endo R489__endo R645__endo R693__endo R987__endo] host needs [] symb needs [chol_c glyc3p_c hdca_c met__L_c ocdca_c rib__D_c ttdca_c]
+  novel I879 (352 sp): host-novel [] symb-novel [R310__endo R334__endo R355__endo R489__endo R645__endo R693__endo R987__endo] host needs [] symb needs [chol_c glyc3p_c hdca_c ocdca_c rib__D_c tre_c ttdca_c]
+  novel I881 (946 sp): host-novel [] symb-novel [R310__endo R334__endo R355__endo R489__endo R645__endo R693__endo R970__endo] host needs [ala_B_c] symb needs [cit_c glyc3p_c hdca_c ocdca_c rib__D_c tre_c ttdca_c]

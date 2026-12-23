@@ -1,0 +1,11 @@
+=== case toy  (mode free) ===
+toy model of the PNAS draft (toy_model/merged.txt is the same merger)
+networks: host 7 rxn, symbiont 11 rxn, merged 22 rxn (interface 3)
+  [host] species=8 reactions=7 |E0|=8 ERCs=1 live=0 |F|=1 |Irr|=0 (elementary 0) complete=True t: ercs 0.0s, search 0.0s
+  [symbiont] species=12 reactions=11 |E0|=12 ERCs=1 live=0 |F|=1 |Irr|=0 (elementary 0) complete=True t: ercs 0.0s, search 0.0s
+  [merged] species=22 reactions=22 |E0|=22 ERCs=1 live=0 |F|=1 |Irr|=0 (elementary 0) complete=True t: ercs 0.0s, search 0.0s
+E0: host 8, symbiont 12, merged 22; gained by the merger (2): fescluster_h macromol_h
+
+Irr(H)=0  Irr(S)=0  Irr(M)=0
+classes of Irr(M): {}
+host irreducibles in M: {'autonomous': 0, 'absorbed': 0, 'not_in_M': 0};  symbiont irreducibles in M: {'autonomous': 0, 'absorbed': 0, 'not_in_M': 0}

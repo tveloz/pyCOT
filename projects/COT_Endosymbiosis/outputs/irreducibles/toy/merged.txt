@@ -1,0 +1,23 @@
+# case toy: merged (free), food Food(replenished=['glc_h', 'adp_h', 'pi_h', 'nad_h', 'glc_s__endo', 'o2_s__endo', 'adp_s__endo', 'pi_s__endo', 'nad_s__endo', 'fe_s__endo', 's_s__endo'], nonreplenished=[]), direct symbiont food []
+INFLOW_0:  => 1 glc_h; food (replenished): glc_h
+INFLOW_1:  => 1 adp_h; food (replenished): adp_h
+INFLOW_2:  => 1 pi_h; food (replenished): pi_h
+INFLOW_3:  => 1 nad_h; food (replenished): nad_h
+INFLOW_4:  => 1 glc_s__endo; food (replenished): glc_s__endo
+INFLOW_5:  => 1 o2_s__endo; food (replenished): o2_s__endo
+INFLOW_6:  => 1 adp_s__endo; food (replenished): adp_s__endo
+INFLOW_7:  => 1 pi_s__endo; food (replenished): pi_s__endo
+INFLOW_8:  => 1 nad_s__endo; food (replenished): nad_s__endo
+INFLOW_9:  => 1 fe_s__endo; food (replenished): fe_s__endo
+INFLOW_10:  => 1 s_s__endo; food (replenished): s_s__endo
+GLYC: 1 glc_h + 2 adp_h + 2 pi_h + 2 nad_h => 2 pyr_h + 2 atp_h + 2 nadh_h;
+FERM: 1 pyr_h + 1 nadh_h => 1 lac_h + 1 nad_h;
+MAINT: 1 atp_h => 1 adp_h + 1 pi_h;
+BIOSYN: 1 atp_h + 1 fescluster_h + 1 nad_h => 1 macromol_h + 1 adp_h;
+GLYC_S__endo: 1 glc_s__endo + 2 adp_s__endo + 2 pi_s__endo + 2 nad_s__endo => 2 pyr_s__endo + 2 atp_s__endo + 2 nadh_s__endo;
+OXID__endo: 1 pyr_s__endo + 1 nad_s__endo => 1 co2_s__endo + 1 nadh_s__endo;
+ETC__endo: 1 nadh_s__endo + 1 o2_s__endo + 3 adp_s__endo + 3 pi_s__endo => 1 nad_s__endo + 3 atp_s__endo;
+ISC__endo: 1 fe_s__endo + 1 s_s__endo + 1 atp_s__endo => 1 fescluster_s__endo + 1 adp_s__endo;
+XPORT_PYR: 1 pyr_h => 1 pyr_s__endo;
+XPORT_ATP: 1 atp_s__endo => 1 atp_h;
+XPORT_FES: 1 fescluster_s__endo => 1 fescluster_h;

@@ -1,0 +1,44 @@
+=== case M_barkeri_iAF692__P_falciparum_iAM_Pf480__standard  (mode engulfed) ===
+host M. barkeri iAF692, symbiont P. falciparum iAM_Pf480, scenario standard
+engulfment: 75 extracellular symbiont species mapped to the host cytosol, 6 symbiont outflows turned into secretion to the host
+  mapped: 4abz_e->4abz_c, 4ahmmp_e->4ahmmp_c, 4hba_e->4hba_c, ac_e->ac_c, ade_e->ade_c, adn_e->adn_c, adp_e->adp_c, ala__L_e->ala__L_c, amet_e->amet_c, amp_e->amp_c, arg__L_e->arg__L_c, asn__L_e->asn__L_c, asp__L_e->asp__L_c, atp_e->atp_c, ca2_e->ca2_c, camp_e->camp_c, cl_e->cl_c, co2_e->co2_c, cobalt2_e->cobalt2_c, csn_e->csn_c, cu2_e->cu2_c, cys__L_e->cys__L_c, dha_e->dha_c, dhpt_e->dhpt_c, dttp_e->dttp_c, fe2_e->fe2_c, fol_e->fol_c, for_e->for_c, fru_e->fru_c, glc__D_e->glc__D_c, gln__L_e->gln__L_c, glu__L_e->glu__L_c, gly_e->gly_c, glyc_e->glyc_c, gthox_e->gthox_c, gthrd_e->gthrd_c, gua_e->gua_c, h2o_e->h2o_c, h_e->h_c, hco3_e->hco3_c, his__L_e->his__L_c, hxan_e->hxan_c, ile__L_e->ile__L_c, k_e->k_c, lac__L_e->lac__L_c, leu__L_e->leu__L_c, lys__L_e->lys__L_c, met__L_e->met__L_c, mg2_e->mg2_c, na1_e->na1_c, nac_e->nac_c, nh4_e->nh4_c, ni2_e->ni2_c, no2_e->no2_c, o2_e->o2_c, orn_e->orn_c, phe__L_e->phe__L_c, pi_e->pi_c, pnto__R_e->pnto__R_c, ppa_e->ppa_c, pro__L_e->pro__L_c, ptrc_e->ptrc_c, pyr_e->pyr_c, ribflv_e->ribflv_c, ser__L_e->ser__L_c, succ_e->succ_c, thm_e->thm_c, thr__L_e->thr__L_c, thym_e->thym_c, thymd_e->thymd_c, trp__L_e->trp__L_c, tyr__L_e->tyr__L_c, ura_e->ura_c, val__L_e->val__L_c, xan_e->xan_c
+  secreted: 5mdr1p_c->5mdr1p_c, accoa_h->accoa_c, citr__L_c->citr__L_c, dxyl5p_c->dxyl5p_c, gcald_c->gcald_c, hcys__L_c->hcys__L_c
+networks: host 911 rxn, symbiont 1497 rxn, merged 2287 rxn (interface 6)
+  [host] species=628 reactions=911 |E0|=46 ERCs=507 live=431 |F|=603 |Irr|=210 (elementary 73) complete=True t: ercs 1.4s, search 0.3s
+  [symbiont] species=909 reactions=1497 |E0|=64 ERCs=748 live=671 |F|=828 |Irr|=270 (elementary 119) complete=True t: ercs 3.9s, search 0.4s
+  [merged] species=1461 reactions=2287 |E0|=79 ERCs=1229 live=1096 |F|=1597 |Irr|=486 (elementary 169) complete=True t: ercs 10.0s, search 1.2s
+LP: 966 programs in 3.0 s
+E0: host 46, symbiont 64, merged 79; gained by the merger (0): 
+
+Irr(H)=210  Irr(S)=270  Irr(M)=486
+classes of Irr(M): {'host': 77, 'symbiont': 207, 'interdependent': 49, 'juxtaposed': 125, 'novel': 28}
+host irreducibles in M: {'autonomous': 77, 'absorbed': 133, 'not_in_M': 0};  symbiont irreducibles in M: {'autonomous': 193, 'absorbed': 77, 'not_in_M': 0}
+organizations among Irr(M), by class: {'host': 39, 'symbiont': 130, 'interdependent': 0, 'juxtaposed': 3, 'novel': 0}
+  novel I160 (4 sp): host-novel [R54] symb-novel [] host needs [ade_c] symb needs []
+  novel I163 (4 sp): host-novel [R134] symb-novel [] host needs [csn_c] symb needs []
+  novel I166 (4 sp): host-novel [R593] symb-novel [] host needs [gua_c] symb needs []
+  novel I231 (7 sp): host-novel [R644] symb-novel [] host needs [for_c no2_c] symb needs []
+  novel I239 (8 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I241 (9 sp): host-novel [] symb-novel [R1179__endo] host needs [] symb needs [amet_c]
+  novel I250 (9 sp): host-novel [R644 R647] symb-novel [] host needs [no2_c] symb needs []
+  novel I251 (9 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I267 (10 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I268 (10 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I269 (10 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I325 (13 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I376 (19 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I388 (21 sp): host-novel [R644] symb-novel [] host needs [no2_c ser__L_c] symb needs []
+  novel I403 (23 sp): host-novel [R644 R647] symb-novel [] host needs [no2_c ser__L_c] symb needs []
+  novel I421 (25 sp): host-novel [R644] symb-novel [] host needs [no2_c ser__L_c] symb needs []
+  novel I422 (25 sp): host-novel [] symb-novel [R1414__endo] host needs [] symb needs [ppa_c]
+  novel I471 (50 sp): host-novel [R54] symb-novel [] host needs [ade_c] symb needs []
+  novel I474 (52 sp): host-novel [R54] symb-novel [] host needs [ade_c] symb needs []
+  novel I475 (52 sp): host-novel [R54] symb-novel [] host needs [ade_c] symb needs []
+  novel I476 (52 sp): host-novel [R54] symb-novel [] host needs [ade_c] symb needs []
+  novel I477 (53 sp): host-novel [R54] symb-novel [] host needs [ade_c] symb needs []
+  novel I478 (53 sp): host-novel [R54] symb-novel [] host needs [ade_c] symb needs []
+  novel I479 (53 sp): host-novel [R54] symb-novel [] host needs [ade_c] symb needs []
+  novel I480 (54 sp): host-novel [R54] symb-novel [] host needs [ade_c] symb needs []
+  novel I481 (54 sp): host-novel [R593] symb-novel [] host needs [gua_c] symb needs []
+  novel I482 (56 sp): host-novel [R54] symb-novel [] host needs [ade_c] symb needs []
+  novel I483 (61 sp): host-novel [R54] symb-novel [] host needs [ade_c] symb needs []

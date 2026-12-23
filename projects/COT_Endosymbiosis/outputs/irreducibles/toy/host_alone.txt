@@ -1,0 +1,8 @@
+# case toy: host alone, food Food(replenished=['glc_h', 'adp_h', 'pi_h', 'nad_h'], nonreplenished=[])
+INFLOW_H_0:  => 1 glc_h; food (replenished): glc_h
+INFLOW_H_1:  => 1 adp_h; food (replenished): adp_h
+INFLOW_H_2:  => 1 pi_h; food (replenished): pi_h
+INFLOW_H_3:  => 1 nad_h; food (replenished): nad_h
+GLYC: 1 glc_h + 2 adp_h + 2 pi_h + 2 nad_h => 2 pyr_h + 2 atp_h + 2 nadh_h;
+FERM: 1 pyr_h + 1 nadh_h => 1 lac_h + 1 nad_h;
+MAINT: 1 atp_h => 1 adp_h + 1 pi_h;

@@ -46,7 +46,7 @@ _here = os.path.dirname(os.path.abspath(__file__))
 _repo_root = os.path.normpath(os.path.join(_here, '..', '..', '..'))
 sys.path.insert(0, os.path.join(_repo_root, 'src'))
 sys.path.insert(0, os.path.join(_repo_root, 'projects',
-                                 'COT_Fundamental_Generators_Exploration', 'scripts'))
+                                 'COT_Fundamental_Generators_Legacy', 'scripts'))
 
 from pyCOT.io.functions import read_txt
 from pyCOT.analysis.organizations import (

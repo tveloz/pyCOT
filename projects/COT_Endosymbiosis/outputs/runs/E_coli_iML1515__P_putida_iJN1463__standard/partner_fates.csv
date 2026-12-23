@@ -1,0 +1,84 @@
+side,n_species,species,fate
+host,2,cbasp_c dhor__S_c,kept_autonomous
+host,2,3hdcoa_c dc2coa_c,kept_autonomous
+host,2,5aizc_c 5caiz_c,kept_autonomous
+host,2,rml_c rmn_c,kept_autonomous
+host,2,3hbcoa_c b2coa_c,kept_autonomous
+host,2,3hhcoa_c hx2coa_c,kept_autonomous
+host,2,3hocoa_c oc2coa_c,kept_autonomous
+host,2,xyl__D_c xylu__D_c,kept_autonomous
+host,2,2h3oppan_c hpyr_c,kept_autonomous
+host,2,prfp_c prlp_c,kept_autonomous
+host,2,cysi__L_e cysi__L_p,kept_autonomous
+host,2,3hddcoa_c dd2coa_c,kept_autonomous
+host,2,nadphx__R_c nadphx__S_c,kept_autonomous
+host,2,ctbt_c ctbt_p,kept_autonomous
+host,2,2oxpaccoa_c rephaccoa_c,kept_autonomous
+host,2,arab__D_c rbl__D_c,kept_autonomous
+host,2,cdec3eACP_c tdec2eACP_c,kept_autonomous
+host,2,frulys_c psclys_c,kept_autonomous
+host,2,nadhx__R_c nadhx__S_c,kept_autonomous
+host,2,f_e f_p,kept_autonomous
+host,2,23dhacoa_c 3hadpcoa_c,kept_autonomous
+host,3,2ippm_c 3c2hmp_c 3c3hmp_c,kept_autonomous
+host,3,crnDcoa_c crncoa_c ctbtcoa_c,kept_autonomous
+host,4,6hmhpt_c dhmpt_c dhnpt_c gcald_c,kept_autonomous
+host,5,aacoa_c accoa_c acglc__D_c actp_c coa_c,kept_autonomous
+host,7,ACP_c aacoa_c acACP_c accoa_c acglc__D_c actp_c coa_c,kept_autonomous
+host,7,aacoa_c accoa_c acglc__D_c acmalt_c actp_c coa_c malt_c,kept_autonomous
+host,7,3ohcoa_c aacoa_c accoa_c acglc__D_c actp_c btcoa_c coa_c,kept_autonomous
+host,8,h2o2_c mql8_c mqn8_c no2_c no2_e no2_p no3_c o2s_c,kept_with_partner
+host,11,3fe4s_c 4fe4s_c fe3_c h2o2_c mql8_c mqn8_c no2_c no2_e no2_p no3_c o2s_c,kept_with_partner
+host,11,glcn_c glcn_e glcn_p h2o2_c no2_c no2_e no2_p no3_c o2s_c q8_c q8h2_c,kept_with_partner
+host,14,3fe4s_c 4fe4s_c fe3_c glcn_c glcn_e glcn_p h2o2_c no2_c no2_e no2_p no3_c o2s_c q8_c q8h2_c,kept_with_partner
+symb,2,1p2cbxl_c 5a2opntn_c,kept_autonomous
+symb,2,ala__D_c ala__L_c,kept_autonomous
+symb,2,1pipdn2c_c 6a2ohxnt_c,kept_autonomous
+symb,2,3hodcoa_c od2coa_c,kept_autonomous
+symb,2,3hodecoa_c ode2coa_c,kept_autonomous
+symb,2,23dhacoa_c 3hadpcoa_c,kept_autonomous
+symb,2,fe3pyovd_p pyovd_p,kept_autonomous
+symb,2,cdec3eACP_c tdec2eACP_c,kept_autonomous
+symb,2,pqqh2_c pqqh2_p,kept_autonomous
+symb,2,glu__D_c glu__L_c,kept_autonomous
+symb,2,malt_c tre_c,kept_autonomous
+symb,2,prfp_c prlp_c,kept_autonomous
+symb,2,3hlnlccoa_c lnlc2coa_c,kept_autonomous
+symb,2,glc__D_c man_c,kept_autonomous
+symb,2,4hpro_DC_c 4hpro_LT_c,kept_autonomous
+symb,2,5aizc_c 5caiz_c,kept_autonomous
+symb,2,3hvacccoa_c vacc2coa_c,kept_autonomous
+symb,2,3hptslacoa_c ptsla2coa_c,kept_autonomous
+symb,2,cbasp_c dhor__S_c,kept_autonomous
+symb,2,pqq_c pqq_p,kept_autonomous
+symb,2,3hhdccoa_c hd2coa_c,kept_autonomous
+symb,2,3hhdd4coa_c hdd4_2_coa_c,kept_autonomous
+symb,2,3hhd710coa_c hd710_2_coa_c,kept_autonomous
+symb,2,L2aadp6sa_c thp2c_c,kept_autonomous
+symb,2,2h3oppan_c hpyr_c,kept_autonomous
+symb,2,3hhdd7coa_c hdd7_2_coa_c,kept_autonomous
+symb,2,5mdr1p_c 5mdru1p_c,kept_autonomous
+symb,2,gam1p_c gam6p_c,kept_autonomous
+symb,3,2ippm_c 3c2hmp_c 3c3hmp_c,kept_autonomous
+symb,3,fum_c mal__L_c male_c,kept_autonomous
+symb,4,dhf_c nadp_c nadph_c thf_c,kept_autonomous
+symb,4,gthox_c gthrd_c nadp_c nadph_c,kept_autonomous
+symb,4,aacoa_c accoa_c actp_c coa_c,kept_autonomous
+symb,4,fdxo_42_c fdxr_42_c nadp_c nadph_c,kept_autonomous
+symb,4,ch4s_c mso3_c nadp_c nadph_c,kept_autonomous
+symb,4,13ppd_c lald__L_c nadp_c nadph_c,kept_autonomous
+symb,4,fdxo_22_c fdxr_22_c nadp_c nadph_c,kept_autonomous
+symb,5,25aics_c aicar_c fum_c mal__L_c male_c,kept_autonomous
+symb,5,3hhdd7coa_c fad_c fadh2_c hdd7_2_coa_c hdd7coa_c,kept_autonomous
+symb,5,3hhdd4coa_c fad_c fadh2_c hdd4_2_coa_c hdd4coa_c,kept_autonomous
+symb,5,3hhd710coa_c fad_c fadh2_c hd710_2_coa_c hd_7_10_coa_c,kept_autonomous
+symb,5,3hptslacoa_c fad_c fadh2_c ptsla2coa_c ptslacoa_c,kept_autonomous
+symb,6,ACP_c aacoa_c acACP_c accoa_c actp_c coa_c,kept_autonomous
+symb,6,fe3pyovd_kt_p pqq_c pqq_p pqqh2_c pqqh2_p pyovd_kt_p,kept_autonomous
+symb,6,aacoa_c accoa_c actp_c adhlam_c coa_c dhlam_c,kept_autonomous
+symb,6,f6p_c g1p_c g6p_B_c g6p_c man1p_c man6p_c,kept_autonomous
+symb,8,2dhglcn_c 2dhglcn_e 2dhglcn_p glcn_c glcn_e glcn_p q8_c q8h2_c,kept_with_partner
+symb,10,2dhglcn_c 2dhglcn_e 2dhglcn_p ficytc_c focytc_c glcn_c glcn_e glcn_p q8_c q8h2_c,kept_with_partner
+symb,10,2dhglcn_c 2dhglcn_e 2dhglcn_p fad_c fadh2_c glcn_c glcn_e glcn_p q8_c q8h2_c,kept_with_partner
+symb,439,10fthf_c 13dpg_c 1pyr5c_c 23dhdp_c 23dhmb_c 23dhmp_c 24dab_c 25aics_c 25dop_c 25drapp_c 2ahbut_c 2ahhmd_c 2ahhmp_c 2amsa_c 2aobut_c 2cpr5p_c 2dda7p_c 2ddg6p_c 2dhp_c 2h3oppan_c 2mahmp_c 2mcacn_c 2me4p_c 2mecdp_c 2obut_c 2p4c2me_c 2pg_c 34dhbz_c 34dhbz_e 34dhbz_p 34hpp_c 35cgmp_c 3dhq_c 3dhsk_c 3hasp__L_c 3ig3p_c 3mob_c 3mop_c 3oxoadp_c 3oxoadp_e 3oxoadp_p 3pg_c 3php_c 3psme_c 4abz_c 4adcho_c 4ampm_c 4c2me_c 4cml_c 4fumacac_c 4hbz_c 4hbz_e 4hbz_p 4hthr_c 4izp_c 4mlacac_c 4pasp_c 4per_c 4ppan_c 4r5au_c 56dura_c 5aizc_c 5aop_c 5aprbu_c 5apru_c 5caiz_c 5fthf_c 5hiu_c 5houdic_c 5mthf_c 5odhf2a_c 5prdmbz_c 6p2dhglcn_c 6pgc_c 6pgl_c CCbuttc_c Largn_c Nforglu_c aacald_c aact_c acac_c acac_e acac_p acald_c acald_e acald_p acon_C_c acon_T_c ade_c ade_e ade_p adn_c adp_c adpglc_c adphep_DD_c adphep_LD_c adprib_c ahdt_c aicar_c air_c akg_c akg_e akg_p ala_B_c ala__D_c ala__L_c alaala_c alac__S_c alltn__R_c alltn_c alltn_e alltn_p alltt_c amp_c anth_c ap4a_c appl_c aps_c ara5p_c asn__D_c asn__L_c asp__L_c aspsa_c athr__L_c atp_c bglyg4n_c bhb_c bhb_e bhb_p biliverd_c biliverd_e biliverd_p cala_c camp_c cbasp_c cbp_c ccmuac_c cdg_c cdp_c cell4_e cell4_p cellb_p chor_c chor_e chor_p cit_c cit_e cit_p ckdo_c cmp_c co_c co_e co_p cph4_c cpmp_c cpppg3_c csn_c ctp_c cytd_c db4p_c dcamp_c dhap_c dhf_c dhmpt_c dhnpt_c dhor__S_c dhpmp_c dhpt_c dhpyr_c dmanur_e dmanur_p dmbzid_c dmlz_c dnad_c doxopa_c dxyl5p_c e4p_c eig3p_c etoh_c etoh_e etoh_p f6p_c fad_c fadh2_c fald_c fald_e fald_p fdp_c fe2_c fe3_c fe3dcit_c fgam_c fmn_c fmnh2_c for_c forglu_c fpram_c fprica_c fum_c g1p_c g3p_c g6p_B_c g6p_c gam1p_c gam6p_c gar_c gcald_c gdp_c gdpddman_c gdpdrhmn_c gdpmann_c gdpmanur_c gdptp_c glc__D_c gln__L_c glu1sa_c glu5p_c glu5sa_c glu__D_c glu__L_c glutrna_c glx_c gly_c glyald_c glyald_e glyald_p glyc3p_c glyc__R_c glyc__R_e glyc__R_p glyc_c glyc_e glyc_p glyclt_c glyclt_e glyclt_p glyg4n_c gmhep17bp_c gmhep1p_c gmhep7p_c gmp_c gsn_c gtp_c gua_c h2o2_c h2s_c hgentis_c his__L_c his__L_e his__L_p hisp_c histd_c hmbil_c hom__L_c hom__L_e hom__L_p hpyr_c hxan_c iasp_c icit_c icit_e icit_p id3acald_c idp_c ile__L_c ile__L_e ile__L_p imacp_c imp_c ind3ac_c ind3ac_e ind3ac_p indole_c indole_e indole_p ins_c itp_c kdo8p_c kdo_c lac__D_c lac__D_e lac__D_p mal__L_c male_c malm_c malt1p_c malt_c malttr_c malttre_c maltttr_c man1p_c man6p_c man_c manur_e manur_p methf_c micit_c mlthf_c mn2_c mobd_c msa_c mthgxl_c mucl_c nad_c nadh_c nadp_c nadph_c ncam_c nfmalm_c nicrnt_c nmn_c no2_c no2_e no2_p oaa_c ohpb_c orot5p_c orot_c oxa_c oxa_e oxa_p pac_c pac_e pac_p pacald_c pant__R_c paps_c pdx5p_c pep_c phe__D_c phe__D_e phe__D_p phe__L_c phe__L_e phe__L_p pheme_c pheme_e pheme_p phom_c phpyr_c phpyr_e phpyr_p phthr_c pnto__R_c ppbng_c ppgpp_c pphn_c ppi50_c ppi_c ppp9_c pppg9_c pppi_c pram_c pran_c prbamp_c prbatp_c prealg_MG_14_e prealg_MG_14_p prealg_MG_23_e prealg_MG_23_p prealg_MG_32_e prealg_MG_32_p prealg_MG_41_e prealg_MG_41_p prealginate_G_e prealginate_G_p prealginate__M_p preq0_c preq1_c prfp_c prlp_c pro__L_c prpp_c pser__L_c pydx5p_c pyr_c pyr_e pyr_p quin_c quin_e quin_p quln_c r15bp_c r1p_c r5p_c rdmbzi_c rib__D_c ribflv_c ru5p__D_c s7p_c ser__L_c ser__L_e ser__L_p skm5p_c skm_c so3_c succ_c thdp_c thf_c thmnp_c thr__L_c thr__L_e thr__L_p tmanur_e tmanur_p tre_c trnaglu_c trp__L_c trp__L_e trp__L_p trypta_c tyr__L_c tyr__L_e tyr__L_p udp_c udpg_c udpgal_c ump_c uppg3_c ura_c urate_c urcan_c urdglyc_c urea_c urea_e urea_p uri_c uri_e uri_p utp_c val__L_c val__L_e val__L_p xan_c xmp_c xtp_c xtsn_c xu5p__D_c zn2_c,undecided
+symb,605,10fthf_c 13dampp_c 13dpg_c 15dap_c 1pipdn2c_c 1pyr5c_c 23dhacoa_c 23dhdp_c 23dhmb_c 23dhmp_c 24dab_c 25aics_c 25dop_c 25drapp_c 26dap_LL_c 26dap__M_c 2ahbut_c 2ahhmd_c 2ahhmp_c 2amsa_c 2aobut_c 2cpr5p_c 2dda7p_c 2ddg6p_c 2dhp_c 2h3oppan_c 2ippm_c 2kmb_c 2maacoa_c 2mahmp_c 2mb2coa_c 2mbcoa_c 2mcacn_c 2mcit_c 2me4p_c 2mecdp_c 2mp2coa_c 2obut_c 2oxoadp_c 2oxpaccoa_c 2p4c2me_c 2pg_c 34dhbz_c 34dhbz_e 34dhbz_p 34hpp_c 35cgmp_c 3aib_c 3c2hmp_c 3c3hmp_c 3c4mop_c 3dhq_c 3dhsk_c 3hadpcoa_c 3hasp__L_c 3hbcoa__R_c 3hbcoa_c 3hibutcoa_c 3hmbcoa_c 3hmp_c 3ig3p_c 3mb2coa_c 3mgcoa_c 3mob_c 3mop_c 3oxdhscoa_c 3oxoadp_c 3oxoadp_e 3oxoadp_p 3pg_c 3php_c 3psme_c 3uib_c 4abut_c 4abutn_c 4abz_c 4adcho_c 4ampm_c 4c2me_c 4cml_c 4fumacac_c 4gudbutn_c 4hba_c 4hbald_c 4hbz_c 4hbz_e 4hbz_p 4hthr_c 4izp_c 4mlacac_c 4mop_c 4mpetz_c 4pasp_c 4per_c 4ppan_c 4ppcys_c 4r5au_c 56dthm_c 56dura_c 5aizc_c 5apentam_c 5aprbu_c 5apru_c 5aptn_c 5caiz_c 5fthf_c 5g2oxpt_c 5hiu_c 5houdic_c 5mcsn_c 5mthf_c 5odhf2a_c 5prdmbz_c 6a2ohxnt_c 6p2dhglcn_c 6pgc_c 6pgl_c CCbuttc_c L2aadp6sa_c L2aadp_c Largn_c Lpipecol_c Ncbmpts_c Nforglu_c S2hglut_c Sfglutth_c aacald_c aacoa_c aact_c acac_c acac_e acac_p acald_c acald_e acald_p accoa_c acg5p_c acg5sa_c acgam1p_c acglu_c achms_c acmet_c acon_C_c acon_T_c aconm_c acorn_c acser_c acser_e acser_p actp_c ade_c ade_e ade_p adn_c adp_c adpglc_c adphep_DD_c adphep_LD_c adprib_c agm_c ahcys_c ahdt_c aicar_c air_c akg_c akg_e akg_p ala_B_c ala__D_c ala__L_c alaala_c alac__S_c algac_MG_14_e algac_MG_14_p algac_MG_23_e algac_MG_23_p algac_MG_32_e algac_MG_32_p algac_MG_41_e algac_MG_41_p algac__M_e algac__M_p alltn__R_c alltn_c alltn_e alltn_p alltt_c amet_c amp_c anth_c ap4a_c appl_c aps_c ara5p_c arg__D_c arg__L_c argsuc_c asn__D_c asn__L_c asp__L_c aspsa_c athr__L_c atp_c b2coa_c bglyg4n_c bhb_c bhb_e bhb_p btcoa_c cala_c camp_c cbasp_c cbp_c ccmuac_c cdg_c cdp_c cell4_e cell4_p cellb_p cgly_c cgly_e cgly_p ch4s_c chor_c chor_e chor_p cit_c cit_e cit_p citr__L_c ckdo_c cmp_c coa_c cph4_c cpmp_c csn_c cspmd_c ctp_c cys__D_c cys__L_c cys__L_e cys__L_p cyst__L_c cytd_c db4p_c dcamp_c dhap_c dhf_c dhmpt_c dhnpt_c dhor__S_c dhpmp_c dhpt_c dhpyr_c dmanur_e dmanur_p dmbzid_c dmlz_c dnad_c doxopa_c dpcoa_c dxyl5p_c e4p_c eig3p_c etoh_c etoh_e etoh_p f6p_c fad_c fadh2_c fald_c fald_e fald_p fbac_kt_c fbac_kt_p fdp_c fe2_c fe3_c fe3dcit_c fe3pyovd_kt_e fe3pyovd_kt_p fgam_c fmn_c fmnh2_c for_c forglu_c fpram_c fprica_c fum_c g1p_c g3p_c g6p_B_c g6p_c gam1p_c gam6p_c gar_c gcald_c gdbtal_c gdp_c gdpddman_c gdpdrhmn_c gdpmann_c gdpmanur_c gdptp_c gg13dampp_c gg15dap_c gg4abut_c ggala_B_c ggaptn_c ggbamppal_c ggbdapal_c ggbutal_c ggptrc_c ggspmd_c glc__D_c gln__L_c glu5p_c glu5sa_c glu__D_c glu__L_c glu__L_e glu__L_p glucys_c glutar_c glutar_e glutar_p glutcoa_c glx_c gly_c glyald_c glyald_e glyald_p glyc3p_c glyc__R_c glyc__R_e glyc__R_p glyc_c glyc_e glyc_p glyclt_c glyclt_e glyclt_p glyg4n_c gmhep17bp_c gmhep1p_c gmhep7p_c gmp_c grxox_c grxrd_c gsn_c gthox_c gthrd_c gthrd_p gtp_c gua_c h2o2_c h2s_c hcys__L_c hgentis_c his__L_c his__L_e his__L_p hisp_c histd_c hmgcoa_c hmgth_c hom__L_c hom__L_e hom__L_p hpyr_c hxan_c iasp_c ibcoa_c icit_c icit_e icit_p id3acald_c idp_c ile__L_c ile__L_e ile__L_p imacp_c imp_c ind3ac_c ind3ac_e ind3ac_p indole_c indole_e indole_p ins_c itp_c ivcoa_c kdo8p_c kdo_c lac__D_c lac__D_e lac__D_p leu__L_c leu__L_e leu__L_p lgt__S_c lys__D_c lys__L_c mal__L_c malcoa_c malcoame_c male_c malm_c malt1p_c malt_c malttr_c malttre_c maltttr_c man1p_c man6p_c man_c manur_e manur_p met__D_c met__L_c methf_c metsox_R__L_c metsox_S__L_c micit_c mlthf_c mmtsa_c mn2_c mobd_c msa_c mso3_c mthgxl_c mucl_c n5horn_c nad_c nadh_c nadp_c nadph_c ncam_c nfmalm_c nicrnt_c nmn_c no2_c no2_e no2_p oaa_c ohpb_c orn_c orot5p_c orot_c oxa_c oxa_e oxa_p oxadpcoa_c oxptn_c pac_c pac_e pac_p pacald_c pan4p_c pant__R_c pap_c paps_c pdx5p_c pep_c phaccoa_c phe__D_c phe__D_e phe__D_p phe__L_c phe__L_e phe__L_p phom_c phpyr_c phpyr_e phpyr_p phthr_c pnto__R_c ppa_c ppap_c ppcoa_c ppgpp_c pphn_c ppi50_c ppi_c pppi_c pprdn_c pram_c pran_c prbamp_c prbatp_c prealg_MG_14_e prealg_MG_14_p prealg_MG_23_e prealg_MG_23_p prealg_MG_32_e prealg_MG_32_p prealg_MG_41_e prealg_MG_41_p prealgac_M1_p prealgac_M2_p prealgac_M3_p prealgac_M4_p prealginate_G_e prealginate_G_p prealginate__M_p preq0_c preq1_c prfp_c prlp_c pro__L_c prpp_c pser__L_c ptrc_c pvdiq_p pydx5p_c pyovd_kt_e pyovd_kt_p pyr_c pyr_e pyr_p quin_c quin_e quin_p quln_c r15bp_c r1p_c r5p_c rdmbzi_c rephac_c rephaccoa_c rib__D_c ribflv_c ru5p__D_c s7p_c scys__L_c ser__L_c ser__L_e ser__L_p skm5p_c skm_c sl26da_c sl2a6o_c so3_c spmd_c sucarg_c succ_c succoa_c sucglu_c sucgsa_c sucorn_c sucsal_c thdp_c thf_c thmmp_c thmnp_c thmpp_c thp2c_c thr__L_c thr__L_e thr__L_p thym_c tmanur_e tmanur_p tre_c trp__L_c trp__L_e trp__L_p trypta_c tyr__L_c tyr__L_e tyr__L_p uaccg_c uacgam_c uacmam_c uama_c uamag_c uamr_c udp_c udpg_c udpgal_c ugmd_c ugmda_c ukquivo_c ump_c uquivo_c ura_c urate_c urcan_c urdglyc_c urea_c urea_e urea_p uri_c uri_e uri_p utp_c val__L_c val__L_e val__L_p xan_c xmp_c xtp_c xtsn_c xu5p__D_c zn2_c,undecided

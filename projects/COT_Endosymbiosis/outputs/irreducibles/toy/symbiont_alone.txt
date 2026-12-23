@@ -1,0 +1,12 @@
+# case toy: symbiont alone, food Food(replenished=['glc_s', 'o2_s', 'adp_s', 'pi_s', 'nad_s', 'fe_s', 's_s'], nonreplenished=[])
+INFLOW_S_0:  => 1 glc_s; food (replenished): glc_s
+INFLOW_S_1:  => 1 o2_s; food (replenished): o2_s
+INFLOW_S_2:  => 1 adp_s; food (replenished): adp_s
+INFLOW_S_3:  => 1 pi_s; food (replenished): pi_s
+INFLOW_S_4:  => 1 nad_s; food (replenished): nad_s
+INFLOW_S_5:  => 1 fe_s; food (replenished): fe_s
+INFLOW_S_6:  => 1 s_s; food (replenished): s_s
+GLYC_S: 1 glc_s + 2 adp_s + 2 pi_s + 2 nad_s => 2 pyr_s + 2 atp_s + 2 nadh_s;
+OXID: 1 pyr_s + 1 nad_s => 1 co2_s + 1 nadh_s;
+ETC: 1 nadh_s + 1 o2_s + 3 adp_s + 3 pi_s => 1 nad_s + 3 atp_s;
+ISC: 1 fe_s + 1 s_s + 1 atp_s => 1 fescluster_s + 1 adp_s;

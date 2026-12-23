@@ -1,0 +1,25 @@
+=== case E_coli_iML1515__P_putida_iJN746__standard  (mode engulfed) ===
+host E. coli iML1515, symbiont P. putida iJN746, scenario standard
+engulfment: 71 extracellular symbiont species mapped to the host cytosol, 3 symbiont outflows turned into secretion to the host
+  mapped: 2ddglcn_e->2ddglcn_c, 4abut_e->4abut_c, 4hbz_e->4hbz_c, ac_e->ac_c, acon_C_e->acon_C_c, akg_e->akg_c, ala__L_e->ala__L_c, arg__L_e->arg__L_c, asp__L_e->asp__L_c, chol_e->chol_c, cit_e->cit_c, co2_e->co2_c, cobalt2_e->cobalt2_c, crn_e->crn_c, cys__L_e->cys__L_c, dca_e->dca_c, ddca_e->ddca_c, ethso3_e->ethso3_c, fe2_e->fe2_c, fru_e->fru_c, fum_e->fum_c, glc__D_e->glc__D_c, glcn_e->glcn_c, glu__L_e->glu__L_c, gly_e->gly_c, glyald_e->glyald_c, glyb_e->glyb_c, glyc_e->glyc_c, glyclt_e->glyclt_c, h2_e->h2_c, h2o_e->h2o_c, h_e->h_c, hco3_e->hco3_c, hdca_e->hdca_c, his__L_e->his__L_c, hxa_e->hxa_c, icit_e->icit_c, ile__L_e->ile__L_c, isetac_e->isetac_c, lac__D_e->lac__D_c, lac__L_e->lac__L_c, leu__L_e->leu__L_c, lys__L_e->lys__L_c, mal__L_e->mal__L_c, met__L_e->met__L_c, mso3_e->mso3_c, na1_e->na1_c, nac_e->nac_c, nh4_e->nh4_c, ni2_e->ni2_c, no2_e->no2_c, o2_e->o2_c, octa_e->octa_c, orn_e->orn_c, pac_e->pac_c, phe__L_e->phe__L_c, pi_e->pi_c, pro__L_e->pro__L_c, ptrc_e->ptrc_c, quin_e->quin_c, rib__D_e->rib__D_c, ser__L_e->ser__L_c, so4_e->so4_c, spmd_e->spmd_c, succ_e->succ_c, taur_e->taur_c, thr__L_e->thr__L_c, tsul_e->tsul_c, ttdca_e->ttdca_c, tyr__L_e->tyr__L_c, val__L_e->val__L_c
+  secreted: aacald_c->aacald_c, dad_5_c->dad_5_c, fald_c->fald_c
+networks: host 3379 rxn, symbiont 1410 rxn, merged 4671 rxn (interface 3)
+  [host] species=1877 reactions=3379 |E0|=81 ERCs=1599 live=1483 |F|=1016 |Irr|=469 (elementary 197) complete=True t: ercs 30.3s, search 1.4s
+  [symbiont] species=907 reactions=1410 |E0|=46 ERCs=762 live=710 |F|=928 |Irr|=250 (elementary 127) complete=True t: ercs 2.5s, search 0.4s
+  [merged] species=2713 reactions=4671 |E0|=111 ERCs=2301 live=2139 |F|=1894 |Irr|=685 (elementary 288) complete=True t: ercs 66.5s, search 2.7s
+LP: 1404 programs in 8.0 s
+E0: host 81, symbiont 46, merged 111; gained by the merger (0): 
+
+Irr(H)=469  Irr(S)=250  Irr(M)=685
+classes of Irr(M): {'host': 220, 'symbiont': 161, 'interdependent': 9, 'juxtaposed': 286, 'novel': 9}
+host irreducibles in M: {'autonomous': 220, 'absorbed': 249, 'not_in_M': 0};  symbiont irreducibles in M: {'autonomous': 161, 'absorbed': 89, 'not_in_M': 0}
+organizations among Irr(M), by class: {'host': 28, 'symbiont': 77, 'interdependent': 0, 'juxtaposed': 13, 'novel': 2}
+  novel I458 (17 sp): host-novel [] symb-novel [R492__endo] host needs [] symb needs []
+  novel I492 (24 sp): host-novel [] symb-novel [R492__endo] host needs [] symb needs []
+  novel I599 (101 sp): host-novel [] symb-novel [R492__endo] host needs [] symb needs []
+  novel I600 (102 sp): host-novel [] symb-novel [R492__endo] host needs [] symb needs []
+  novel I601 (102 sp): host-novel [] symb-novel [R492__endo] host needs [] symb needs []
+  novel I602 (102 sp): host-novel [] symb-novel [R492__endo] host needs [] symb needs []
+  novel I603 (103 sp): host-novel [] symb-novel [R492__endo] host needs [aacald_c] symb needs []
+  novel I682 (358 sp): host-novel [] symb-novel [R492__endo] host needs [] symb needs []
+  novel I683 (429 sp): host-novel [] symb-novel [R492__endo] host needs [] symb needs []

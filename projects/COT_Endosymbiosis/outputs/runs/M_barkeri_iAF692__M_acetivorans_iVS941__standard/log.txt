@@ -1,0 +1,28 @@
+=== case M_barkeri_iAF692__M_acetivorans_iVS941__standard  (mode engulfed) ===
+host M. barkeri iAF692, symbiont M. acetivorans iVS941, scenario standard
+engulfment: 71 extracellular symbiont species mapped to the host cytosol, 0 symbiont outflows turned into secretion to the host
+  mapped: 4abz_e->4abz_c, 4hphac_e->4hphac_c, ac_e->ac_c, actn__R_e->actn__R_c, ala__L_e->ala__L_c, alac__S_e->alac__S_c, btn_e->btn_c, ca2_e->ca2_c, cbi_e->cbi_c, cbl1_e->cbl1_c, cbl1hbi_e->cbl1hbi_c, cd2_e->cd2_c, ch4_e->ch4_c, ch4s_e->ch4s_c, cit_e->cit_c, cl_e->cl_c, co2_e->co2_c, co_e->co_c, cobalt2_e->cobalt2_c, cu2_e->cu2_c, cys__L_e->cys__L_c, dma_e->dma_c, dms_e->dms_c, etha_e->etha_c, fe2_e->fe2_c, fe3_e->fe3_c, fol_e->fol_c, gcald_e->gcald_c, glcn_e->glcn_c, glu__L_e->glu__L_c, gly_e->gly_c, glyald_e->glyald_c, glyb_e->glyb_c, glyc_e->glyc_c, h2_e->h2_c, h2o_e->h2o_c, h2s_e->h2s_c, h4spt_e->h4spt_c, h_e->h_c, ile__L_e->ile__L_c, ind3ac_e->ind3ac_c, k_e->k_c, leu__L_e->leu__L_c, lys__L_e->lys__L_c, meoh_e->meoh_c, mg2_e->mg2_c, mma_e->mma_c, mn2_e->mn2_c, mobd_e->mobd_c, n2_e->n2_c, na1_e->na1_c, nac_e->nac_c, nh4_e->nh4_c, ni2_e->ni2_c, pac_e->pac_c, pi_e->pi_c, pnto__R_e->pnto__R_c, pro__L_e->pro__L_c, pyr_e->pyr_c, ribflv_e->ribflv_c, s_e->s_c, so3_e->so3_c, so4_e->so4_c, thm_e->thm_c, tma_e->tma_c, tsul_e->tsul_c, unknown_cbl1deg_e->unknown_cbl1deg_c, unknown_rbfdeg_e->unknown_rbfdeg_c, urea_e->urea_c, val__L_e->val__L_c, zn2_e->zn2_c
+networks: host 911 rxn, symbiont 1091 rxn, merged 1905 rxn (interface 0)
+  [host] species=628 reactions=911 |E0|=46 ERCs=507 live=431 |F|=603 |Irr|=210 (elementary 73) complete=True t: ercs 1.9s, search 0.5s
+  [symbiont] species=786 reactions=1091 |E0|=48 ERCs=578 live=504 |F|=795 |Irr|=318 (elementary 113) complete=True t: ercs 2.7s, search 0.7s
+  [merged] species=1343 reactions=1905 |E0|=68 ERCs=1045 live=914 |F|=1394 |Irr|=499 (elementary 159) complete=True t: ercs 12.8s, search 2.0s
+LP: 1027 programs in 5.3 s
+E0: host 46, symbiont 48, merged 68; gained by the merger (0): 
+
+Irr(H)=210  Irr(S)=318  Irr(M)=499
+classes of Irr(M): {'host': 127, 'symbiont': 209, 'juxtaposed': 145, 'novel': 13, 'interdependent': 5}
+host irreducibles in M: {'autonomous': 127, 'absorbed': 83, 'not_in_M': 0};  symbiont irreducibles in M: {'autonomous': 208, 'absorbed': 110, 'not_in_M': 0}
+organizations among Irr(M), by class: {'host': 42, 'symbiont': 106, 'juxtaposed': 2, 'novel': 0, 'interdependent': 0}
+  novel I189 (7 sp): host-novel [] symb-novel [BTNt2i__endo] host needs [] symb needs [btn_c]
+  novel I217 (9 sp): host-novel [] symb-novel [PROt2__endo] host needs [] symb needs [pro__L_c]
+  novel I227 (10 sp): host-novel [] symb-novel [PROt2__endo] host needs [] symb needs [pro__L_c]
+  novel I228 (10 sp): host-novel [] symb-novel [PROt2__endo] host needs [] symb needs [pro__L_c]
+  novel I242 (11 sp): host-novel [] symb-novel [PROt2__endo] host needs [] symb needs [pro__L_c]
+  novel I243 (11 sp): host-novel [] symb-novel [PROt2__endo] host needs [] symb needs [pro__L_c]
+  novel I244 (11 sp): host-novel [] symb-novel [PROt2__endo] host needs [] symb needs [pro__L_c]
+  novel I245 (11 sp): host-novel [] symb-novel [PROt2__endo] host needs [] symb needs [pro__L_c]
+  novel I270 (12 sp): host-novel [] symb-novel [PROt2__endo] host needs [] symb needs [pro__L_c]
+  novel I271 (12 sp): host-novel [] symb-novel [PROt2__endo] host needs [] symb needs [pro__L_c]
+  novel I324 (15 sp): host-novel [] symb-novel [PROt2__endo] host needs [] symb needs [pro__L_c]
+  novel I325 (15 sp): host-novel [] symb-novel [PROt2__endo] host needs [] symb needs [pro__L_c]
+  novel I442 (28 sp): host-novel [] symb-novel [RIBFLVt2__endo] host needs [] symb needs [ribflv_c]

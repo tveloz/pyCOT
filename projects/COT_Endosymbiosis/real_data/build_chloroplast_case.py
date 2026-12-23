@@ -38,7 +38,7 @@ _repo_root = os.path.normpath(os.path.join(_here, '..', '..', '..'))
 sys.path.insert(0, os.path.join(_here, '..', 'scripts'))
 from merge_networks import merge_networks
 sys.path.insert(0, os.path.join(_repo_root, 'projects',
-                                 'COT_Fundamental_Generators_Exploration', 'scripts'))
+                                 'COT_Fundamental_Generators_Legacy', 'scripts'))
 from inflow_regime_analysis import build_scenario_txt
 
 YEAST = os.path.join(_repo_root, 'data', 'biochemical_databases', 'BiGG', 'bigg_iND750.txt')

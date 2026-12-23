@@ -1,0 +1,11 @@
+=== case mito_ecoli  (mode free) ===
+real_data/build_mitochondrial_case.py of the PNAS draft
+networks: host 137 rxn, symbiont 141 rxn, merged 280 rxn (interface 2)
+  [host] species=72 reactions=137 |E0|=13 ERCs=47 live=40 |F|=43 |Irr|=24 (elementary 14) complete=True t: ercs 0.0s, search 0.0s
+  [symbiont] species=72 reactions=141 |E0|=13 ERCs=49 live=42 |F|=47 |Irr|=28 (elementary 14) complete=True t: ercs 0.0s, search 0.0s
+  [merged] species=144 reactions=280 |E0|=26 ERCs=95 live=82 |F|=89 |Irr|=52 (elementary 26) complete=True t: ercs 0.1s, search 0.0s
+E0: host 13, symbiont 13, merged 26; gained by the merger (0): 
+
+Irr(H)=24  Irr(S)=28  Irr(M)=52
+classes of Irr(M): {'host': 21, 'symbiont': 26, 'juxtaposed': 5}
+host irreducibles in M: {'autonomous': 21, 'absorbed': 3, 'not_in_M': 0};  symbiont irreducibles in M: {'autonomous': 26, 'absorbed': 2, 'not_in_M': 0}

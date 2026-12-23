@@ -1,0 +1,76 @@
+side,n_species,species,fate
+host,2,cbasp_c dhor__S_c,kept_autonomous
+host,2,3hdcoa_c dc2coa_c,kept_autonomous
+host,2,5aizc_c 5caiz_c,kept_autonomous
+host,2,rml_c rmn_c,kept_autonomous
+host,2,3hbcoa_c b2coa_c,kept_autonomous
+host,2,3hhcoa_c hx2coa_c,kept_autonomous
+host,2,3hocoa_c oc2coa_c,kept_autonomous
+host,2,xyl__D_c xylu__D_c,kept_autonomous
+host,2,2h3oppan_c hpyr_c,kept_autonomous
+host,2,prfp_c prlp_c,kept_autonomous
+host,2,cysi__L_e cysi__L_p,kept_autonomous
+host,2,3hddcoa_c dd2coa_c,kept_autonomous
+host,2,nadphx__R_c nadphx__S_c,kept_autonomous
+host,2,ctbt_c ctbt_p,kept_autonomous
+host,2,2oxpaccoa_c rephaccoa_c,kept_autonomous
+host,2,arab__D_c rbl__D_c,kept_autonomous
+host,2,cdec3eACP_c tdec2eACP_c,kept_autonomous
+host,2,frulys_c psclys_c,kept_autonomous
+host,2,nadhx__R_c nadhx__S_c,kept_autonomous
+host,2,f_e f_p,kept_autonomous
+host,2,23dhacoa_c 3hadpcoa_c,kept_autonomous
+host,3,2ippm_c 3c2hmp_c 3c3hmp_c,kept_autonomous
+host,3,crnDcoa_c crncoa_c ctbtcoa_c,kept_autonomous
+host,4,6hmhpt_c dhmpt_c dhnpt_c gcald_c,kept_with_partner
+host,5,aacoa_c accoa_c acglc__D_c actp_c coa_c,kept_autonomous
+host,7,ACP_c aacoa_c acACP_c accoa_c acglc__D_c actp_c coa_c,kept_autonomous
+host,7,aacoa_c accoa_c acglc__D_c acmalt_c actp_c coa_c malt_c,kept_autonomous
+host,7,3ohcoa_c aacoa_c accoa_c acglc__D_c actp_c btcoa_c coa_c,kept_autonomous
+host,8,h2o2_c mql8_c mqn8_c no2_c no2_e no2_p no3_c o2s_c,kept_autonomous
+host,11,3fe4s_c 4fe4s_c fe3_c h2o2_c mql8_c mqn8_c no2_c no2_e no2_p no3_c o2s_c,kept_autonomous
+host,11,glcn_c glcn_e glcn_p h2o2_c no2_c no2_e no2_p no3_c o2s_c q8_c q8h2_c,kept_with_partner
+host,14,3fe4s_c 4fe4s_c fe3_c glcn_c glcn_e glcn_p h2o2_c no2_c no2_e no2_p no3_c o2s_c q8_c q8h2_c,kept_with_partner
+symb,2,gam1p_c gam6p_c,kept_autonomous
+symb,2,fprica_c imp_c,kept_autonomous
+symb,2,3dhq_c 3dhsk_c,kept_autonomous
+symb,2,dcmp_c dump_c,kept_autonomous
+symb,2,fdox_c fdred_c,kept_autonomous
+symb,2,5aizc_c 5caiz_c,kept_autonomous
+symb,2,10fthf_c methf_c,kept_autonomous
+symb,2,formh4spt_c menylh4spt_c,kept_autonomous
+symb,2,cit_c icit_c,kept_autonomous
+symb,2,cbasp_c dhor__S_c,kept_autonomous
+symb,2,cobya_c copre8_c,kept_autonomous
+symb,2,1pyr5c_c glu5sa_c,kept_autonomous
+symb,2,fum_c mal__L_c,kept_autonomous
+symb,3,adn_c ahcys_c hcys__L_c,kept_autonomous
+symb,3,2ippm_c 3c2hmp_c 3c3hmp_c,kept_autonomous
+symb,3,Rh2cit_c h2acon_C_c tih2cit_c,kept_autonomous
+symb,3,Rh3cit_c h3acon_C_c tih3cit_c,kept_autonomous
+symb,4,S2hglut_c akg_c nad_c nadh_c,kept_autonomous
+symb,4,8aonn_c amet_c amob_c dann_c,kept_autonomous
+symb,4,2ppoh_c acetone_c nadp_c nadph_c,kept_autonomous
+symb,4,acald_c etoh_c nadp_c nadph_c,kept_autonomous
+symb,4,dkfp_c dkmp_c nad_c nadh_c,kept_autonomous
+symb,4,dhf_c nadp_c nadph_c thf_c,kept_autonomous
+symb,4,2dr1p_c duri_c pi_c ura_c,kept_autonomous
+symb,4,fdox_c fdred_c formmfr_b_c mfr_b_c,kept_autonomous
+symb,4,aspsa_c hom__L_c nadp_c nadph_c,kept_autonomous
+symb,4,Shcit_c hacon_C_c hacon_T_c ihcit_T_c,kept_autonomous
+symb,4,2dr1p_c pi_c thym_c thymd_c,kept_autonomous
+symb,4,gthox_c gthrd_c nadp_c nadph_c,kept_autonomous
+symb,4,acmana_c uacgam_c uacmam_c udp_c,kept_autonomous
+symb,5,acg5p_c acg5sa_c nadp_c nadph_c pi_c,kept_autonomous
+symb,5,3mob_c coa_c fdox_c fdred_c ibcoa_c,kept_autonomous
+symb,5,2obut_c coa_c fdox_c fdred_c ppcoa_c,kept_autonomous
+symb,5,10fthf_c fgam_c gar_c methf_c thf_c,kept_autonomous
+symb,5,akg_c coa_c fdox_c fdred_c succoa_c,kept_autonomous
+symb,5,formh4spt_c formmfr_b_c h4spt_c menylh4spt_c mfr_b_c,kept_autonomous
+symb,5,3dhq_c 3dhsk_c nadp_c nadph_c skm_c,kept_autonomous
+symb,5,coa_c fdox_c fdred_c indaccoa_c indpyr_c,kept_autonomous
+symb,5,coa_c fdox_c fdred_c phaccoa_c phpyr_c,kept_autonomous
+symb,5,34hpp_c coa_c fdox_c fdred_c hphaccoa_c,kept_autonomous
+symb,5,fum_c mal__L_c nadp_c nadph_c oaa_c,kept_autonomous
+symb,6,10fthf_c aicar_c fprica_c imp_c methf_c thf_c,kept_autonomous
+symb,8,ch4_c ch4_e cob_c com_c hsfd_c mcom_c mphen_c mphenh2_c,kept_with_partner

@@ -55,7 +55,7 @@ from pyCOT.analysis.organizations import (
 from pyCOT.analysis.organizations.so_search import compute_elementary_sos
 
 sys.path.insert(0, os.path.join(_repo_root, 'projects',
-                                 'COT_Fundamental_Generators_Exploration', 'scripts'))
+                                 'COT_Fundamental_Generators_Legacy', 'scripts'))
 from inflow_regime_analysis import build_scenario_txt
 
 

@@ -1,0 +1,30 @@
+=== case S_cerevisiae_iMM904__G_metallireducens_iAF987__standard  (mode engulfed) ===
+host S. cerevisiae iMM904, symbiont G. metallireducens iAF987, scenario standard
+engulfment: 31 extracellular symbiont species mapped to the host cytosol, 1 symbiont outflows turned into secretion to the host
+  mapped: 2obut_e->2obut_c, 4hbz_e->4hbz_c, ac_e->ac_c, co2_e->co2_c, ddca_e->ddca_c, etoh_e->etoh_c, fe2_e->fe2_c, for_e->for_c, glyc_e->glyc_c, gua_e->gua_c, h2o_e->h2o_c, h_e->h_c, hdca_e->hdca_c, hdcea_e->hdcea_c, hxan_e->hxan_c, ile__L_e->ile__L_c, k_e->k_c, leu__L_e->leu__L_c, lys__L_e->lys__L_c, na1_e->na1_c, nh4_e->nh4_c, ocdca_e->ocdca_c, ocdcea_e->ocdcea_c, pi_e->pi_c, pyr_e->pyr_c, so3_e->so3_c, so4_e->so4_c, taur_e->taur_c, ttdca_e->ttdca_c, ttdcea_e->ttdcea_c, val__L_e->val__L_c
+  secreted: amob_c->amob_c
+networks: host 2077 rxn, symbiont 1644 rxn, merged 3603 rxn (interface 1)
+  [host] species=1226 reactions=2077 |E0|=61 ERCs=1035 live=890 |F|=1300 |Irr|=458 (elementary 162) complete=True t: ercs 13.3s, search 1.3s
+  [symbiont] species=1109 reactions=1644 |E0|=62 ERCs=977 live=850 |F|=1282 |Irr|=326 (elementary 121) complete=True t: ercs 6.5s, search 1.5s
+  [merged] species=2304 reactions=3603 |E0|=80 ERCs=2004 live=1757 |F|=3233 |Irr|=920 (elementary 285) complete=True t: ercs 59.2s, search 8.2s
+LP: 1704 programs in 12.7 s
+E0: host 61, symbiont 62, merged 80; gained by the merger (0): 
+
+Irr(H)=458  Irr(S)=326  Irr(M)=920
+classes of Irr(M): {'host': 298, 'symbiont': 288, 'interdependent': 19, 'juxtaposed': 301, 'novel': 14}
+host irreducibles in M: {'autonomous': 298, 'absorbed': 160, 'not_in_M': 0};  symbiont irreducibles in M: {'autonomous': 230, 'absorbed': 96, 'not_in_M': 0}
+organizations among Irr(M), by class: {'host': 74, 'symbiont': 101, 'interdependent': 0, 'juxtaposed': 1, 'novel': 0}
+  novel I226 (4 sp): host-novel [] symb-novel [R1598__endo] host needs [] symb needs [ttdca_c]
+  novel I227 (4 sp): host-novel [] symb-novel [R1183__endo] host needs [] symb needs [ocdca_c]
+  novel I228 (4 sp): host-novel [] symb-novel [R1184__endo] host needs [] symb needs [ocdcea_c]
+  novel I256 (5 sp): host-novel [] symb-novel [R620__endo] host needs [] symb needs [ddca_c]
+  novel I262 (5 sp): host-novel [] symb-novel [R1599__endo] host needs [] symb needs [ttdcea_c]
+  novel I263 (5 sp): host-novel [] symb-novel [R909__endo] host needs [] symb needs [hdca_c]
+  novel I264 (5 sp): host-novel [] symb-novel [R916__endo] host needs [] symb needs [hdcea_c]
+  novel I309 (6 sp): host-novel [] symb-novel [R1598__endo] host needs [] symb needs [ttdca_c]
+  novel I857 (105 sp): host-novel [] symb-novel [R1183__endo R1184__endo R1598__endo R1599__endo R620__endo R909__endo R916__endo] host needs [] symb needs [ddca_c hdca_c hdcea_c ocdca_c ocdcea_c ttdca_c ttdcea_c]
+  novel I859 (108 sp): host-novel [] symb-novel [R1183__endo R1184__endo R1598__endo R1599__endo R620__endo R909__endo R916__endo] host needs [] symb needs [ddca_c hdca_c hdcea_c ocdca_c ocdcea_c ttdca_c ttdcea_c]
+  novel I862 (110 sp): host-novel [] symb-novel [R1183__endo R1184__endo R1598__endo R1599__endo R620__endo R909__endo R916__endo] host needs [] symb needs [ddca_c hdca_c hdcea_c ocdca_c ocdcea_c ttdca_c ttdcea_c]
+  novel I863 (110 sp): host-novel [] symb-novel [R1183__endo R1184__endo R1598__endo R1599__endo R620__endo R909__endo R916__endo] host needs [] symb needs [ddca_c hdca_c hdcea_c ocdca_c ocdcea_c ttdca_c ttdcea_c]
+  novel I864 (110 sp): host-novel [] symb-novel [R1183__endo R1184__endo R1598__endo R1599__endo R620__endo R909__endo R916__endo] host needs [] symb needs [ddca_c hdca_c hdcea_c ocdca_c ocdcea_c ttdca_c ttdcea_c]
+  novel I910 (148 sp): host-novel [] symb-novel [R1183__endo R1184__endo R1598__endo R1599__endo R620__endo R909__endo R916__endo] host needs [] symb needs [ddca_c hdca_c hdcea_c ocdca_c ocdcea_c ttdca_c ttdcea_c]

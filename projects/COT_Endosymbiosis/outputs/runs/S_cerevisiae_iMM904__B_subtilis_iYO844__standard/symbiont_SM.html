@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 900px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body><div style="font-family:sans-serif;font-size:14px;padding:8px 14px;background:#f4f4f4"><b>Symbiont alone: B. subtilis iYO844</b> &mdash; SM: Hasse diagram of the irreducible semi-organizations that are organizations (LP) (bottom: E0, the closure of the food; up = larger). Hover a node for its content. Colours: blue host, orange symbiont, green juxtaposed, yellow interdependent, pink star novel; hollow = absorbed in the merger.</div>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#566573", "id": "E0", "label": "E0", "shape": "square", "size": 14, "title": "E0: closure of the food (43 species)\nac_c, ac_e, ca2_c, ca2_e, co2_c, co2_e, cobalt2_e, cu2_e, fe2_e, fe3_c, fe3_e, fru_c, glc__D_c, glc__D_e, h2o_c, h2o_e, h_c, h_e, hco3_c, k_c, k_e, meoh_e, mg2_c, mg2_e, mn2_c, mn2_e, mobd_e, na1_c, na1_e, nac_c, nac_e, nh4_c, nh4_e, ni2_e, no3_c, no3_e, o2_c, o2_e, pi_c, pi_e, ... (+3)", "x": 1200.0, "y": 0.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 39, "label": "I39", "shape": "square", "size": 10, "title": "I39  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 2mb2coa_c, 3hmbcoa_c", "x": 1365.5172413793105, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 11, "label": "I11", "shape": "square", "size": 10, "title": "I11  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: arab__L_c, rbl__L_c", "x": 41.37931034482759, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 46, "label": "I46", "shape": "square", "size": 10, "title": "I46  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: prfp_c, prlp_c", "x": 1531.034482758621, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 24, "label": "I24", "shape": "square", "size": 10, "title": "I24  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 46dh25dohxn_c, 5dh4dglcn_c", "x": 455.17241379310343, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 38, "label": "I38", "shape": "square", "size": 10, "title": "I38  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 3hhdcoa_c, hdd2coa_c", "x": 1282.7586206896551, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 31, "label": "I31", "shape": "square", "size": 10, "title": "I31  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: galur_c, tagur_c", "x": 703.448275862069, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 36, "label": "I36", "shape": "square", "size": 10, "title": "I36  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 3hddcoa_c, trans_dd2coa_c", "x": 1117.2413793103449, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 20, "label": "I20", "shape": "square", "size": 10, "title": "I20  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 1pyr5c_c, glu5sa_c", "x": 206.89655172413794, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 12, "label": "I12", "shape": "square", "size": 10, "title": "I12  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: amet_c, ametam_c", "x": 124.13793103448276, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 45, "label": "I45", "shape": "square", "size": 10, "title": "I45  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: rml_c, rmn_c", "x": 1448.2758620689656, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 33, "label": "I33", "shape": "square", "size": 10, "title": "I33  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 3hbycoa_c, b2coa_c", "x": 868.9655172413793, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 21, "label": "I21", "shape": "square", "size": 10, "title": "I21  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: glu__D_c, glu__L_c", "x": 289.65517241379314, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 22, "label": "I22", "shape": "square", "size": 10, "title": "I22  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 3dhq_c, 3dhsk_c", "x": 372.4137931034483, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 34, "label": "I34", "shape": "square", "size": 10, "title": "I34  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 3hocoa_c, oc2coa_c", "x": 951.7241379310345, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 35, "label": "I35", "shape": "square", "size": 10, "title": "I35  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 3hdcoa_c, dc2coa_c", "x": 1034.4827586206895, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 28, "label": "I28", "shape": "square", "size": 10, "title": "I28  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: fruur_c, glcur_c", "x": 620.6896551724138, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 32, "label": "I32", "shape": "square", "size": 10, "title": "I32  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 3hhcoa_c, hx2coa_c", "x": 786.2068965517241, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 25, "label": "I25", "shape": "square", "size": 10, "title": "I25  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: udpg_c, udpgal_c", "x": 537.9310344827586, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 37, "label": "I37", "shape": "square", "size": 10, "title": "I37  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 3htdcoa_c, td2coa_c", "x": 1200.0, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 48, "label": "I48", "shape": "square", "size": 10, "title": "I48  [symbiont]  2 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: xyl__D_c, xylu__D_c", "x": 1613.7931034482758, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 50, "label": "I50", "shape": "square", "size": 10, "title": "I50  [symbiont]  3 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: acser_c, scys__L_c, seln_c", "x": 1696.551724137931, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 51, "label": "I51", "shape": "square", "size": 10, "title": "I51  [symbiont]  3 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: cbp_c, citr__L_c, orn__L_c", "x": 1779.3103448275863, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 60, "label": "I60", "shape": "square", "size": 10, "title": "I60  [symbiont]  3 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: coa_c, ppap_c, ppcoa_c", "x": 2027.5862068965519, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 57, "label": "I57", "shape": "square", "size": 10, "title": "I57  [symbiont]  3 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 2ippm_c, 3c2hmp_c, 3c3hmp_c", "x": 1944.8275862068965, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 52, "label": "I52", "shape": "square", "size": 10, "title": "I52  [symbiont]  3 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: btcoa_c, butpi_c, coa_c", "x": 1862.0689655172414, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 64, "label": "I64", "shape": "square", "size": 10, "title": "I64  [symbiont]  4 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: h2s_c, nadp_c, nadph_c, so3_c", "x": 2193.1034482758623, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 63, "label": "I63", "shape": "square", "size": 10, "title": "I63  [symbiont]  4 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: acg5p_c, acg5sa_c, nadp_c, nadph_c", "x": 2110.344827586207, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 84, "label": "I84", "shape": "square", "size": 10, "title": "I84  [symbiont]  5 species beyond E0\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 3dhq_c, 3dhsk_c, nadp_c, nadph_c, skm_c", "x": 1200.0, "y": -220.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 68, "label": "I68", "shape": "square", "size": 10, "title": "I68  [symbiont]  5 species beyond E0\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 8aonn_c, amet_c, ametam_c, amob_c, dann_c", "x": 400.0, "y": -220.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 76, "label": "I76", "shape": "square", "size": 10, "title": "I76  [symbiont]  5 species beyond E0, elementary\nin the merger: autonomous; organization (LP)\nspecies beyond E0: 4pasp_c, aspsa_c, hom__L_c, nadp_c, nadph_c", "x": 2275.862068965517, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 115, "label": "I115", "shape": "square", "size": 10, "title": "I115  [symbiont]  7 species beyond E0\nin the merger: autonomous; organization (LP)\nspecies beyond E0: g15lac_c, mql7_c, mqn7_c, nad_c, nadh_c, no2_c, no2_e", "x": 2358.6206896551726, "y": -110.0}, {"borderWidth": 2, "color": {"background": "#f47230", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 139, "label": "I139", "shape": "square", "size": 10, "title": "I139  [symbiont]  9 species beyond E0\nin the merger: autonomous; organization (LP)\nspecies beyond E0: ficytcc_c, focytcc_c, g15lac_c, mql7_c, mqn7_c, nad_c, nadh_c, no2_c, no2_e", "x": 2000.0, "y": -220.0}, {"borderWidth": 2, "color": {"background": "#ffffff", "border": "#f47230"}, "font": {"color": "#5f6368", "size": 9}, "id": 237, "label": "I237", "shape": "square", "size": 10, "title": "I237  [symbiont]  351 species beyond E0\nin the merger: absorbed; organization (LP)\nspecies beyond E0: 10fthf_c, 13dpg_c, 1pyr5c_c, 23camp_c, 23ccmp_c, 23cgmp_c, 23cump_c, 23ddhb_c, 23dhb_c, 23dhba_c, 23dhdp_c, 23dhmb_c, 23dhmp_c, 25aics_c, 25dhpp_c, 2ahbut_c, 2ahhmd_c, 2ahhmp_c, 2aobut_c, 2cpr5p_c, 2dda7p_c, 2dhp_c, 2h3opp_c, 2hbut_c, 2mahmp_c, ... (+326)", "x": 1200.0, "y": -330.0}]);
+                  edges = new vis.DataSet([{"arrows": "", "from": "E0", "to": 11}, {"arrows": "", "from": "E0", "to": 12}, {"arrows": "", "from": "E0", "to": 20}, {"arrows": "", "from": "E0", "to": 21}, {"arrows": "", "from": "E0", "to": 22}, {"arrows": "", "from": "E0", "to": 24}, {"arrows": "", "from": "E0", "to": 25}, {"arrows": "", "from": "E0", "to": 28}, {"arrows": "", "from": "E0", "to": 31}, {"arrows": "", "from": "E0", "to": 32}, {"arrows": "", "from": "E0", "to": 33}, {"arrows": "", "from": "E0", "to": 34}, {"arrows": "", "from": "E0", "to": 35}, {"arrows": "", "from": "E0", "to": 36}, {"arrows": "", "from": "E0", "to": 37}, {"arrows": "", "from": "E0", "to": 38}, {"arrows": "", "from": "E0", "to": 39}, {"arrows": "", "from": "E0", "to": 45}, {"arrows": "", "from": "E0", "to": 46}, {"arrows": "", "from": "E0", "to": 48}, {"arrows": "", "from": "E0", "to": 50}, {"arrows": "", "from": "E0", "to": 51}, {"arrows": "", "from": "E0", "to": 52}, {"arrows": "", "from": "E0", "to": 57}, {"arrows": "", "from": "E0", "to": 60}, {"arrows": "", "from": "E0", "to": 63}, {"arrows": "", "from": "E0", "to": 64}, {"arrows": "", "from": "E0", "to": 76}, {"arrows": "", "from": "E0", "to": 115}, {"arrows": "", "from": 12, "to": 68}, {"arrows": "", "from": 20, "to": 237}, {"arrows": "", "from": 21, "to": 237}, {"arrows": "", "from": 22, "to": 84}, {"arrows": "", "from": 25, "to": 237}, {"arrows": "", "from": 46, "to": 237}, {"arrows": "", "from": 76, "to": 237}, {"arrows": "", "from": 84, "to": 237}, {"arrows": "", "from": 115, "to": 139}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": false}, "interaction": {"hover": true, "navigationButtons": true, "keyboard": true}, "edges": {"color": {"color": "#c0c4c8"}, "width": 0.5, "smooth": false}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

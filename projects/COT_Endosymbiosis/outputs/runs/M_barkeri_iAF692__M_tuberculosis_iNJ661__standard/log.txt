@@ -1,0 +1,56 @@
+=== case M_barkeri_iAF692__M_tuberculosis_iNJ661__standard  (mode engulfed) ===
+host M. barkeri iAF692, symbiont M. tuberculosis iNJ661, scenario standard
+engulfment: 59 extracellular symbiont species mapped to the host cytosol, 1 symbiont outflows turned into secretion to the host
+  mapped: ala_B_e->ala_B_c, ala__L_e->ala__L_c, arg__L_e->arg__L_c, asn__L_e->asn__L_c, asp__L_e->asp__L_c, atp_e->atp_c, ca2_e->ca2_c, cit_e->cit_c, cl_e->cl_c, co2_e->co2_c, co_e->co_c, coa_e->coa_c, cobalt2_e->cobalt2_c, cu2_e->cu2_c, etha_e->etha_c, fe2_e->fe2_c, fe3_e->fe3_c, fum_e->fum_c, glc__D_e->glc__D_c, glu__L_e->glu__L_c, gly_e->gly_c, glyb_e->glyb_c, glyc_e->glyc_c, gthrd_e->gthrd_c, h2_e->h2_c, h2o_e->h2o_c, h2s_e->h2s_c, h_e->h_c, his__L_e->his__L_c, ile__L_e->ile__L_c, k_e->k_c, lac__L_e->lac__L_c, leu__L_e->leu__L_c, lys__L_e->lys__L_c, mal__L_e->mal__L_c, meoh_e->meoh_c, met__L_e->met__L_c, mg2_e->mg2_c, na1_e->na1_c, nh4_e->nh4_c, no2_e->no2_c, o2_e->o2_c, orn_e->orn_c, pac_e->pac_c, phe__L_e->phe__L_c, pi_e->pi_c, ppa_e->ppa_c, pro__L_e->pro__L_c, pyr_e->pyr_c, rib__D_e->rib__D_c, ser__L_e->ser__L_c, skm_e->skm_c, so4_e->so4_c, succ_e->succ_c, thr__L_e->thr__L_c, trp__L_e->trp__L_c, tsul_e->tsul_c, tyr__L_e->tyr__L_c, val__L_e->val__L_c
+  secreted: atp_c->atp_c
+networks: host 911 rxn, symbiont 1300 rxn, merged 2105 rxn (interface 1)
+  [host] species=628 reactions=911 |E0|=46 ERCs=507 live=431 |F|=603 |Irr|=210 (elementary 73) complete=True t: ercs 1.8s, search 0.6s
+  [symbiont] species=825 reactions=1300 |E0|=39 ERCs=749 live=639 |F|=1373 |Irr|=509 (elementary 81) complete=True t: ercs 4.6s, search 2.3s
+  [merged] species=1394 reactions=2105 |E0|=64 ERCs=1224 live=1058 |F|=2018 |Irr|=669 (elementary 121) complete=True t: ercs 13.8s, search 4.1s
+LP: 1388 programs in 7.0 s
+E0: host 46, symbiont 39, merged 64; gained by the merger (0): 
+
+Irr(H)=210  Irr(S)=509  Irr(M)=669
+classes of Irr(M): {'host': 76, 'symbiont': 232, 'juxtaposed': 206, 'interdependent': 115, 'novel': 40}
+host irreducibles in M: {'autonomous': 76, 'absorbed': 134, 'not_in_M': 0};  symbiont irreducibles in M: {'autonomous': 272, 'absorbed': 237, 'not_in_M': 0}
+organizations among Irr(M), by class: {'host': 32, 'symbiont': 59, 'juxtaposed': 16, 'interdependent': 0, 'novel': 0}
+  novel I131 (5 sp): host-novel [] symb-novel [R787__endo] host needs [] symb needs [gthrd_c]
+  novel I257 (12 sp): host-novel [] symb-novel [R787__endo] host needs [] symb needs [gthrd_c]
+  novel I272 (13 sp): host-novel [] symb-novel [R787__endo] host needs [] symb needs [gthrd_c]
+  novel I360 (20 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I361 (20 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I383 (21 sp): host-novel [R644 R647] symb-novel [] host needs [no2_c] symb needs []
+  novel I384 (21 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I385 (21 sp): host-novel [R644 R647] symb-novel [] host needs [no2_c] symb needs []
+  novel I386 (21 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I401 (22 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I402 (22 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I403 (22 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I404 (22 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I405 (22 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I406 (22 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I407 (22 sp): host-novel [] symb-novel [R787__endo] host needs [] symb needs [gthrd_c]
+  novel I408 (22 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I409 (22 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I418 (23 sp): host-novel [R644 R647] symb-novel [] host needs [no2_c] symb needs []
+  novel I419 (23 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I420 (23 sp): host-novel [R644 R647] symb-novel [] host needs [no2_c] symb needs []
+  novel I421 (23 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I440 (24 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I441 (24 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I442 (24 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I443 (24 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I444 (24 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I445 (24 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I446 (24 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I447 (24 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I464 (25 sp): host-novel [] symb-novel [R787__endo] host needs [] symb needs [gthrd_c]
+  novel I473 (26 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I474 (26 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I482 (27 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I483 (27 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I502 (29 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I503 (29 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I552 (37 sp): host-novel [] symb-novel [R787__endo] host needs [] symb needs [gthrd_c]
+  novel I666 (165 sp): host-novel [] symb-novel [R970__endo] host needs [asp__L_c] symb needs [cit_c fe2_c fe3_c]
+  novel I667 (175 sp): host-novel [] symb-novel [R970__endo] host needs [asp__L_c] symb needs [cit_c fe2_c fe3_c]

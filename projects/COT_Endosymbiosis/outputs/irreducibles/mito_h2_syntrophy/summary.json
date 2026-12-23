@@ -1,0 +1,122 @@
+{
+ "case": "mito_h2_syntrophy",
+ "mode": "engulfed",
+ "E0_gain": [],
+ "host_food": {
+  "replenished": [
+   "h2o_e",
+   "h_e",
+   "nh4_e",
+   "pi_e",
+   "h2s_e",
+   "na1_e",
+   "ni2_e",
+   "cobalt2_e",
+   "fe2_e",
+   "co2_e"
+  ],
+  "nonreplenished": [
+   "h2_e",
+   "ac_e"
+  ],
+  "pool": null
+ },
+ "symb_food": {
+  "replenished": [
+   "cpd00001_e0",
+   "cpd00067_e0",
+   "cpd00013_e0",
+   "cpd00009_e0",
+   "cpd00048_e0",
+   "cpd00254_e0",
+   "cpd10516_e0",
+   "cpd00149_e0",
+   "cpd00034_e0",
+   "cpd00030_e0",
+   "cpd00058_e0",
+   "cpd00205_e0",
+   "cpd00063_e0",
+   "cpd00099_e0",
+   "cpd00971_e0",
+   "cpd00027_e0",
+   "cpd00007_e0",
+   "cpd00011_e0"
+  ],
+  "nonreplenished": [],
+  "pool": null
+ },
+ "symb_direct_food": [
+  "cpd00007_e0"
+ ],
+ "n_interface_given": 0,
+ "n_engulf_mapped": 49,
+ "n_secretion": 7,
+ "host": {
+  "E0": 19,
+  "ercs": 539,
+  "live": 452,
+  "irr": {
+   "n": 235,
+   "max": 46,
+   "median": 10
+  },
+  "F": 697,
+  "complete": true,
+  "times": {
+   "read": 0.18639490000350634,
+   "ercs": 4.074215599997842,
+   "search": 1.237332000004244
+  }
+ },
+ "symbiont": {
+  "E0": 29,
+  "ercs": 1131,
+  "live": 961,
+  "irr": {
+   "n": 592,
+   "max": 93,
+   "median": 6
+  },
+  "F": 8158,
+  "complete": true,
+  "times": {
+   "read": 0.5090501000013319,
+   "ercs": 34.17763500000001,
+   "search": 97.71479539999564
+  }
+ },
+ "merged": {
+  "E0": 23,
+  "ercs": 1644,
+  "live": 1441,
+  "irr": {
+   "n": 1652,
+   "max": 78,
+   "median": 10
+  },
+  "F": 16999,
+  "complete": true,
+  "times": {
+   "read": 0.704354900000908,
+   "ercs": 70.11343199999828,
+   "search": 362.51951479999843
+  }
+ },
+ "classes": {
+  "host": 135,
+  "symbiont": 202,
+  "juxtaposed": 920,
+  "interdependent": 211,
+  "novel": 184
+ },
+ "autonomy_host_irr": {
+  "autonomous": 135,
+  "absorbed": 100,
+  "not_in_M": 0
+ },
+ "autonomy_symb_irr": {
+  "autonomous": 157,
+  "absorbed": 435,
+  "not_in_M": 0
+ }
+}

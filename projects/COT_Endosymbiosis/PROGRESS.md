@@ -1,5 +1,29 @@
 # Progress log — COT_Endosymbiosis
 
+## 2026-12-10 REWORK on the irreducible-SO engine (read this first)
+The project now runs on the gen_v2 engine of COT_Fundamental_Generators_Exploration
+(irreducible semi-organizations, paper_irreducible_orgs/). Everything below this
+section describes the earlier version (ESO pipeline); its scripts import the
+missing COT_Fundamental_Generators_Legacy folder and no longer run.
+
+- scripts/run_endosymbiosis.py  MAIN ENTRY. Comment/uncomment (host, symbiont,
+  scenario) in RUNS; outputs/runs/<case>/ gets structures.png (three Hasse
+  diagrams), composition.png, host/symbiont/merged.html, csv, json, log.
+- scripts/endosymbiosis_irreducibles.py  pipeline (food, engulfment merger,
+  engine, classification host/symbiont/juxtaposed/interdependent/novel,
+  autonomy of partner irreducibles, E0 gain).
+- scripts/endosymbiosis_figures.py  pictures.
+- scripts/cases.py  validation cases (toy, mito_ecoli) + first genome-scale batch.
+- Models: data/ModelSEED/paracoccus_Pd1222.txt (KBase table, converter
+  real_data/convert_modelseed_table.py); data/Archaea/iVS941.txt
+  (M. acetivorans, converter real_data/convert_methanosarcina_tables.py, 7
+  source typos fixed); hosts iAF692, iRC1080, symbiont iJN678 from BiGG.
+  Missing: S. solfataricus iTU515 (user asking the authors).
+- Food: replenished (inflow) / non-replenished (initial only). Classical COT
+  reading by default; restricting to clos(F) alone empties the lattice of a GEM.
+- Food scenarios are PROVISIONAL, to be replaced by Daniela's.
+
+
 Read this first if resuming after a context reset. See `THEORY.md` for the
 conceptual framework this implements.
 
@@ -369,3 +393,89 @@ classic fusion).
   PYTHONUNBUFFERED=1 python -u ...` — box has had silent-buffering issues.
 - iJN678 (Synechocystis) and iND750 (S. cerevisiae) BiGG files already
   verified working in `data/biochemical_databases/BiGG/`.
+
+## 2026-12-19 -- SSM vs SM structures and the similarity sweep (complementarity index)
+- LP: endosymbiosis_irreducibles now uses irreducibles.SelfMaintenanceLP (matrix built
+  once); agrees with check_self_maintenance on 75/75 sampled irreducibles; a whole pair
+  takes 1-3 s of LP (was ~1 h for iVS941+Pd1222 with --lp).
+- `--lp` tests every irreducible of host, symbiont and merger -> structures_SSM.png and
+  structures_SM.png (SM = irreducible SOs that are organizations; covers within the
+  family), {host,symbiont,merged}_{SSM,SM}.html, composition.png (SSM and SM counts,
+  cumulative sizes). New row field novel_metabolic (a novel reaction with all species in
+  one compartment).
+- run_endosymbiosis.py: ORGANISMS registry (any organism host or symbiont), STANDARD
+  medium, `--set cases|sweep|all`, `--worker k/n`, `--skip-done`; similarity (Jaccard of
+  metabolites, all and live) in summary.json. complementarity_index.py ->
+  outputs/runs/complementarity_index.{csv,png}.
+- Sweep (47 runs, all complete): hosts iMM904 and iAF692 x 16 symbionts, iML1515 x 13
+  graded relatives (the first two hosts leave a similarity gap 0.4-0.7), + the 2 RUNS cases.
+- Findings: SM emergence is rare (0-5 novel/interdependent organizations per merger,
+  shares <= 0.066). It is 0 for identical/near-identical pairs (J >= 0.89, except
+  iMM904+iND750: inositol uptake), present in most of the E. coli mid-range relatives
+  (J 0.48-0.75: Klebsiella, Salmonella x2, P. putida iJN1463; not Yersinia), and sporadic at
+  low similarity (B. subtilis with all three hosts, yeast in E. coli). SSM complementarity
+  INCREASES with similarity (E. coli + itself 0.25): at SSM level "depends on the partner"
+  also counts redundancy (the copy makes what the host makes); the LP removes it.
+  Most SSM novelty is transport (symbiont transporters meeting host cytosol); metabolic
+  novelty never survives the LP except 1 reaction (iMM904 + iYO844).
+- Largest single emergent organization: iMM904 + iYO844 I667 (446 sp), two-way
+  cross-feeding (host takes chorismate, CMP, GMP, phosphoserine; symbiont takes
+  nucleobases, hexose-P, glyoxylate, inositol, malate, serine).
+- Open: SM family = Irr intersect Org misses organizations that are joins of non-org
+  irreducibles. Largest organization (ecoli_lib.maximal_organizations largest_only) on
+  iMM904+iRC1080: 318 s, node cap 5000 hit (lower bound 379 sp) -> not yet used.
+  Similarity is partly annotation depth (iJR904 vs iML1515: 0.50).
+
+## 2026-12-19 -- Gains, losses and the environment screen (47 runs, LP)
+
+Scripts: `scripts/gain_loss_env.py` (fates + supply screen), called from
+`run_endosymbiosis.py` under `--lp`; summaries in `complementarity_index.py`
+(`gain_loss.png`, `environment_summary.csv`). Per run: `partner_fates.csv`,
+`env_screen.csv`, `env_species.csv`.
+
+**Fates of the partners' irreducible organizations** (totals over 47 runs).
+Host: 2470 organizations; 2159 kept autonomously, 172 kept only with the
+symbiont, 16 rescued, 55 lost, 68 undecided (node cap 300). Symbiont: 2651;
+2447 autonomous, 39 with partner, 101 rescued (81 of them Pd1222 in
+iVS941), 18 lost, 46 undecided.
+
+1. Host losses are small pools the symbiont can take up: L-rhamnose/rhamnulose,
+   xylose, fructoselysine, acetyl-maltose (E. coli host); biotin, galactose
+   with inositol or mannose, phytate (yeast host); deoxyuridine, thymidine,
+   glutathione (M. barkeri host); Mn2+ (iVS941 + Synechocystis). The
+   symbiont's import is an irreversible drain on a pool the host can only
+   interconvert. The biotin loss in yeast occurs exactly with the symbionts
+   that have `btn_e` (iMM904, iND750, iML1515, iHN637, iAF692). For the others,
+   having the transporter is necessary but not sufficient (E. coli has gal_e
+   and causes no galactose loss).
+2. Host loss increases with similarity in the E. coli series (0 for J<0.5,
+   3 for J 0.58-0.74, 2-4 for J>=0.84; yeast loses 3 with iND750 and with
+   itself): close relatives share the uptake systems, so a partner is a
+   competitor for the host's internal pools.
+3. Symbiont losses are respiratory/redox organizations (nitrate/nitrite,
+   menaquinone, ubiquinone, Fe-S, superoxide, H2O2) of E. coli, Mtb,
+   G. metallireducens, B. subtilis inside yeast or M. barkeri: the
+   anaerobic-respiration modules that the host cytosol cannot balance.
+   Read as relaxed selection, they are gene-loss predictions.
+
+**Environment screen** (supply LP, environment-compatible = `_e` in some
+free-living BiGG model). Hybrid (novel/interdependent) non-SM irreducibles:
+6292 cytosol-reading conversions to SM; 2137 keep the dependence, 1903
+replace the partner. External reading (through host `_e`): 219 keep, 454
+replace; most deficits are not importable by the host.
+
+4. By raw count the cytosol supply is dominated by carrier pools (AMP, NAD,
+   DHAP, FMN, adenosine, riboflavin, G1P); these are equally needed in the
+   partners alone (solo controls), so they are not specific.
+5. Enrichment against solo controls (share in keeps-conversions / share in
+   solo conversions, >=4 runs) singles out iron: Fe3+, enterobactin and
+   Fe-enterobactin, ferrioxamine, ferrichrome, aerobactin, Fe-hydroxamate
+   (enrichment 8-325, almost absent in solo). Also D-xylonate (47), adenosyl-
+   cobalamin (14), urate, R-glycerate.
+6. External reading: pyruvate, succinate, fumarate, aspartate, glutamate,
+   threonine, asparagine, ferric dicitrate (enriched 3-11). Pyruvate and
+   glutamate match Sorensen 2015's FBA preferences (cooperative symbiont:
+   arginine + pyruvate; selfish: glutamate).
+
+Open: validate the top environments by rerunning with the augmented medium;
+resolve the 114 undecided fates (raise NODE_CAP).

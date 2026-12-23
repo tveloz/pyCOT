@@ -1,0 +1,41 @@
+=== case M_barkeri_iAF692__P_denitrificans_Pd1222__standard  (mode engulfed) ===
+host M. barkeri iAF692, symbiont P. denitrificans Pd1222, scenario standard
+engulfment: 49 extracellular symbiont species mapped to the host cytosol, 7 symbiont outflows turned into secretion to the host
+  mapped: cpd00001_e0->h2o_c, cpd00007_e0->o2_c, cpd00009_e0->pi_c, cpd00011_e0->co2_c, cpd00012_e0->ppi_c, cpd00013_e0->nh4_c, cpd00023_e0->glu__L_c, cpd00024_e0->akg_c, cpd00027_e0->glc__D_c, cpd00030_e0->mn2_c, cpd00034_e0->zn2_c, cpd00035_e0->ala__L_c, cpd00036_e0->succ_c, cpd00039_e0->lys__L_c, cpd00041_e0->asp__L_c, cpd00048_e0->so4_c, cpd00053_e0->gln__L_c, cpd00058_e0->cu2_c, cpd00063_e0->ca2_c, cpd00064_e0->orn_c, cpd00067_e0->h_c, cpd00073_e0->urea_c, cpd00082_e0->fru_c, cpd00092_e0->ura_c, cpd00099_e0->cl_c, cpd00100_e0->glyc_c, cpd00104_e0->btn_c, cpd00106_e0->fum_c, cpd00107_e0->leu__L_c, cpd00119_e0->his__L_c, cpd00130_e0->mal__L_c, cpd00137_e0->cit_c, cpd00149_e0->cobalt2_c, cpd00159_e0->lac__L_c, cpd00205_e0->k_c, cpd00226_e0->hxan_c, cpd00254_e0->mg2_c, cpd00268_e0->tsul_c, cpd00307_e0->csn_c, cpd00309_e0->xan_c, cpd00393_e0->fol_c, cpd00528_e0->n2_c, cpd00635_e0->cbl1_c, cpd00644_e0->pnto__R_c, cpd00793_e0->thmmp_c, cpd00971_e0->na1_c, cpd01012_e0->cd2_c, cpd10516_e0->fe3_c, cpd11640_e0->h2_c
+  secreted: cpd00029_c0->ac_c, cpd00047_c0->for_c, cpd00067_c0->h_c, cpd00116_c0->meoh_c, cpd00139_c0->glyclt_c, cpd00220_c0->ribflv_c, cpd02701_c0->amob_c
+networks: host 911 rxn, symbiont 2095 rxn, merged 2905 rxn (interface 7)
+  [host] species=628 reactions=911 |E0|=46 ERCs=507 live=431 |F|=603 |Irr|=210 (elementary 73) complete=True t: ercs 2.0s, search 0.5s
+  [symbiont] species=1455 reactions=2095 |E0|=32 ERCs=1128 live=961 |F|=8122 |Irr|=584 (elementary 281) complete=True t: ercs 14.8s, search 39.1s
+  [merged] species=2006 reactions=2905 |E0|=55 ERCs=1582 live=1397 |F|=12538 |Irr|=881 (elementary 380) complete=True t: ercs 34.9s, search 106.3s
+LP: 1675 programs in 9.0 s
+E0: host 46, symbiont 32, merged 55; gained by the merger (0): 
+
+Irr(H)=210  Irr(S)=584  Irr(M)=881
+classes of Irr(M): {'host': 119, 'symbiont': 511, 'novel': 25, 'juxtaposed': 97, 'interdependent': 129}
+host irreducibles in M: {'autonomous': 119, 'absorbed': 91, 'not_in_M': 0};  symbiont irreducibles in M: {'autonomous': 445, 'absorbed': 139, 'not_in_M': 0}
+organizations among Irr(M), by class: {'host': 40, 'symbiont': 212, 'novel': 0, 'juxtaposed': 2, 'interdependent': 0}
+  novel I93 (3 sp): host-novel [] symb-novel [rxn05496_c0__endo] host needs [] symb needs [ala__L_c]
+  novel I104 (3 sp): host-novel [] symb-novel [rxn05255_c0__endo] host needs [] symb needs [fol_c]
+  novel I173 (4 sp): host-novel [] symb-novel [rxn10180_c0__endo] host needs [] symb needs [pnto__R_c]
+  novel I395 (6 sp): host-novel [] symb-novel [rxn05496_c0__endo] host needs [] symb needs [ala__L_c]
+  novel I473 (7 sp): host-novel [] symb-novel [rxn05197_c0__endo] host needs [] symb needs [ura_c]
+  novel I537 (8 sp): host-novel [] symb-novel [rxn05561_c0__endo] host needs [] symb needs [fum_c]
+  novel I594 (11 sp): host-novel [] symb-novel [rxn05654_c0__endo] host needs [] symb needs [succ_c]
+  novel I603 (11 sp): host-novel [] symb-novel [rxn05561_c0__endo] host needs [] symb needs [fum_c]
+  novel I644 (14 sp): host-novel [] symb-novel [rxn05496_c0__endo] host needs [] symb needs [ala__L_c]
+  novel I735 (18 sp): host-novel [] symb-novel [rxn05654_c0__endo] host needs [] symb needs [succ_c]
+  novel I740 (18 sp): host-novel [] symb-novel [rxn05561_c0__endo] host needs [] symb needs [fum_c]
+  novel I745 (19 sp): host-novel [] symb-novel [rxn05654_c0__endo] host needs [] symb needs [succ_c]
+  novel I753 (19 sp): host-novel [] symb-novel [rxn05561_c0__endo] host needs [] symb needs [fum_c]
+  novel I789 (24 sp): host-novel [] symb-novel [rxn05197_c0__endo] host needs [] symb needs [ura_c]
+  novel I802 (27 sp): host-novel [] symb-novel [rxn05561_c0__endo] host needs [for_c] symb needs [fum_c]
+  novel I805 (29 sp): host-novel [] symb-novel [rxn05654_c0__endo] host needs [] symb needs [succ_c]
+  novel I806 (29 sp): host-novel [] symb-novel [rxn05561_c0__endo] host needs [] symb needs [fum_c]
+  novel I815 (32 sp): host-novel [] symb-novel [rxn05561_c0__endo] host needs [] symb needs [fe3_c fum_c]
+  novel I817 (33 sp): host-novel [] symb-novel [rxn05654_c0__endo] host needs [] symb needs [succ_c]
+  novel I818 (33 sp): host-novel [] symb-novel [rxn05561_c0__endo] host needs [] symb needs [fe3_c fum_c]
+  novel I828 (37 sp): host-novel [] symb-novel [rxn05654_c0__endo] host needs [] symb needs [fe3_c succ_c]
+  novel I834 (39 sp): host-novel [] symb-novel [rxn05654_c0__endo] host needs [] symb needs [fe3_c succ_c]
+  novel I841 (40 sp): host-novel [] symb-novel [rxn05496_c0__endo] host needs [] symb needs [ala__L_c]
+  novel I871 (62 sp): host-novel [] symb-novel [rxn05496_c0__endo rxn05561_c0__endo rxn05654_c0__endo] host needs [for_c] symb needs [ala__L_c fum_c succ_c]
+  novel I879 (70 sp): host-novel [] symb-novel [rxn29769_c0__endo] host needs [ppi_c] symb needs [glyc_c]

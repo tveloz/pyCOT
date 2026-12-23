@@ -1,0 +1,101 @@
+{
+ "case": "mito_ecoli",
+ "mode": "free",
+ "E0_gain": [],
+ "host_food": {
+  "replenished": [
+   "co2_e",
+   "glc__D_e",
+   "h2o_e",
+   "h_e",
+   "nh4_e",
+   "o2_e",
+   "pi_e"
+  ],
+  "nonreplenished": [],
+  "pool": null
+ },
+ "symb_food": {
+  "replenished": [
+   "co2_e",
+   "glc__D_e",
+   "h2o_e",
+   "h_e",
+   "nh4_e",
+   "o2_e",
+   "pi_e"
+  ],
+  "nonreplenished": [],
+  "pool": null
+ },
+ "symb_direct_food": [],
+ "n_interface_given": 2,
+ "n_engulf_mapped": 0,
+ "n_secretion": 0,
+ "host": {
+  "E0": 13,
+  "ercs": 47,
+  "live": 40,
+  "irr": {
+   "n": 24,
+   "max": 14,
+   "median": 3
+  },
+  "F": 43,
+  "complete": true,
+  "times": {
+   "read": 0.022449399999459274,
+   "ercs": 0.02685650000057649,
+   "search": 0.005856800002220552
+  }
+ },
+ "symbiont": {
+  "E0": 13,
+  "ercs": 49,
+  "live": 42,
+  "irr": {
+   "n": 28,
+   "max": 15,
+   "median": 6
+  },
+  "F": 47,
+  "complete": true,
+  "times": {
+   "read": 0.019883900000422727,
+   "ercs": 0.01633150000270689,
+   "search": 0.005151399993337691
+  }
+ },
+ "merged": {
+  "E0": 26,
+  "ercs": 95,
+  "live": 82,
+  "irr": {
+   "n": 52,
+   "max": 15,
+   "median": 4
+  },
+  "F": 89,
+  "complete": true,
+  "times": {
+   "read": 0.030078499999945052,
+   "ercs": 0.07412930000282358,
+   "search": 0.013424700002360623
+  }
+ },
+ "classes": {
+  "host": 21,
+  "symbiont": 26,
+  "juxtaposed": 5
+ },
+ "autonomy_host_irr": {
+  "autonomous": 21,
+  "absorbed": 3,
+  "not_in_M": 0
+ },
+ "autonomy_symb_irr": {
+  "autonomous": 26,
+  "absorbed": 2,
+  "not_in_M": 0
+ }
+}

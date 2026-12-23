@@ -1,0 +1,36 @@
+=== case M_barkeri_iAF692__P_putida_iJN746__standard  (mode engulfed) ===
+host M. barkeri iAF692, symbiont P. putida iJN746, scenario standard
+engulfment: 53 extracellular symbiont species mapped to the host cytosol, 1 symbiont outflows turned into secretion to the host
+  mapped: 4abut_e->4abut_c, ac_e->ac_c, akg_e->akg_c, ala__L_e->ala__L_c, arg__L_e->arg__L_c, asp__L_e->asp__L_c, cit_e->cit_c, co2_e->co2_c, cobalt2_e->cobalt2_c, cys__L_e->cys__L_c, fe2_e->fe2_c, fru_e->fru_c, fum_e->fum_c, glc__D_e->glc__D_c, glcn_e->glcn_c, glu__L_e->glu__L_c, gly_e->gly_c, glyald_e->glyald_c, glyb_e->glyb_c, glyc_e->glyc_c, glyclt_e->glyclt_c, h2_e->h2_c, h2o_e->h2o_c, h_e->h_c, hco3_e->hco3_c, his__L_e->his__L_c, icit_e->icit_c, ile__L_e->ile__L_c, lac__L_e->lac__L_c, leu__L_e->leu__L_c, lys__L_e->lys__L_c, mal__L_e->mal__L_c, met__L_e->met__L_c, na1_e->na1_c, nac_e->nac_c, nh4_e->nh4_c, ni2_e->ni2_c, no2_e->no2_c, o2_e->o2_c, orn_e->orn_c, pac_e->pac_c, phe__L_e->phe__L_c, pi_e->pi_c, pro__L_e->pro__L_c, ptrc_e->ptrc_c, rib__D_e->rib__D_c, ser__L_e->ser__L_c, so4_e->so4_c, succ_e->succ_c, thr__L_e->thr__L_c, tsul_e->tsul_c, tyr__L_e->tyr__L_c, val__L_e->val__L_c
+  secreted: fald_c->fald_c
+networks: host 911 rxn, symbiont 1410 rxn, merged 2201 rxn (interface 1)
+  [host] species=628 reactions=911 |E0|=46 ERCs=507 live=431 |F|=603 |Irr|=210 (elementary 73) complete=True t: ercs 1.9s, search 0.5s
+  [symbiont] species=907 reactions=1410 |E0|=46 ERCs=762 live=710 |F|=928 |Irr|=250 (elementary 127) complete=True t: ercs 5.6s, search 0.7s
+  [merged] species=1481 reactions=2201 |E0|=73 ERCs=1231 live=1113 |F|=1629 |Irr|=500 (elementary 168) complete=True t: ercs 15.2s, search 2.1s
+LP: 960 programs in 5.4 s
+E0: host 46, symbiont 46, merged 73; gained by the merger (0): 
+
+Irr(H)=210  Irr(S)=250  Irr(M)=500
+classes of Irr(M): {'host': 76, 'symbiont': 261, 'novel': 20, 'juxtaposed': 132, 'interdependent': 11}
+host irreducibles in M: {'autonomous': 76, 'absorbed': 134, 'not_in_M': 0};  symbiont irreducibles in M: {'autonomous': 214, 'absorbed': 36, 'not_in_M': 0}
+organizations among Irr(M), by class: {'host': 37, 'symbiont': 98, 'novel': 0, 'juxtaposed': 6, 'interdependent': 0}
+  novel I64 (2 sp): host-novel [R860] symb-novel [] host needs [tsul_c] symb needs []
+  novel I258 (8 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I275 (9 sp): host-novel [R644 R647] symb-novel [] host needs [no2_c] symb needs []
+  novel I276 (9 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I292 (10 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I293 (10 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I294 (10 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I314 (11 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I355 (14 sp): host-novel [R162 R644] symb-novel [] host needs [fald_c no2_c] symb needs []
+  novel I369 (16 sp): host-novel [R644] symb-novel [] host needs [no2_c] symb needs []
+  novel I370 (16 sp): host-novel [R162 R644] symb-novel [] host needs [fald_c no2_c] symb needs []
+  novel I380 (18 sp): host-novel [R162] symb-novel [] host needs [fald_c] symb needs []
+  novel I382 (18 sp): host-novel [R162] symb-novel [] host needs [fald_c] symb needs []
+  novel I401 (20 sp): host-novel [R644] symb-novel [] host needs [no2_c ser__L_c] symb needs []
+  novel I419 (22 sp): host-novel [R644 R647] symb-novel [] host needs [no2_c ser__L_c] symb needs []
+  novel I437 (24 sp): host-novel [R644] symb-novel [] host needs [no2_c ser__L_c] symb needs []
+  novel I474 (43 sp): host-novel [R162 R644] symb-novel [] host needs [fald_c no2_c] symb needs []
+  novel I477 (45 sp): host-novel [R162] symb-novel [] host needs [fald_c] symb needs []
+  novel I483 (49 sp): host-novel [R162] symb-novel [] host needs [fald_c] symb needs []
+  novel I488 (51 sp): host-novel [R162] symb-novel [] host needs [fald_c] symb needs []

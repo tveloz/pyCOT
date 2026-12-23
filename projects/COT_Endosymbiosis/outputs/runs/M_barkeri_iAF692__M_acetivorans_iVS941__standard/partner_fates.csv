@@ -1,0 +1,149 @@
+side,n_species,species,fate
+host,2,gam1p_c gam6p_c,kept_autonomous
+host,2,fprica_c imp_c,kept_autonomous
+host,2,3dhq_c 3dhsk_c,kept_autonomous
+host,2,dcmp_c dump_c,kept_autonomous
+host,2,fdox_c fdred_c,kept_autonomous
+host,2,5aizc_c 5caiz_c,kept_autonomous
+host,2,10fthf_c methf_c,kept_autonomous
+host,2,formh4spt_c menylh4spt_c,kept_autonomous
+host,2,cit_c icit_c,kept_autonomous
+host,2,cbasp_c dhor__S_c,kept_autonomous
+host,2,cobya_c copre8_c,kept_autonomous
+host,2,1pyr5c_c glu5sa_c,kept_autonomous
+host,2,fum_c mal__L_c,kept_autonomous
+host,3,adn_c ahcys_c hcys__L_c,kept_autonomous
+host,3,2ippm_c 3c2hmp_c 3c3hmp_c,kept_autonomous
+host,3,Rh2cit_c h2acon_C_c tih2cit_c,kept_autonomous
+host,3,Rh3cit_c h3acon_C_c tih3cit_c,kept_autonomous
+host,4,S2hglut_c akg_c nad_c nadh_c,kept_autonomous
+host,4,8aonn_c amet_c amob_c dann_c,kept_autonomous
+host,4,2ppoh_c acetone_c nadp_c nadph_c,kept_autonomous
+host,4,acald_c etoh_c nadp_c nadph_c,kept_autonomous
+host,4,dkfp_c dkmp_c nad_c nadh_c,kept_autonomous
+host,4,dhf_c nadp_c nadph_c thf_c,kept_autonomous
+host,4,2dr1p_c duri_c pi_c ura_c,kept_autonomous
+host,4,fdox_c fdred_c formmfr_b_c mfr_b_c,kept_autonomous
+host,4,aspsa_c hom__L_c nadp_c nadph_c,kept_autonomous
+host,4,Shcit_c hacon_C_c hacon_T_c ihcit_T_c,kept_autonomous
+host,4,2dr1p_c pi_c thym_c thymd_c,kept_autonomous
+host,4,gthox_c gthrd_c nadp_c nadph_c,kept_autonomous
+host,4,acmana_c uacgam_c uacmam_c udp_c,kept_autonomous
+host,5,acg5p_c acg5sa_c nadp_c nadph_c pi_c,kept_autonomous
+host,5,3mob_c coa_c fdox_c fdred_c ibcoa_c,kept_autonomous
+host,5,2obut_c coa_c fdox_c fdred_c ppcoa_c,kept_autonomous
+host,5,10fthf_c fgam_c gar_c methf_c thf_c,kept_autonomous
+host,5,akg_c coa_c fdox_c fdred_c succoa_c,kept_autonomous
+host,5,formh4spt_c formmfr_b_c h4spt_c menylh4spt_c mfr_b_c,kept_autonomous
+host,5,3dhq_c 3dhsk_c nadp_c nadph_c skm_c,kept_autonomous
+host,5,coa_c fdox_c fdred_c indaccoa_c indpyr_c,kept_autonomous
+host,5,coa_c fdox_c fdred_c phaccoa_c phpyr_c,kept_autonomous
+host,5,34hpp_c coa_c fdox_c fdred_c hphaccoa_c,kept_autonomous
+host,5,fum_c mal__L_c nadp_c nadph_c oaa_c,kept_autonomous
+host,6,10fthf_c aicar_c fprica_c imp_c methf_c thf_c,kept_autonomous
+host,8,ch4_c ch4_e cob_c com_c hsfd_c mcom_c mphen_c mphenh2_c,kept_with_partner
+symb,2,cit_c icit_c,kept_autonomous
+symb,2,amp_c camp_c,kept_autonomous
+symb,2,cbasp_c dhor__S_c,kept_autonomous
+symb,2,C03633_c C03798_c,kept_autonomous
+symb,2,fum_c mal__L_c,kept_autonomous
+symb,2,gam1p_c gam6p_c,kept_autonomous
+symb,2,C01137_c amet_c,kept_autonomous
+symb,2,formh4spt_c menylh4spt_c,kept_autonomous
+symb,2,C02655_c glc__D_c,kept_autonomous
+symb,2,10fthf_c methf_c,kept_autonomous
+symb,2,C00722_c C15588_c,kept_autonomous
+symb,2,5aizc_c 5caiz_c,kept_autonomous
+symb,2,fprica_c imp_c,kept_autonomous
+symb,2,dcmp_c dump_c,kept_autonomous
+symb,2,h2o2_c o2_c,kept_autonomous
+symb,2,C00632_c C16235_c,kept_autonomous
+symb,2,C00614_c C04310_c,kept_autonomous
+symb,2,C00890_c pi_c,kept_autonomous
+symb,2,cobya_c copre8_c,kept_autonomous
+symb,2,1pyr5c_c glu5sa_c,kept_autonomous
+symb,2,C03103_c C08249_c,kept_autonomous
+symb,2,C00312_c C01508_c,kept_autonomous
+symb,2,C01278_c C03586_c,kept_autonomous
+symb,2,C01866_c C03806_c,kept_autonomous
+symb,2,C02222_c C04431_c,kept_autonomous
+symb,2,C02226_c C02612_c,kept_autonomous
+symb,2,C03063_c C04052_c,kept_autonomous
+symb,2,C03106_c C04018_c,kept_autonomous
+symb,3,adn_c ahcys_c hcys__L_c,kept_autonomous
+symb,3,ala_B_c carn_c his__L_c,kept_autonomous
+symb,3,C00066_c C00454_c pi_c,kept_autonomous
+symb,3,h2o2_c mn2_c o2_c,kept_autonomous
+symb,3,C04652_c C04824_c ump_c,kept_autonomous
+symb,3,2ippm_c 3c2hmp_c 3c3hmp_c,kept_autonomous
+symb,3,C00032_c C00524_c C02248_c,kept_autonomous
+symb,3,Rh2cit_c h2acon_C_c tih2cit_c,kept_autonomous
+symb,3,Rh3cit_c h3acon_C_c tih3cit_c,kept_autonomous
+symb,3,C00066_c C03523_c C03880_c,kept_autonomous
+symb,3,C00017_c C00562_c pi_c,kept_autonomous
+symb,3,C01253_c C01882_c C03315_c,kept_autonomous
+symb,3,C00245_c C00695_c C05122_c,kept_autonomous
+symb,3,3dhq_c 3dhsk_c C00230_c,kept_autonomous
+symb,4,2ppoh_c acetone_c nadp_c nadph_c,kept_autonomous
+symb,4,fdox_c fdred_c formmfr_b_c mfr_b_c,kept_autonomous
+symb,4,acald_c etoh_c nadp_c nadph_c,kept_autonomous
+symb,4,aspsa_c hom__L_c nadp_c nadph_c,kept_autonomous
+symb,4,2dr1p_c duri_c pi_c ura_c,kept_autonomous
+symb,4,Shcit_c hacon_C_c hacon_T_c ihcit_T_c,kept_autonomous
+symb,4,C00071_c C00174_c fdox_c fdred_c,kept_autonomous
+symb,4,C00297_c C01118_c hcys__L_c succ_c,kept_autonomous
+symb,4,C02743_c C03800_c C04250_c C11475_c,kept_autonomous
+symb,4,gthox_c gthrd_c nadp_c nadph_c,kept_autonomous
+symb,4,C05309_c C15602_c nadp_c nadph_c,kept_autonomous
+symb,4,dhf_c nadp_c nadph_c thf_c,kept_autonomous
+symb,4,C00621_c C03021_c C04213_c C11572_c,kept_autonomous
+symb,4,amp_c camp_c nad_c nmn_c,kept_autonomous
+symb,4,C01079_c h2o2_c o2_c ppp9_c,kept_autonomous
+symb,4,C00125_c C00126_c h2o2_c o2_c,kept_autonomous
+symb,4,C06697_c C07292_c C07293_c C11215_c,kept_autonomous
+symb,4,2dr1p_c pi_c thym_c thymd_c,kept_autonomous
+symb,4,C00028_c C00030_c formmfr_b_c mfr_b_c,kept_autonomous
+symb,4,C00315_c C00986_c C07281_c C07282_c,kept_autonomous
+symb,4,C01335_c C01336_c C15496_c C15498_c,kept_autonomous
+symb,4,C01318_c C01322_c C02320_c gthrd_c,kept_autonomous
+symb,4,C00431_c C00725_c C00763_c C02147_c,kept_autonomous
+symb,4,C00685_c C01271_c nadp_c nadph_c,kept_autonomous
+symb,5,acg5p_c acg5sa_c nadp_c nadph_c pi_c,kept_autonomous
+symb,5,formh4spt_c formmfr_b_c h4spt_c menylh4spt_c mfr_b_c,kept_autonomous
+symb,5,2obut_c coa_c fdox_c fdred_c ppcoa_c,kept_autonomous
+symb,5,coa_c fdox_c fdred_c indaccoa_c indpyr_c,kept_autonomous
+symb,5,coa_c fdox_c fdred_c phaccoa_c phpyr_c,kept_autonomous
+symb,5,akg_c coa_c fdox_c fdred_c succoa_c,kept_autonomous
+symb,5,fum_c mal__L_c nadp_c nadph_c oaa_c,kept_autonomous
+symb,5,3mob_c coa_c fdox_c fdred_c ibcoa_c,kept_autonomous
+symb,5,8aonn_c C01137_c amet_c amob_c dann_c,kept_autonomous
+symb,5,C00698_c C01334_c C01371_c h2o2_c o2_c,kept_autonomous
+symb,5,34hpp_c coa_c fdox_c fdred_c hphaccoa_c,kept_autonomous
+symb,5,10fthf_c fgam_c gar_c methf_c thf_c,kept_autonomous
+symb,5,C00028_c C00030_c C00191_c C05787_c C05791_c,kept_autonomous
+symb,6,3dhq_c 3dhsk_c C00230_c nadp_c nadph_c skm_c,kept_autonomous
+symb,6,10fthf_c aicar_c fprica_c imp_c methf_c thf_c,kept_autonomous
+symb,7,S2hglut_c akg_c amp_c camp_c nad_c nadh_c nmn_c,kept_autonomous
+symb,7,C00349_c C01188_c amp_c camp_c nad_c nadh_c nmn_c,kept_autonomous
+symb,7,amp_c camp_c dkfp_c dkmp_c nad_c nadh_c nmn_c,kept_autonomous
+symb,7,C00414_c C00854_c amp_c camp_c nad_c nadh_c nmn_c,kept_autonomous
+symb,7,C01137_c C01152_c adn_c ahcys_c amet_c hcys__L_c his__L_c,kept_autonomous
+symb,7,C00323_c C00406_c C01137_c adn_c ahcys_c amet_c hcys__L_c,kept_autonomous
+symb,7,C00821_c C01137_c C03391_c adn_c ahcys_c amet_c hcys__L_c,kept_autonomous
+symb,7,C01137_c C03306_c C04311_c adn_c ahcys_c amet_c hcys__L_c,kept_autonomous
+symb,7,C01137_c C05811_c C05812_c adn_c ahcys_c amet_c hcys__L_c,kept_autonomous
+symb,7,C00350_c C01137_c C01241_c adn_c ahcys_c amet_c hcys__L_c,kept_autonomous
+symb,7,C00552_c C03459_c amp_c camp_c nad_c nadh_c nmn_c,kept_autonomous
+symb,8,ch4_c ch4_e cob_c com_c hsfd_c mcom_c mphen_c mphenh2_c,kept_with_partner
+symb,8,C00066_c C01137_c C04156_c C04158_c adn_c ahcys_c amet_c hcys__L_c,kept_autonomous
+symb,16,C05359_c actp_c adp_c amp_c atp_c camp_c cu2_c fe2_c fe3_c h2o2_c mn2_c o2_c pi_c ppi_c pppi_c zn2_c,kept_autonomous
+symb,17,C00046_c C05359_c actp_c adp_c amp_c atp_c camp_c cu2_c fe2_c fe3_c h2o2_c mn2_c o2_c pi_c ppi_c pppi_c zn2_c,kept_autonomous
+symb,18,C05359_c actp_c adp_c amp_c atp_c camp_c cu2_c dann_c dtbt_c fe2_c fe3_c h2o2_c mn2_c o2_c pi_c ppi_c pppi_c zn2_c,kept_autonomous
+symb,18,C05359_c actp_c adp_c amp_c atp_c camp_c cu2_c fe2_c fe3_c h2o2_c mn2_c o2_c pi_c ppa_c ppap_c ppi_c pppi_c zn2_c,kept_autonomous
+symb,18,C05359_c actp_c adp_c amp_c atp_c camp_c cu2_c dgdp_c dgtp_c fe2_c fe3_c h2o2_c mn2_c o2_c pi_c ppi_c pppi_c zn2_c,kept_autonomous
+symb,18,C05359_c actp_c adp_c amp_c atp_c camp_c cu2_c fe2_c fe3_c h2o2_c idp_c itp_c mn2_c o2_c pi_c ppi_c pppi_c zn2_c,kept_autonomous
+symb,19,C00217_c C00692_c C01212_c C05359_c actp_c adp_c amp_c atp_c camp_c cu2_c fe2_c fe3_c h2o2_c mn2_c o2_c pi_c ppi_c pppi_c zn2_c,kept_autonomous
+symb,19,C05359_c actp_c adp_c amp_c atp_c camp_c cu2_c fe2_c fe3_c h2o2_c mn2_c o2_c pi_c ppi_c pppi_c thm_c thmmp_c thmpp_c zn2_c,kept_autonomous
+symb,19,C05359_c actp_c adp_c amp_c atp_c camp_c cu2_c dtdp_c dtmp_c dttp_c fe2_c fe3_c h2o2_c mn2_c o2_c pi_c ppi_c pppi_c zn2_c,kept_autonomous
+symb,19,C00039_m_c C00039_n_c C00039_nm_c C05359_c actp_c adp_c amp_c atp_c camp_c cu2_c fe2_c fe3_c h2o2_c mn2_c o2_c pi_c ppi_c pppi_c zn2_c,kept_autonomous
+symb,19,C05359_c actp_c adp_c amp_c atp_c camp_c cdp_c cmp_c ctp_c cu2_c fe2_c fe3_c h2o2_c mn2_c o2_c pi_c ppi_c pppi_c zn2_c,kept_autonomous

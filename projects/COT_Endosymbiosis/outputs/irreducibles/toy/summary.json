@@ -1,0 +1,95 @@
+{
+ "case": "toy",
+ "mode": "free",
+ "E0_gain": [
+  "fescluster_h",
+  "macromol_h"
+ ],
+ "host_food": {
+  "replenished": [
+   "glc_h",
+   "adp_h",
+   "pi_h",
+   "nad_h"
+  ],
+  "nonreplenished": []
+ },
+ "symb_food": {
+  "replenished": [
+   "glc_s",
+   "o2_s",
+   "adp_s",
+   "pi_s",
+   "nad_s",
+   "fe_s",
+   "s_s"
+  ],
+  "nonreplenished": []
+ },
+ "symb_direct_food": [],
+ "n_interface_given": 3,
+ "n_engulf_mapped": 0,
+ "n_secretion": 0,
+ "host": {
+  "E0": 8,
+  "ercs": 1,
+  "live": 0,
+  "irr": {
+   "n": 0,
+   "max": 0,
+   "median": 0
+  },
+  "F": 1,
+  "complete": true,
+  "times": {
+   "read": 0.003519999998388812,
+   "ercs": 4.4399996113497764e-05,
+   "search": 0.00011249999806750566
+  }
+ },
+ "symbiont": {
+  "E0": 12,
+  "ercs": 1,
+  "live": 0,
+  "irr": {
+   "n": 0,
+   "max": 0,
+   "median": 0
+  },
+  "F": 1,
+  "complete": true,
+  "times": {
+   "read": 0.0027417000019340776,
+   "ercs": 4.050000279676169e-05,
+   "search": 0.0001190999973914586
+  }
+ },
+ "merged": {
+  "E0": 22,
+  "ercs": 1,
+  "live": 0,
+  "irr": {
+   "n": 0,
+   "max": 0,
+   "median": 0
+  },
+  "F": 1,
+  "complete": true,
+  "times": {
+   "read": 0.004089000001840759,
+   "ercs": 2.2300002456177026e-05,
+   "search": 9.720000525703654e-05
+  }
+ },
+ "classes": {},
+ "autonomy_host_irr": {
+  "autonomous": 0,
+  "absorbed": 0,
+  "not_in_M": 0
+ },
+ "autonomy_symb_irr": {
+  "autonomous": 0,
+  "absorbed": 0,
+  "not_in_M": 0
+ }
+}

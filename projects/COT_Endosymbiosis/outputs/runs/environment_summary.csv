@@ -1,0 +1,1212 @@
+metabolite,reading,runs_keeps,hybrid_keeps,hybrid_replaces,juxtaposed,solo,hosts
+amp,cytosol,38,736,127,554,1609,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+nad,cytosol,30,578,266,827,2482,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+adn,cytosol,30,323,60,195,442,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+udpg,cytosol,30,115,8,158,495,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+gdp,cytosol,26,135,22,143,382,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+ppi,cytosol,24,196,145,162,614,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+thmpp,cytosol,24,27,2,22,50,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+acald,cytosol,23,229,139,530,1010,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+akg,cytosol,23,71,79,379,639,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+g1p,cytosol,22,243,51,282,479,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+gtp,cytosol,22,141,49,154,272,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+pyr,cytosol,22,124,385,603,1011,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+amet,cytosol,21,57,12,87,157,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+uacgam,cytosol,21,46,8,96,300,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+dhap,cytosol,20,474,84,466,1277,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+nadp,cytosol,20,201,60,275,575,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+for,cytosol,20,82,121,791,1399,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+gly,cytosol,20,30,48,195,343,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+ribflv,cytosol,19,243,99,206,674,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+gsn,cytosol,19,90,41,144,263,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+cit,cytosol,19,59,30,186,536,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+etoh,cytosol,19,51,47,122,190,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+ump,cytosol,19,42,13,40,125,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+glyc3p,cytosol,18,101,105,78,300,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+gthrd,cytosol,18,56,25,89,252,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+dcmp,cytosol,18,22,7,24,79,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+man1p,cytosol,17,86,43,221,419,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+glu__L,cytosol,17,74,119,466,674,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+2pg,cytosol,17,70,6,73,177,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+glx,cytosol,16,454,134,293,752,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+xtsn,cytosol,16,66,19,78,122,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+g6p,cytosol,16,62,7,91,196,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+imp,cytosol,16,61,29,84,250,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+fum,cytosol,16,54,29,156,339,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+5aop,cytosol,16,43,11,111,208,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+cbi,cytosol,16,17,7,15,50,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+fmn,cytosol,15,432,213,204,646,E_coli_iML1515 M_barkeri_iAF692
+fad,cytosol,15,144,107,123,358,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+uri,cytosol,15,50,27,160,291,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+gln__L,cytosol,15,38,17,97,183,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+glycogen,cytosol,15,36,0,47,81,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+hom__L,cytosol,15,24,27,30,172,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692
+4abut,cytosol,14,38,58,144,143,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+asp__L,cytosol,14,36,56,128,240,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+tre,cytosol,14,34,13,21,86,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+cmp,cytosol,14,16,8,20,64,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+cys__L,cytosol,13,84,80,46,191,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+r5p,cytosol,13,70,36,251,450,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+acser,cytosol,13,19,27,35,126,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+pydxn,cytosol,13,18,3,30,114,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+alltt,cytosol,12,220,61,121,521,E_coli_iML1515 S_cerevisiae_iMM904
+alltn,cytosol,12,214,42,127,651,E_coli_iML1515 M_barkeri_iAF692
+h2o2,cytosol,12,66,75,176,591,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+oaa,cytosol,12,61,25,96,211,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+xmp,cytosol,12,55,56,35,131,E_coli_iML1515 S_cerevisiae_iMM904
+h2s,cytosol,12,53,57,41,145,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+alac__S,cytosol,12,50,125,70,123,M_barkeri_iAF692 S_cerevisiae_iMM904
+alaala,cytosol,12,32,11,11,50,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+gmp,cytosol,12,28,9,29,50,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+pap,cytosol,12,13,2,7,37,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+ala__L,cytosol,11,42,122,142,283,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+ade,cytosol,11,42,39,48,101,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+ins,cytosol,11,34,22,83,112,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+fe3dcit,cytosol,11,29,2,14,53,E_coli_iML1515 S_cerevisiae_iMM904
+thr__L,cytosol,11,25,30,80,125,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+12dgr160,cytosol,11,20,15,7,42,E_coli_iML1515 M_barkeri_iAF692
+12dgr180,cytosol,11,20,16,7,43,E_coli_iML1515 M_barkeri_iAF692
+tre6p,cytosol,11,17,3,37,40,E_coli_iML1515 M_barkeri_iAF692
+udcpp,cytosol,11,12,0,8,22,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+skm,cytosol,10,29,7,60,198,M_acetivorans_iVS941 M_barkeri_iAF692
+damp,cytosol,10,21,8,39,83,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+dttp,cytosol,10,12,2,14,47,E_coli_iML1515 M_barkeri_iAF692
+pydam,cytosol,10,12,1,15,46,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+adocbl,cytosol,10,11,0,2,9,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+dxylnt,cytosol,9,89,56,75,16,E_coli_iML1515
+feoxam,cytosol,9,52,40,2,33,E_coli_iML1515
+fecrm,cytosol,9,49,42,2,33,E_coli_iML1515
+arbtn_fe3,cytosol,9,49,42,4,33,E_coli_iML1515
+gam6p,cytosol,9,20,1,50,119,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+chor,cytosol,9,20,5,38,58,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+duri,cytosol,9,18,18,53,80,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+din,cytosol,9,17,5,50,59,E_coli_iML1515 M_barkeri_iAF692
+glu__D,cytosol,9,16,11,87,286,E_coli_iML1515 M_barkeri_iAF692
+dgmp,cytosol,9,16,8,30,68,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+udpglcur,cytosol,9,13,1,19,40,E_coli_iML1515 M_barkeri_iAF692
+thymd,cytosol,9,12,15,21,53,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+lys__L,cytosol,9,12,5,93,146,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+dtmp,cytosol,9,11,8,13,46,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+asn__L,cytosol,9,10,9,24,77,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+malthx,cytosol,9,9,0,10,23,E_coli_iML1515
+ocdca,cytosol,9,9,14,2,30,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+fe3hox,cytosol,8,36,32,3,30,E_coli_iML1515
+orn,cytosol,8,34,91,210,485,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+succ,cytosol,8,32,11,137,200,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+cpgn,cytosol,8,31,34,4,30,E_coli_iML1515
+cytd,cytosol,8,30,14,66,128,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+f6p,cytosol,8,28,3,86,293,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+mal__L,cytosol,8,22,23,107,187,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+gthox,cytosol,8,21,3,0,56,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+met__L,cytosol,8,17,40,25,125,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+ser__L,cytosol,8,15,81,121,251,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+man6p,cytosol,8,14,0,19,72,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+arg__L,cytosol,8,13,17,62,167,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+tyr__L,cytosol,8,12,2,43,107,E_coli_iML1515 M_barkeri_iAF692
+dump,cytosol,8,10,9,23,48,E_coli_iML1515 S_cerevisiae_iMM904
+pser__L,cytosol,8,10,13,13,31,E_coli_iML1515 M_barkeri_iAF692
+26dap__M,cytosol,8,8,1,36,81,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+urate,cytosol,7,56,19,41,110,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+dcyt,cytosol,7,20,9,34,48,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+dad_2,cytosol,7,18,7,52,73,E_coli_iML1515 S_cerevisiae_iMM904
+udpgal,cytosol,7,17,1,13,59,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+ptrc,cytosol,7,15,48,58,119,E_coli_iML1515 M_barkeri_iAF692
+3c3hmp,cytosol,7,10,9,11,72,E_coli_iML1515 M_barkeri_iAF692
+ttdca,cytosol,7,7,16,9,63,E_coli_iML1515 M_barkeri_iAF692
+ttdcea,cytosol,7,7,13,3,41,E_coli_iML1515 M_barkeri_iAF692
+ocdcea,cytosol,7,7,14,3,25,E_coli_iML1515 M_barkeri_iAF692
+hdcea,cytosol,7,7,15,3,47,E_coli_iML1515 M_barkeri_iAF692
+ddca,cytosol,7,7,12,4,45,E_coli_iML1515 M_barkeri_iAF692
+octa,cytosol,7,7,3,11,44,E_coli_iML1515 M_barkeri_iAF692
+cd2,cytosol,7,7,0,14,47,M_acetivorans_iVS941 M_barkeri_iAF692
+rnam,cytosol,6,19,2,18,25,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+8aonn,cytosol,6,15,3,33,78,E_coli_iML1515 M_barkeri_iAF692
+4abutn,cytosol,6,13,14,45,161,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+g3pc,cytosol,6,7,13,17,42,E_coli_iML1515 S_cerevisiae_iMM904
+hdca,cytosol,6,6,15,4,49,E_coli_iML1515
+gcald,cytosol,5,104,19,89,591,E_coli_iML1515
+feenter,cytosol,5,72,57,0,15,E_coli_iML1515
+hxan,cytosol,5,37,21,45,93,E_coli_iML1515 S_cerevisiae_iMM904
+glyc,cytosol,5,16,26,100,177,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+csn,cytosol,5,14,16,66,32,E_coli_iML1515 M_acetivorans_iVS941
+g3p,cytosol,5,14,2,39,44,M_barkeri_iAF692 S_cerevisiae_iMM904
+gua,cytosol,5,13,27,24,78,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+no2,cytosol,5,11,53,13,106,E_coli_iML1515 M_barkeri_iAF692
+id3acald,cytosol,5,11,14,70,207,E_coli_iML1515 S_cerevisiae_iMM904
+3amp,cytosol,5,10,1,28,56,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+so3,cytosol,5,6,18,13,47,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+13ppd,cytosol,5,5,0,14,31,E_coli_iML1515 M_barkeri_iAF692
+6pgc,cytosol,5,5,0,7,19,E_coli_iML1515 M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+icit,cytosol,5,5,0,16,21,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+glyc__R,cytosol,4,81,5,24,100,E_coli_iML1515 M_barkeri_iAF692
+fe3,cytosol,4,36,35,4,0,E_coli_iML1515 M_barkeri_iAF692
+no,cytosol,4,35,24,35,74,E_coli_iML1515
+enter,cytosol,4,34,46,0,1,E_coli_iML1515 M_barkeri_iAF692
+xan,cytosol,4,31,24,53,490,E_coli_iML1515
+23cgmp,cytosol,4,13,0,18,28,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+dgsn,cytosol,4,12,4,38,51,E_coli_iML1515
+nmn,cytosol,4,7,16,43,46,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+23camp,cytosol,4,7,1,17,28,E_coli_iML1515 M_barkeri_iAF692
+feoxam_un,cytosol,4,7,22,0,0,E_coli_iML1515
+pro__L,cytosol,4,5,11,47,112,E_coli_iML1515 M_barkeri_iAF692
+metsox_S__L,cytosol,4,4,0,2,38,E_coli_iML1515 M_barkeri_iAF692
+uaccg,cytosol,4,4,0,4,8,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+urea,cytosol,3,28,2,38,79,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+5dglcn,cytosol,3,17,0,66,151,E_coli_iML1515
+inost,cytosol,3,15,13,15,27,E_coli_iML1515 M_barkeri_iAF692
+tsul,cytosol,3,12,7,2,43,M_barkeri_iAF692 S_cerevisiae_iMM904
+fe3dhbzs3,cytosol,3,11,5,0,12,E_coli_iML1515
+3gmp,cytosol,3,7,0,30,47,E_coli_iML1515 M_barkeri_iAF692
+leu__L,cytosol,3,7,10,100,186,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+arbtn,cytosol,3,7,21,0,0,E_coli_iML1515
+fecrm_un,cytosol,3,7,20,0,0,E_coli_iML1515
+val__L,cytosol,3,6,28,95,175,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+ethso3,cytosol,3,5,9,2,37,E_coli_iML1515
+lac__D,cytosol,3,5,3,31,74,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+pydx,cytosol,3,5,3,3,22,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+5mdru1p,cytosol,3,5,2,17,35,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+trp__L,cytosol,3,4,8,14,58,M_barkeri_iAF692 S_cerevisiae_iMM904
+3mop,cytosol,3,4,4,44,53,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+carn,cytosol,3,4,0,5,20,M_barkeri_iAF692
+gly3p,cytosol,3,4,0,38,42,M_acetivorans_iVS941 M_barkeri_iAF692 S_cerevisiae_iMM904
+g3pe,cytosol,3,3,7,17,43,E_coli_iML1515 S_cerevisiae_iMM904
+g3ps,cytosol,3,3,9,10,23,E_coli_iML1515 S_cerevisiae_iMM904
+dimp,cytosol,3,3,7,17,22,E_coli_iML1515
+23ccmp,cytosol,3,3,1,18,22,E_coli_iML1515 M_barkeri_iAF692
+his__L,cytosol,3,3,13,20,61,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+sbt__D,cytosol,3,3,8,21,96,S_cerevisiae_iMM904
+murein5p5p,cytosol,3,3,0,2,8,E_coli_iML1515
+murein5px3p,cytosol,3,3,0,1,5,E_coli_iML1515
+murein5px4p,cytosol,3,3,0,2,8,E_coli_iML1515
+3pg,cytosol,2,25,0,3,28,M_barkeri_iAF692 S_cerevisiae_iMM904
+dha,cytosol,2,17,0,7,86,M_barkeri_iAF692 S_cerevisiae_iMM904
+sucr,cytosol,2,15,1,0,50,M_barkeri_iAF692 S_cerevisiae_iMM904
+glc__D,cytosol,2,11,2,3,1,M_barkeri_iAF692
+h,cytosol,2,9,115,405,0,M_acetivorans_iVS941 M_barkeri_iAF692
+glcur,cytosol,2,8,6,37,92,E_coli_iML1515
+pacald,cytosol,2,8,2,27,101,E_coli_iML1515 M_barkeri_iAF692
+fe2,cytosol,2,7,7,3,9,E_coli_iML1515 M_barkeri_iAF692
+LalaDglu,cytosol,2,6,2,44,41,E_coli_iML1515
+asp-L,cytosol,2,6,7,1,12,M_barkeri_iAF692 S_cerevisiae_iMM904
+pe1819Z1819Z,cytosol,2,6,0,0,6,M_barkeri_iAF692 S_cerevisiae_iMM904
+pe1801819Z,cytosol,2,6,0,0,6,M_barkeri_iAF692 S_cerevisiae_iMM904
+pe18111Z1819Z,cytosol,2,6,0,0,6,M_barkeri_iAF692 S_cerevisiae_iMM904
+ile__L,cytosol,2,5,21,94,181,E_coli_iML1515 S_cerevisiae_iMM904
+ala__D,cytosol,2,5,9,31,58,E_coli_iML1515 M_barkeri_iAF692
+3ump,cytosol,2,4,0,29,46,E_coli_iML1515
+3cmp,cytosol,2,4,1,29,47,E_coli_iML1515
+sulfac,cytosol,2,4,8,1,31,E_coli_iML1515
+4hthr,cytosol,2,4,0,12,19,E_coli_iML1515
+cpgn_un,cytosol,2,4,17,0,0,E_coli_iML1515
+pe1801835Z9Z12Z,cytosol,2,4,0,0,4,M_barkeri_iAF692 S_cerevisiae_iMM904
+pe1801845Z9Z12Z15Z,cytosol,2,4,0,0,4,M_barkeri_iAF692 S_cerevisiae_iMM904
+pe1829Z12Z1835Z9Z12Z,cytosol,2,4,0,0,4,M_barkeri_iAF692 S_cerevisiae_iMM904
+pe1801829Z12Z,cytosol,2,4,0,0,4,M_barkeri_iAF692 S_cerevisiae_iMM904
+pe18111Z1835Z9Z12Z,cytosol,2,4,0,0,4,M_barkeri_iAF692 S_cerevisiae_iMM904
+pe18111Z1845Z9Z12Z15Z,cytosol,2,4,0,0,4,M_barkeri_iAF692 S_cerevisiae_iMM904
+pe18111Z1829Z12Z,cytosol,2,4,0,0,4,M_barkeri_iAF692 S_cerevisiae_iMM904
+acnam,cytosol,2,3,8,16,24,E_coli_iML1515
+g3pi,cytosol,2,3,8,11,42,E_coli_iML1515
+isetac,cytosol,2,3,11,2,37,E_coli_iML1515
+fe3hox_un,cytosol,2,3,15,0,0,E_coli_iML1515
+h2o,cytosol,2,3,8,195,477,M_barkeri_iAF692 S_cerevisiae_iMM904
+lido,cytosol,2,3,0,0,2,M_barkeri_iAF692 S_cerevisiae_iMM904
+cital,cytosol,2,3,0,0,2,M_barkeri_iAF692 S_cerevisiae_iMM904
+acmana,cytosol,2,2,1,0,21,E_coli_iML1515 S_cerevisiae_iMM904
+gal1p,cytosol,2,2,2,7,24,E_coli_iML1515 M_barkeri_iAF692
+melib,cytosol,2,2,2,7,22,E_coli_iML1515
+glcur1p,cytosol,2,2,0,13,22,E_coli_iML1515
+metglcur,cytosol,2,2,1,9,16,E_coli_iML1515
+LalaLglu,cytosol,2,2,0,17,19,E_coli_iML1515
+23cump,cytosol,2,2,0,18,22,E_coli_iML1515
+udpacgal,cytosol,2,2,7,15,28,E_coli_iML1515
+phe__L,cytosol,2,2,1,44,98,E_coli_iML1515 M_barkeri_iAF692
+ura,cytosol,2,2,20,12,30,M_barkeri_iAF692
+zymst,cytosol,2,2,1,2,22,M_barkeri_iAF692 S_cerevisiae_iMM904
+cu2,cytosol,2,2,0,1,2,M_acetivorans_iVS941 M_barkeri_iAF692
+fe3pyovd_kt,cytosol,1,18,11,2,0,E_coli_iML1515
+fe3pyovd,cytosol,1,16,10,0,0,E_coli_iML1515
+no3,cytosol,1,14,0,3,0,M_barkeri_iAF692
+glyald,cytosol,1,9,1,29,67,E_coli_iML1515
+pep,cytosol,1,5,2,6,28,S_cerevisiae_iMM904
+glc-D,cytosol,1,5,0,0,10,S_cerevisiae_iMM904
+man,cytosol,1,3,4,1,26,E_coli_iML1515
+2mbald,cytosol,1,3,8,39,118,S_cerevisiae_iMM904
+2mppal,cytosol,1,3,13,53,133,S_cerevisiae_iMM904
+ptd1ino_SC,cytosol,1,3,0,2,0,S_cerevisiae_iMM904
+fald,cytosol,1,2,3,15,52,E_coli_iML1515
+butso3,cytosol,1,2,10,1,31,E_coli_iML1515
+mso3,cytosol,1,2,11,1,34,E_coli_iML1515
+crn,cytosol,1,2,5,17,66,E_coli_iML1515
+lac__L,cytosol,1,2,9,55,95,E_coli_iML1515
+5fthf,cytosol,1,2,0,30,70,E_coli_iML1515
+fol,cytosol,1,2,4,8,36,M_barkeri_iAF692
+cyst__L,cytosol,1,2,15,23,46,M_barkeri_iAF692
+ch4s,cytosol,1,2,0,9,38,M_barkeri_iAF692
+5oxpro,cytosol,1,2,0,0,1,M_acetivorans_iVS941
+phpyr,cytosol,1,2,2,15,27,M_barkeri_iAF692
+dmgly,cytosol,1,2,0,5,6,M_barkeri_iAF692
+salchs4fe,cytosol,1,2,4,0,6,E_coli_iML1515
+co2,cytosol,1,2,1,54,107,M_barkeri_iAF692
+mal-L,cytosol,1,2,0,9,15,M_barkeri_iAF692
+5mcsn,cytosol,1,1,0,0,1,E_coli_iML1515
+4abzglu,cytosol,1,1,0,8,16,E_coli_iML1515
+taur,cytosol,1,1,0,5,50,E_coli_iML1515
+thm,cytosol,1,1,2,0,26,S_cerevisiae_iMM904
+agm,cytosol,1,1,9,4,27,E_coli_iML1515
+mnl,cytosol,1,1,0,0,24,M_barkeri_iAF692
+glcn,cytosol,1,1,3,25,76,M_barkeri_iAF692
+btn,cytosol,1,1,11,11,44,M_barkeri_iAF692
+acgam1p,cytosol,1,1,0,5,31,M_barkeri_iAF692
+xyl__D,cytosol,1,1,4,15,42,E_coli_iML1515
+acglu,cytosol,1,1,6,4,14,S_cerevisiae_iMM904
+glyc2p,cytosol,1,1,7,13,22,E_coli_iML1515
+arab__L,cytosol,1,1,2,12,46,E_coli_iML1515
+tyrp,cytosol,1,1,0,17,22,E_coli_iML1515
+peamn,cytosol,1,1,3,10,26,E_coli_iML1515
+23dappa,cytosol,1,1,9,18,22,E_coli_iML1515
+g3pg,cytosol,1,1,9,22,46,E_coli_iML1515
+tartr__D,cytosol,1,1,7,16,20,E_coli_iML1515
+oxa,cytosol,1,1,1,11,21,E_coli_iML1515
+galct__D,cytosol,1,1,2,11,23,E_coli_iML1515
+glcr,cytosol,1,1,4,10,23,E_coli_iML1515
+thrp,cytosol,1,1,2,18,22,E_coli_iML1515
+LalaDgluMdapDala,cytosol,1,1,8,13,22,E_coli_iML1515
+gbbtn,cytosol,1,1,5,4,41,E_coli_iML1515
+2ddglcn,cytosol,1,1,0,8,27,M_barkeri_iAF692
+pnto__R,cytosol,1,1,3,24,72,E_coli_iML1515
+etha,cytosol,1,1,12,36,69,E_coli_iML1515
+ser__D,cytosol,1,1,14,22,33,E_coli_iML1515
+gal,cytosol,1,1,32,26,85,E_coli_iML1515
+co,cytosol,1,1,0,10,39,M_acetivorans_iVS941
+s,cytosol,1,1,0,3,28,M_barkeri_iAF692
+n2,cytosol,1,1,0,11,27,M_acetivorans_iVS941
+4hbald,cytosol,1,1,0,1,3,E_coli_iML1515
+uaagmda,cytosol,1,1,0,2,6,E_coli_iML1515
+fe3mcbtt,cytosol,1,1,2,2,3,E_coli_iML1515
+fcmcbtt,cytosol,1,1,2,2,3,E_coli_iML1515
+pentso3,cytosol,1,1,0,1,7,E_coli_iML1515
+4hpro_LT,cytosol,1,1,3,10,63,S_cerevisiae_iMM904
+salchs2fe,cytosol,1,1,0,0,2,E_coli_iML1515
+myrsACP,cytosol,1,1,0,3,3,E_coli_iML1515
+h2,cytosol,1,1,93,20,24,M_acetivorans_iVS941
+pi,cytosol,1,1,10,3,24,M_barkeri_iAF692
+glu-L,cytosol,1,1,1,2,3,M_barkeri_iAF692
+h2co3,cytosol,1,1,0,13,54,S_cerevisiae_iMM904
+asp__D,cytosol,1,1,1,0,0,S_cerevisiae_iMM904
+ppap,cytosol,1,1,0,0,0,M_barkeri_iAF692
+udcpdp,cytosol,1,1,0,0,0,M_barkeri_iAF692
+citr__L,cytosol,0,0,1,0,9,
+ppt,cytosol,0,0,0,0,22,
+15dap,cytosol,0,0,0,0,23,
+tma,cytosol,0,0,0,3,44,
+acgam,cytosol,0,0,0,0,24,
+galt,cytosol,0,0,0,0,22,
+gam,cytosol,0,0,0,0,22,
+all__D,cytosol,0,0,0,0,22,
+ascb__L,cytosol,0,0,0,0,26,
+fru,cytosol,0,0,0,0,27,
+acgal,cytosol,0,0,0,0,22,
+cyan,cytosol,0,0,0,0,23,
+tcynt,cytosol,0,0,0,0,23,
+metsox_R__L,cytosol,0,0,0,0,22,
+4hoxpacd,cytosol,0,0,0,0,23,
+spmd,cytosol,0,0,17,11,71,
+rib__D,cytosol,0,0,0,0,28,
+met__D,cytosol,0,0,0,0,23,
+aso3,cytosol,0,0,0,0,23,
+manglyc,cytosol,0,0,0,0,22,
+dca,cytosol,0,0,3,0,24,
+dms,cytosol,0,0,0,3,44,
+LalaDgluMdap,cytosol,0,0,13,0,23,
+cys__D,cytosol,0,0,8,0,23,
+cu,cytosol,0,0,16,0,25,
+34dhpac,cytosol,0,0,0,0,23,
+cgly,cytosol,0,0,12,0,23,
+progly,cytosol,0,0,8,0,23,
+tungs,cytosol,0,0,0,0,25,
+3hpp,cytosol,0,0,3,0,21,
+cm,cytosol,0,0,0,0,19,
+fusa,cytosol,0,0,0,0,18,
+rfamp,cytosol,0,0,0,0,18,
+mincyc,cytosol,0,0,0,0,18,
+doxrbcn,cytosol,0,0,0,0,18,
+sel,cytosol,0,0,0,0,19,
+ttrcyc,cytosol,0,0,0,0,19,
+novbcn,cytosol,0,0,0,0,18,
+slnt,cytosol,0,0,0,0,20,
+ch4,cytosol,0,0,2,3,38,
+chtbs,cytosol,0,0,0,0,18,
+dhps,cytosol,0,0,1,0,16,
+cellb,cytosol,0,0,0,0,18,
+mththf,cytosol,0,0,1,0,16,
+2dglc,cytosol,0,0,0,0,16,
+cs1,cytosol,0,0,0,0,16,
+mepn,cytosol,0,0,0,0,16,
+3hpppn,cytosol,0,0,0,7,22,
+3hcinnm,cytosol,0,0,0,7,22,
+12ppd__S,cytosol,0,0,0,7,22,
+xylu__L,cytosol,0,0,0,7,22,
+indole,cytosol,0,0,0,8,23,
+idon__L,cytosol,0,0,0,7,22,
+chol,cytosol,0,0,4,11,29,
+cynt,cytosol,0,0,8,11,26,
+but,cytosol,0,0,0,12,28,
+pppn,cytosol,0,0,0,7,22,
+n2o,cytosol,0,0,0,9,22,
+lipoate,cytosol,0,0,0,3,20,
+mmet,cytosol,0,0,1,8,23,
+so2,cytosol,0,0,0,8,23,
+hxa,cytosol,0,0,1,7,24,
+ppal,cytosol,0,0,0,14,29,
+12ppd__R,cytosol,0,0,0,8,22,
+orot,cytosol,0,0,0,9,41,
+crn__D,cytosol,0,0,0,3,18,
+galctn__L,cytosol,0,0,0,7,22,
+psuri,cytosol,0,0,0,1,16,
+quin,cytosol,0,0,0,13,26,
+tmp,cytosol,0,0,0,0,3,
+fuc__L,cytosol,0,0,0,7,22,
+lyx__L,cytosol,0,0,7,12,22,
+acgal1p,cytosol,0,0,0,0,22,
+o2s,cytosol,0,0,8,6,27,
+galctn__D,cytosol,0,0,7,14,24,
+frulys,cytosol,0,0,0,8,22,
+psclys,cytosol,0,0,0,16,22,
+sq,cytosol,0,0,1,2,16,
+ala_B,cytosol,0,0,1,8,25,
+mal__D,cytosol,0,0,1,7,22,
+rmn,cytosol,0,0,2,13,22,
+anhgm,cytosol,0,0,7,14,22,
+tym,cytosol,0,0,4,1,22,
+dopa,cytosol,0,0,4,1,23,
+gal_bD,cytosol,0,0,2,7,22,
+lcts,cytosol,0,0,2,8,23,
+pser__D,cytosol,0,0,2,1,3,
+2pglyc,cytosol,0,0,2,0,5,
+2hxmp,cytosol,0,0,0,0,3,
+hqn,cytosol,0,0,0,0,3,
+argp,cytosol,0,0,0,0,3,
+btd_RR,cytosol,0,0,0,11,50,
+arab__D,cytosol,0,0,0,8,30,
+actn__R,cytosol,0,0,0,5,31,
+tartr__L,cytosol,0,0,6,3,27,
+tmao,cytosol,0,0,7,1,42,
+hg2,cytosol,0,0,9,0,26,
+5mtr,cytosol,0,0,4,0,21,
+thym,cytosol,0,0,12,8,69,
+dmso,cytosol,0,0,0,21,42,
+ppa,cytosol,0,0,0,14,34,
+glyb,cytosol,0,0,0,15,36,
+galur,cytosol,0,0,1,9,30,
+srb__L,cytosol,0,0,0,4,26,
+acac,cytosol,0,0,0,9,30,
+glyclt,cytosol,0,0,3,30,72,
+abt__L,cytosol,0,0,2,1,12,
+malt,cytosol,0,0,8,0,1,
+pac,cytosol,0,0,0,6,30,
+3ntym,cytosol,0,0,1,0,1,
+raffin,cytosol,0,0,0,1,2,
+salcn,cytosol,0,0,0,0,2,
+3hoxpac,cytosol,0,0,0,0,2,
+6apa,cytosol,0,0,0,0,2,
+4hoxpac,cytosol,0,0,0,12,15,
+peng,cytosol,0,0,0,0,2,
+galam,cytosol,0,0,0,0,2,
+fruur,cytosol,0,0,0,4,10,
+f,cytosol,0,0,1,0,0,
+cysi__L,cytosol,0,0,4,0,3,
+forglu,cytosol,0,0,0,1,0,
+2obut,cytosol,0,0,0,2,3,
+4hphac,cytosol,0,0,0,2,24,
+bz,cytosol,0,0,0,0,7,
+unknown_rbfdeg,cytosol,0,0,0,2,22,
+mma,cytosol,0,0,0,2,22,
+dma,cytosol,0,0,0,2,22,
+unknown_cbl1deg,cytosol,0,0,0,2,22,
+ind3ac,cytosol,0,0,0,2,23,
+o2,cytosol,0,0,0,0,41,
+2dhglcn,cytosol,0,0,0,2,7,
+algac_MG_14,cytosol,0,0,0,0,1,
+aso4,cytosol,0,0,0,1,13,
+4hptn,cytosol,0,0,0,0,1,
+4oxptn,cytosol,0,0,0,0,1,
+algac_MG_23,cytosol,0,0,0,0,1,
+algac_MG_32,cytosol,0,0,0,0,1,
+algac_MG_41,cytosol,0,0,0,0,1,
+3mb,cytosol,0,0,0,0,3,
+crtn,cytosol,0,0,0,0,1,
+ag,cytosol,0,0,1,0,1,
+34dhphe,cytosol,0,0,0,0,1,
+malttr,cytosol,0,0,0,0,2,
+hgentis,cytosol,0,0,0,3,3,
+ga,cytosol,0,0,0,3,4,
+prealg_MG_32,cytosol,0,0,0,1,1,
+catechol,cytosol,0,0,0,3,4,
+13dampp,cytosol,0,0,0,0,1,
+cro4,cytosol,0,0,0,0,3,
+chols,cytosol,0,0,0,0,4,
+5g2oxpt,cytosol,0,0,0,2,4,
+4hpro_DC,cytosol,0,0,0,0,1,
+pea,cytosol,0,0,0,0,3,
+alatrp,cytosol,0,0,0,0,1,
+alathr,cytosol,0,0,0,0,1,
+dmso2,cytosol,0,0,0,0,1,
+ecto__L,cytosol,0,0,0,0,1,
+pro__D,cytosol,0,0,0,0,1,
+gudptn,cytosol,0,0,0,0,1,
+val__D,cytosol,0,0,0,0,1,
+glygly,cytosol,0,0,0,0,1,
+balabala,cytosol,0,0,0,0,1,
+orn__D,cytosol,0,0,0,0,1,
+glygln,cytosol,0,0,0,0,1,
+glyser,cytosol,0,0,0,0,1,
+hisgly,cytosol,0,0,0,0,1,
+dgudbutn,cytosol,0,0,0,0,1,
+alaleu,cytosol,0,0,0,0,1,
+alahis,cytosol,0,0,0,0,1,
+balamd,cytosol,0,0,0,0,1,
+5aptn,cytosol,0,0,0,0,3,
+Ncbmpts,cytosol,0,0,0,0,1,
+pta,cytosol,0,0,0,0,3,
+gudac,cytosol,0,0,0,2,4,
+glymet,cytosol,0,0,0,0,1,
+balagly,cytosol,0,0,0,0,1,
+balaleu,cytosol,0,0,0,0,1,
+leu__D,cytosol,0,0,0,0,1,
+hishis,cytosol,0,0,0,0,1,
+leuleu,cytosol,0,0,0,0,1,
+glyglu,cytosol,0,0,0,0,1,
+lys__D,cytosol,0,0,0,0,1,
+asn__D,cytosol,0,0,0,0,1,
+glycol,cytosol,0,0,0,0,1,
+glyphe,cytosol,0,0,0,0,1,
+balaala,cytosol,0,0,0,0,1,
+arg__D,cytosol,0,0,0,0,1,
+34dhcinm,cytosol,0,0,0,0,4,
+apc,cytosol,0,0,0,0,1,
+3h4atb,cytosol,0,0,0,0,1,
+R_3hhdca,cytosol,0,0,0,0,1,
+confrl,cytosol,0,0,0,0,4,
+pptrn,cytosol,0,0,0,0,1,
+p_xyl,cytosol,0,0,0,0,4,
+R_3hhxa,cytosol,0,0,0,0,1,
+cro2,cytosol,0,0,0,0,1,
+pyovd_kt,cytosol,0,0,0,0,1,
+tol,cytosol,0,0,0,0,6,
+R_3hnonaa,cytosol,0,0,0,0,1,
+R_3hdd6e,cytosol,0,0,0,0,1,
+R_3hhpa,cytosol,0,0,0,0,1,
+vanln,cytosol,0,0,0,0,4,
+R_3hcmrs7e,cytosol,0,0,0,0,1,
+biliverd,cytosol,0,0,0,0,1,
+R_3hpdeca,cytosol,0,0,0,0,1,
+R_3htd58e,cytosol,0,0,0,0,1,
+cinnm,cytosol,0,0,0,0,1,
+glutar,cytosol,0,0,0,0,1,
+R_3htd5e,cytosol,0,0,0,0,1,
+R_3h6atha,cytosol,0,0,0,0,1,
+mtsoxin,cytosol,0,0,0,0,1,
+R_3hdcaa,cytosol,0,0,0,0,1,
+R3hdec4e,cytosol,0,0,0,0,1,
+R_3hpnona,cytosol,0,0,0,0,1,
+R_3h4atba,cytosol,0,0,0,0,1,
+pb2,cytosol,0,0,0,0,1,
+T4hcinnm,cytosol,0,0,0,0,4,
+fer,cytosol,0,0,0,0,4,
+R_3hphpa,cytosol,0,0,0,0,1,
+R_3hpocta,cytosol,0,0,0,0,1,
+R_3hpt,cytosol,0,0,0,0,1,
+acmtsoxin,cytosol,0,0,0,0,1,
+R_3httdca,cytosol,0,0,0,0,1,
+R_3hocta,cytosol,0,0,0,0,1,
+R_3hdda,cytosol,0,0,0,0,1,
+R_3hppta,cytosol,0,0,0,0,1,
+vanlt,cytosol,0,0,1,0,4,
+m_xyl,cytosol,0,0,0,0,4,
+R_3hpba,cytosol,0,0,0,0,1,
+bhb,cytosol,0,0,0,0,9,
+R_3hphxa,cytosol,0,0,0,0,1,
+sbo3,cytosol,0,0,0,0,1,
+R_3hdd5ea,cytosol,0,0,0,0,1,
+o_xyl,cytosol,0,0,0,0,1,
+acpptrn,cytosol,0,0,0,0,1,
+tyr__D,cytosol,0,0,0,0,1,
+pyovd,cytosol,0,0,0,0,1,
+acon_C,cytosol,0,0,0,1,11,
+prealg_MG_23,cytosol,0,0,0,0,1,
+4hbz,cytosol,0,0,5,1,13,
+3oxoadp,cytosol,0,0,0,0,8,
+25dkglcn,cytosol,0,0,0,1,2,
+d2one,cytosol,0,0,0,1,2,
+d4one,cytosol,0,0,0,1,2,
+n2one,cytosol,0,0,0,1,2,
+d3one,cytosol,0,0,0,1,2,
+und2one,cytosol,0,0,0,1,2,
+2ameph,cytosol,0,0,0,1,5,
+creat,cytosol,0,0,0,2,2,
+pheme,cytosol,0,0,1,3,9,
+tnt,cytosol,0,0,0,1,3,
+hcys__L,cytosol,0,0,0,2,7,
+cell4,cytosol,0,0,0,2,6,
+34dhbz,cytosol,0,0,0,0,17,
+fecost,cytosol,0,0,0,1,19,
+epist,cytosol,0,0,0,1,19,
+lanost,cytosol,0,0,0,1,19,
+abt,cytosol,0,0,0,2,20,
+dann,cytosol,0,0,0,2,20,
+2phetoh,cytosol,0,0,0,1,19,
+2mbtoh,cytosol,0,0,0,1,19,
+ind3eth,cytosol,0,0,0,1,19,
+iamoh,cytosol,0,0,0,1,19,
+ergst,cytosol,0,0,0,2,20,
+ibutoh,cytosol,0,0,0,1,19,
+xylt,cytosol,0,0,0,8,42,
+2hb,cytosol,0,0,0,4,38,
+sbt__L,cytosol,0,0,0,9,42,
+3mbald,cytosol,0,0,2,8,57,
+dxyl,cytosol,0,0,0,0,3,
+tet,cytosol,0,0,0,0,3,
+tag__D,cytosol,0,0,0,0,3,
+guln__L,cytosol,0,0,0,0,3,
+feroxB,cytosol,0,0,0,0,2,
+salchsx,cytosol,0,0,0,0,3,
+feroxE,cytosol,0,0,0,0,2,
+airs,cytosol,0,0,0,0,3,
+frmd,cytosol,0,0,0,0,6,
+drib,cytosol,0,0,0,0,3,
+remnant1,cytosol,0,0,0,0,2,
+feroxG,cytosol,0,0,0,0,2,
+salchs2,cytosol,0,0,0,0,2,
+salchs4,cytosol,0,0,0,0,2,
+23dhbzs3,cytosol,0,0,0,0,2,
+feroxBfe,cytosol,0,0,0,12,14,
+feroxEfe,cytosol,0,0,0,12,14,
+23dhb,cytosol,0,0,0,0,1,
+udcpo4min,cytosol,0,0,0,1,1,
+glcglyc,cytosol,0,0,0,0,4,
+hco3,cytosol,0,0,0,0,4,
+fe,cytosol,0,0,0,0,1,
+mnl1p,cytosol,0,0,0,3,5,
+so4,cytosol,0,0,6,0,7,
+cys-L,cytosol,0,0,0,1,0,
+2ispma,cytosol,0,0,0,1,0,
+dcaACP,cytosol,0,0,1,0,0,
+ocACP,cytosol,0,0,1,0,0,
+cysta-L,cytosol,0,0,1,0,0,
+hcys-L,cytosol,0,0,0,1,0,
+arg-L,cytosol,0,0,0,1,0,
+ca2,cytosol,0,0,1,8,2,
+mg2,cytosol,0,0,0,1,2,
+cl,cytosol,0,0,1,0,2,
+k,cytosol,0,0,0,2,2,
+hom-L,cytosol,0,0,1,2,3,
+dh2s,cytosol,0,0,1,2,3,
+mea,cytosol,0,0,1,2,3,
+idon-L,cytosol,0,0,0,2,3,
+ophse,cytosol,0,0,0,0,3,
+dtpcudcpp,cytosol,0,0,5,0,3,
+tyr-L,cytosol,0,0,0,1,3,
+asn-L,cytosol,0,0,0,1,3,
+3hbut-R,cytosol,0,0,0,0,3,
+26dap-M,cytosol,0,0,0,3,3,
+myrac,cytosol,0,0,0,0,3,
+rib-D,cytosol,0,0,0,2,5,
+his-L,cytosol,0,0,0,1,6,
+lac-L,cytosol,0,0,0,6,9,
+gln-L,cytosol,0,0,0,2,9,
+lys-L,cytosol,0,0,1,8,9,
+thr-L,cytosol,0,0,1,7,12,
+ac,cytosol,0,0,2,19,16,
+ser-L,cytosol,0,0,0,5,27,
+mn2,cytosol,0,0,0,1,0,
+photon,cytosol,0,0,0,4,0,
+nh4,cytosol,0,0,0,0,2,
+murein5p4p,cytosol,0,0,0,0,2,
+murein5p5p5p,cytosol,0,0,0,0,2,
+murein5px4px4p,cytosol,0,0,0,0,2,
+ad,cytosol,0,0,0,0,4,
+meglyxyl,cytosol,0,0,0,0,2,
+lnlc,cytosol,0,0,0,0,4,
+ncam,cytosol,0,0,0,0,2,
+5flura,cytosol,0,0,0,0,2,
+6mpur,cytosol,0,0,0,0,2,
+tega,cytosol,0,0,0,0,2,
+tgua,cytosol,0,0,0,0,2,
+g6p_B,cytosol,0,0,1,3,10,
+bzalc,cytosol,0,0,0,1,2,
+bzal,cytosol,0,0,0,0,4,
+phenol,cytosol,0,0,0,0,2,
+ppoh,cytosol,0,0,0,1,2,
+4hba,cytosol,0,0,0,0,4,
+ibt,cytosol,0,0,0,0,2,
+Lcyst,cytosol,0,0,0,0,2,
+btoh,cytosol,0,0,0,1,2,
+4crsol,cytosol,0,0,1,0,6,
+aa,cytosol,0,0,0,0,2,
+pime,cytosol,0,0,0,0,2,
+2mpa,cytosol,0,0,0,0,2,
+3mbal,cytosol,0,0,0,0,2,
+3mba,cytosol,0,0,0,0,2,
+diact,cytosol,0,0,0,0,2,
+glcn__D,cytosol,0,0,0,0,2,
+2h3mb,cytosol,0,0,0,2,4,
+2hxic__L,cytosol,0,0,0,1,4,
+2h3mp,cytosol,0,0,0,2,4,
+2mba,cytosol,0,0,0,0,4,
+orn__L,cytosol,0,0,2,5,8,
+dtbt,cytosol,0,0,2,0,0,
+4ahmmp,cytosol,0,0,0,0,2,
+glc__aD,cytosol,0,0,0,0,2,
+minohp,cytosol,0,0,1,0,0,
+meoh,cytosol,0,0,0,1,0,
+omcho,cytosol,0,0,0,0,0,
+cobalt2,cytosol,0,0,2,6,0,
+ocdcya,cytosol,0,0,2,0,0,
+fe3dcit,external,7,15,0,3,32,E_coli_iML1515
+pyr,external,5,53,113,335,630,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+succ,external,5,26,6,90,192,E_coli_iML1515 S_cerevisiae_iMM904
+glu__L,external,5,12,20,87,175,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+fum,external,4,20,6,65,182,E_coli_iML1515 S_cerevisiae_iMM904
+asp__L,external,4,13,19,53,138,E_coli_iML1515 S_cerevisiae_iMM904
+gly,external,4,9,22,120,218,E_coli_iML1515 M_acetivorans_iVS941 S_cerevisiae_iMM904
+thr__L,external,4,6,5,44,92,E_coli_iML1515 S_cerevisiae_iMM904
+duri,external,4,5,5,30,58,E_coli_iML1515 S_cerevisiae_iMM904
+asn__L,external,4,4,2,12,47,E_coli_iML1515 S_cerevisiae_iMM904
+acald,external,3,40,14,135,183,E_coli_iML1515 S_cerevisiae_iMM904
+mal__L,external,3,14,12,76,113,E_coli_iML1515 S_cerevisiae_iMM904
+for,external,3,11,21,269,590,E_coli_iML1515
+ser__L,external,3,9,16,84,164,E_coli_iML1515 S_cerevisiae_iMM904
+f6p,external,3,8,1,23,104,E_coli_iML1515
+4abut,external,3,8,16,67,83,E_coli_iML1515 S_cerevisiae_iMM904
+gam6p,external,3,5,0,16,30,E_coli_iML1515 S_cerevisiae_iMM904
+lac__L,external,3,4,2,43,86,E_coli_iML1515 S_cerevisiae_iMM904
+thymd,external,3,3,4,9,38,E_coli_iML1515
+urea,external,3,3,0,26,74,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+leu__L,external,3,3,0,47,87,E_coli_iML1515 M_barkeri_iAF692 S_cerevisiae_iMM904
+akg,external,2,10,8,103,158,E_coli_iML1515
+glcur,external,2,7,2,33,92,E_coli_iML1515
+LalaDglu,external,2,6,0,28,0,E_coli_iML1515
+glyc3p,external,2,5,13,42,64,E_coli_iML1515
+orn,external,2,5,17,30,105,E_coli_iML1515 S_cerevisiae_iMM904
+ala__L,external,2,4,18,81,120,E_coli_iML1515
+ala__D,external,2,4,0,24,46,E_coli_iML1515
+ade,external,2,4,14,19,78,E_coli_iML1515 S_cerevisiae_iMM904
+gua,external,2,4,13,17,72,E_coli_iML1515 S_cerevisiae_iMM904
+hxan,external,2,3,14,20,73,E_coli_iML1515 S_cerevisiae_iMM904
+arg__L,external,2,3,4,10,69,S_cerevisiae_iMM904
+cit,external,2,3,7,23,75,E_coli_iML1515 S_cerevisiae_iMM904
+r5p,external,2,3,5,102,218,E_coli_iML1515
+LalaLglu,external,2,2,0,12,1,E_coli_iML1515
+melib,external,2,2,2,6,22,E_coli_iML1515
+glcur1p,external,2,2,0,8,22,E_coli_iML1515
+metglcur,external,2,2,1,9,16,E_coli_iML1515
+g3pe,external,2,2,0,10,23,E_coli_iML1515
+thrp,external,2,2,0,10,22,E_coli_iML1515
+g3ps,external,2,2,1,10,22,E_coli_iML1515
+LalaDgluMdapDala,external,2,2,0,11,22,E_coli_iML1515
+g3pi,external,2,2,0,11,42,E_coli_iML1515
+no,external,2,2,0,26,52,E_coli_iML1515
+lys__L,external,2,2,0,42,88,E_coli_iML1515 M_acetivorans_iVS941
+his__L,external,2,2,3,18,61,E_coli_iML1515 S_cerevisiae_iMM904
+g1p,external,1,15,1,40,50,E_coli_iML1515
+uri,external,1,5,4,64,121,E_coli_iML1515
+cytd,external,1,5,0,30,84,E_coli_iML1515
+csn,external,1,4,14,37,25,E_coli_iML1515
+23cgmp,external,1,2,0,4,20,E_coli_iML1515
+23camp,external,1,2,0,6,20,E_coli_iML1515
+nmn,external,1,2,12,13,39,E_coli_iML1515
+3gmp,external,1,2,0,8,40,E_coli_iML1515
+dcyt,external,1,2,5,28,38,E_coli_iML1515
+no2,external,1,2,0,9,49,E_coli_iML1515
+3cmp,external,1,2,0,15,43,E_coli_iML1515
+lac__D,external,1,2,2,25,68,E_coli_iML1515
+gthox,external,1,2,0,0,27,S_cerevisiae_iMM904
+glyc,external,1,2,11,89,154,E_coli_iML1515
+alac__S,external,1,2,27,14,50,M_barkeri_iAF692
+udpgal,external,1,1,0,3,4,E_coli_iML1515
+imp,external,1,1,0,6,4,E_coli_iML1515
+xmp,external,1,1,0,5,9,E_coli_iML1515
+23cump,external,1,1,0,5,5,E_coli_iML1515
+udpg,external,1,1,0,4,4,E_coli_iML1515
+inost,external,1,1,5,10,22,E_coli_iML1515
+4abzglu,external,1,1,0,7,16,E_coli_iML1515
+ins,external,1,1,0,35,21,E_coli_iML1515
+3ump,external,1,1,0,10,13,E_coli_iML1515
+dump,external,1,1,0,6,21,E_coli_iML1515
+23ccmp,external,1,1,0,7,20,E_coli_iML1515
+dgmp,external,1,1,0,6,19,E_coli_iML1515
+dtmp,external,1,1,0,7,20,E_coli_iML1515
+3amp,external,1,1,0,12,41,E_coli_iML1515
+cmp,external,1,1,0,8,22,E_coli_iML1515
+dgsn,external,1,1,2,24,36,E_coli_iML1515
+dad_2,external,1,1,0,24,40,E_coli_iML1515
+xtsn,external,1,1,0,18,44,E_coli_iML1515
+adn,external,1,1,0,38,92,E_coli_iML1515
+crn,external,1,1,0,13,46,E_coli_iML1515
+ptrc,external,1,1,4,17,51,E_coli_iML1515
+pacald,external,1,1,0,11,44,E_coli_iML1515
+cd2,external,1,1,0,9,28,M_acetivorans_iVS941
+etoh,external,1,1,0,20,57,E_coli_iML1515
+btn,external,1,1,8,9,41,M_barkeri_iAF692
+ile__L,external,1,1,3,32,78,E_coli_iML1515
+pro__L,external,1,1,6,30,79,E_coli_iML1515
+val__L,external,1,1,3,34,78,E_coli_iML1515
+xyl__D,external,1,1,4,15,42,E_coli_iML1515
+glyc2p,external,1,1,0,11,22,E_coli_iML1515
+arab__L,external,1,1,2,12,46,E_coli_iML1515
+tyrp,external,1,1,0,10,22,E_coli_iML1515
+peamn,external,1,1,0,8,22,E_coli_iML1515
+23dappa,external,1,1,8,17,22,E_coli_iML1515
+g3pg,external,1,1,1,10,22,E_coli_iML1515
+tartr__D,external,1,1,3,8,20,E_coli_iML1515
+galct__D,external,1,1,1,10,23,E_coli_iML1515
+g3pc,external,1,1,1,10,23,E_coli_iML1515
+glcr,external,1,1,3,9,23,E_coli_iML1515
+acnam,external,1,1,7,15,21,E_coli_iML1515
+phe__L,external,1,1,0,20,58,E_coli_iML1515
+tyr__L,external,1,1,0,22,62,E_coli_iML1515
+xan,external,1,1,12,16,50,E_coli_iML1515
+pnto__R,external,1,1,3,24,72,E_coli_iML1515
+etha,external,1,1,11,32,69,E_coli_iML1515
+pser__L,external,1,1,2,10,25,E_coli_iML1515
+din,external,1,1,2,30,39,E_coli_iML1515
+ser__D,external,1,1,10,19,33,E_coli_iML1515
+gln__L,external,1,1,3,10,34,S_cerevisiae_iMM904
+co,external,1,1,0,10,37,M_acetivorans_iVS941
+s,external,1,1,0,3,26,M_barkeri_iAF692
+n2,external,1,1,0,5,27,M_acetivorans_iVS941
+oaa,external,1,1,5,15,74,S_cerevisiae_iMM904
+cu2,external,1,1,0,0,2,M_acetivorans_iVS941
+udpglcur,external,0,0,0,4,4,
+26dap__M,external,0,0,0,0,23,
+acmana,external,0,0,0,0,21,
+sucr,external,0,0,0,0,25,
+tartr__L,external,0,0,0,0,23,
+taur,external,0,0,0,4,47,
+ppt,external,0,0,0,0,22,
+gdp,external,0,0,0,0,22,
+thm,external,0,0,2,0,24,
+tre,external,0,0,4,1,42,
+15dap,external,0,0,0,0,23,
+tma,external,0,0,0,3,44,
+acgam,external,0,0,0,0,24,
+galt,external,0,0,0,0,22,
+gam,external,0,0,0,0,22,
+gbbtn,external,0,0,0,0,21,
+all__D,external,0,0,0,0,22,
+agm,external,0,0,0,0,24,
+ascb__L,external,0,0,0,0,22,
+octa,external,0,0,0,0,25,
+fru,external,0,0,0,0,27,
+man,external,0,0,4,0,23,
+tsul,external,0,0,0,0,30,
+ethso3,external,0,0,0,0,28,
+butso3,external,0,0,0,0,25,
+metsox_S__L,external,0,0,0,0,22,
+sulfac,external,0,0,0,0,25,
+acgal,external,0,0,0,0,22,
+isetac,external,0,0,0,0,28,
+cyan,external,0,0,0,0,23,
+tcynt,external,0,0,0,0,23,
+metsox_R__L,external,0,0,0,0,22,
+mso3,external,0,0,0,0,28,
+4hoxpacd,external,0,0,0,0,23,
+spmd,external,0,0,5,11,71,
+rib__D,external,0,0,0,0,28,
+met__L,external,0,0,1,7,52,
+met__D,external,0,0,0,0,23,
+mnl,external,0,0,0,0,22,
+h2o2,external,0,0,0,18,51,
+aso3,external,0,0,0,0,23,
+manglyc,external,0,0,0,0,22,
+dca,external,0,0,0,0,24,
+dms,external,0,0,0,3,44,
+cys__L,external,0,0,0,6,50,
+LalaDgluMdap,external,0,0,0,0,22,
+cys__D,external,0,0,0,0,23,
+cu,external,0,0,0,0,25,
+hom__L,external,0,0,0,0,23,
+34dhpac,external,0,0,0,0,23,
+acser,external,0,0,0,0,23,
+alaala,external,0,0,0,0,23,
+cgly,external,0,0,0,0,23,
+progly,external,0,0,0,0,23,
+tungs,external,0,0,0,0,25,
+3hpp,external,0,0,0,0,18,
+cm,external,0,0,0,0,19,
+fusa,external,0,0,0,0,18,
+rfamp,external,0,0,0,0,18,
+mincyc,external,0,0,0,0,18,
+doxrbcn,external,0,0,0,0,18,
+sel,external,0,0,0,0,19,
+ttrcyc,external,0,0,0,0,19,
+novbcn,external,0,0,0,0,18,
+slnt,external,0,0,0,0,20,
+ch4,external,0,0,0,3,38,
+chtbs,external,0,0,0,0,18,
+dhps,external,0,0,0,0,16,
+cellb,external,0,0,0,0,18,
+mththf,external,0,0,0,0,16,
+fad,external,0,0,0,0,16,
+2dglc,external,0,0,0,0,16,
+cs1,external,0,0,0,0,16,
+mepn,external,0,0,0,0,16,
+3hpppn,external,0,0,0,7,22,
+3hcinnm,external,0,0,0,7,22,
+glyald,external,0,0,0,13,45,
+12ppd__S,external,0,0,0,7,22,
+xylu__L,external,0,0,0,7,22,
+indole,external,0,0,0,8,23,
+idon__L,external,0,0,0,7,22,
+chol,external,0,0,1,9,29,
+cynt,external,0,0,8,11,26,
+but,external,0,0,0,7,24,
+pppn,external,0,0,0,7,22,
+n2o,external,0,0,0,7,22,
+lipoate,external,0,0,0,3,20,
+glyc__R,external,0,0,0,8,23,
+mmet,external,0,0,1,8,23,
+glcn,external,0,0,0,20,58,
+skm,external,0,0,0,11,34,
+so2,external,0,0,0,8,23,
+hxa,external,0,0,1,7,24,
+ppal,external,0,0,0,12,27,
+12ppd__R,external,0,0,0,6,21,
+orot,external,0,0,0,8,31,
+crn__D,external,0,0,0,3,18,
+5dglcn,external,0,0,0,8,23,
+galctn__L,external,0,0,0,7,22,
+pydx,external,0,0,2,3,18,
+pydxn,external,0,0,2,3,21,
+pydam,external,0,0,1,4,19,
+psuri,external,0,0,0,1,16,
+fmn,external,0,0,0,0,16,
+quin,external,0,0,0,6,25,
+glx,external,0,0,7,5,22,
+tmp,external,0,0,0,0,3,
+gtp,external,0,0,0,0,22,
+fuc__L,external,0,0,0,7,22,
+lyx__L,external,0,0,7,12,22,
+acgal1p,external,0,0,0,0,22,
+acgam1p,external,0,0,0,0,22,
+o2s,external,0,0,0,0,22,
+galctn__D,external,0,0,7,14,24,
+frulys,external,0,0,0,8,22,
+psclys,external,0,0,0,16,22,
+sq,external,0,0,1,2,16,
+ala_B,external,0,0,1,8,25,
+mal__D,external,0,0,1,7,22,
+rmn,external,0,0,2,13,22,
+anhgm,external,0,0,7,14,22,
+tym,external,0,0,0,0,22,
+dopa,external,0,0,0,0,23,
+gal_bD,external,0,0,2,7,22,
+gal1p,external,0,0,2,7,22,
+lcts,external,0,0,2,8,23,
+pser__D,external,0,0,0,0,3,
+2pglyc,external,0,0,0,0,3,
+dxylnt,external,0,0,0,10,16,
+chor,external,0,0,0,0,4,
+man1p,external,0,0,0,0,3,
+g6p,external,0,0,0,5,7,
+6pgc,external,0,0,0,0,3,
+dimp,external,0,0,0,10,21,
+gmp,external,0,0,0,4,18,
+dcmp,external,0,0,0,8,19,
+damp,external,0,0,0,9,19,
+ribflv,external,0,0,8,1,8,
+2hxmp,external,0,0,0,0,3,
+hqn,external,0,0,0,0,3,
+argp,external,0,0,0,0,3,
+btd_RR,external,0,0,0,5,30,
+arab__D,external,0,0,0,3,25,
+tmao,external,0,0,0,0,42,
+hg2,external,0,0,0,0,26,
+5mtr,external,0,0,0,0,21,
+thym,external,0,0,2,8,68,
+dmso,external,0,0,0,20,42,
+fald,external,0,0,0,12,42,
+ppa,external,0,0,0,9,30,
+2ddglcn,external,0,0,0,8,25,
+glyb,external,0,0,0,13,33,
+ura,external,0,0,8,12,30,
+galur,external,0,0,1,9,30,
+abt__L,external,0,0,0,0,6,
+urate,external,0,0,2,2,34,
+2pg,external,0,0,0,0,8,
+fol,external,0,0,4,8,36,
+srb__L,external,0,0,0,4,26,
+sbt__D,external,0,0,7,9,68,
+acac,external,0,0,0,9,30,
+glu__D,external,0,0,0,0,9,
+ump,external,0,0,0,5,13,
+gal,external,0,0,32,26,85,
+glyclt,external,0,0,0,15,42,
+gsn,external,0,0,0,25,100,
+man6p,external,0,0,0,4,36,
+dha,external,0,0,0,7,62,
+amp,external,0,0,0,17,12,
+pac,external,0,0,0,4,30,
+3ntym,external,0,0,0,0,1,
+uacgam,external,0,0,0,3,6,
+udpacgal,external,0,0,0,4,6,
+raffin,external,0,0,0,0,2,
+salcn,external,0,0,0,0,2,
+3hoxpac,external,0,0,0,0,2,
+6apa,external,0,0,0,0,2,
+4hoxpac,external,0,0,0,0,7,
+peng,external,0,0,0,0,2,
+galam,external,0,0,0,0,2,
+fruur,external,0,0,0,4,7,
+13ppd,external,0,0,0,0,1,
+4hphac,external,0,0,0,2,24,
+bz,external,0,0,0,0,7,
+trp__L,external,0,0,3,11,41,
+gthrd,external,0,0,9,10,28,
+gcald,external,0,0,0,8,44,
+unknown_rbfdeg,external,0,0,0,2,22,
+mma,external,0,0,0,2,22,
+actn__R,external,0,0,0,3,25,
+ch4s,external,0,0,0,3,24,
+dma,external,0,0,0,2,22,
+unknown_cbl1deg,external,0,0,0,2,22,
+ind3ac,external,0,0,0,2,23,
+ppi,external,0,0,0,0,3,
+2dhglcn,external,0,0,0,0,7,
+aso4,external,0,0,0,0,3,
+4hptn,external,0,0,0,0,1,
+4oxptn,external,0,0,0,0,1,
+3mb,external,0,0,0,0,3,
+crtn,external,0,0,0,0,1,
+5mcsn,external,0,0,0,0,1,
+ag,external,0,0,0,0,1,
+34dhphe,external,0,0,0,0,1,
+4hpro_LT,external,0,0,0,0,1,
+hgentis,external,0,0,0,0,1,
+ga,external,0,0,0,0,4,
+2ameph,external,0,0,0,0,4,
+catechol,external,0,0,0,0,4,
+dmgly,external,0,0,0,0,1,
+hcys__L,external,0,0,0,0,1,
+pheme,external,0,0,0,0,1,
+oxa,external,0,0,0,0,3,
+13dampp,external,0,0,0,0,1,
+carn,external,0,0,0,0,1,
+cro4,external,0,0,0,0,3,
+chols,external,0,0,0,0,4,
+5g2oxpt,external,0,0,0,0,1,
+4hpro_DC,external,0,0,0,0,1,
+pea,external,0,0,0,0,3,
+alatrp,external,0,0,0,0,1,
+alathr,external,0,0,0,0,1,
+dmso2,external,0,0,0,0,1,
+ecto__L,external,0,0,0,0,1,
+pro__D,external,0,0,0,0,1,
+gudptn,external,0,0,0,0,1,
+val__D,external,0,0,0,0,1,
+glygly,external,0,0,0,0,1,
+balabala,external,0,0,0,0,1,
+orn__D,external,0,0,0,0,1,
+glygln,external,0,0,0,0,1,
+glyser,external,0,0,0,0,1,
+hisgly,external,0,0,0,0,1,
+dgudbutn,external,0,0,0,0,1,
+alaleu,external,0,0,0,0,1,
+alahis,external,0,0,0,0,1,
+balamd,external,0,0,0,0,1,
+5aptn,external,0,0,0,0,1,
+Ncbmpts,external,0,0,0,0,1,
+pta,external,0,0,0,0,3,
+gudac,external,0,0,0,0,1,
+glymet,external,0,0,0,0,1,
+balagly,external,0,0,0,0,1,
+balaleu,external,0,0,0,0,1,
+leu__D,external,0,0,0,0,1,
+hishis,external,0,0,0,0,1,
+leuleu,external,0,0,0,0,1,
+glyglu,external,0,0,0,0,1,
+lys__D,external,0,0,0,0,1,
+asn__D,external,0,0,0,0,1,
+glycol,external,0,0,0,0,1,
+glyphe,external,0,0,0,0,1,
+balaala,external,0,0,0,0,1,
+5oxpro,external,0,0,0,0,1,
+pentso3,external,0,0,0,0,4,
+arg__D,external,0,0,0,0,1,
+34dhcinm,external,0,0,0,0,4,
+apc,external,0,0,0,0,1,
+3h4atb,external,0,0,0,0,1,
+R_3hhdca,external,0,0,0,0,1,
+confrl,external,0,0,0,0,4,
+pptrn,external,0,0,0,0,1,
+p_xyl,external,0,0,0,0,4,
+R_3hhxa,external,0,0,0,0,1,
+cro2,external,0,0,0,0,1,
+pyovd_kt,external,0,0,0,0,1,
+tol,external,0,0,0,0,6,
+R_3hnonaa,external,0,0,0,0,1,
+R_3hdd6e,external,0,0,0,0,1,
+R_3hhpa,external,0,0,0,0,1,
+vanln,external,0,0,0,0,4,
+R_3hcmrs7e,external,0,0,0,0,1,
+biliverd,external,0,0,0,0,1,
+R_3hpdeca,external,0,0,0,0,1,
+R_3htd58e,external,0,0,0,0,1,
+cinnm,external,0,0,0,0,1,
+glutar,external,0,0,0,0,1,
+R_3htd5e,external,0,0,0,0,1,
+R_3h6atha,external,0,0,0,0,1,
+mtsoxin,external,0,0,0,0,1,
+R_3hdcaa,external,0,0,0,0,1,
+R3hdec4e,external,0,0,0,0,1,
+R_3hpnona,external,0,0,0,0,1,
+R_3h4atba,external,0,0,0,0,1,
+pb2,external,0,0,0,0,1,
+T4hcinnm,external,0,0,0,0,4,
+fer,external,0,0,0,0,4,
+R_3hphpa,external,0,0,0,0,1,
+R_3hpocta,external,0,0,0,0,1,
+R_3hpt,external,0,0,0,0,1,
+acmtsoxin,external,0,0,0,0,1,
+R_3httdca,external,0,0,0,0,1,
+R_3hocta,external,0,0,0,0,1,
+R_3hdda,external,0,0,0,0,1,
+R_3hppta,external,0,0,0,0,1,
+vanlt,external,0,0,0,0,4,
+m_xyl,external,0,0,0,0,4,
+R_3hpba,external,0,0,0,0,1,
+bhb,external,0,0,0,0,1,
+R_3hphxa,external,0,0,0,0,1,
+sbo3,external,0,0,0,0,1,
+R_3hdd5ea,external,0,0,0,0,1,
+o_xyl,external,0,0,0,0,1,
+acpptrn,external,0,0,0,0,1,
+tyr__D,external,0,0,0,0,1,
+pyovd,external,0,0,0,0,1,
+phpyr,external,0,0,0,0,2,
+4hbz,external,0,0,0,0,7,
+3oxoadp,external,0,0,0,0,8,
+25dkglcn,external,0,0,0,0,2,
+d2one,external,0,0,0,0,2,
+d4one,external,0,0,0,0,2,
+n2one,external,0,0,0,0,2,
+d3one,external,0,0,0,0,2,
+und2one,external,0,0,0,0,2,
+tnt,external,0,0,0,0,3,
+34dhbz,external,0,0,0,0,7,
+ddca,external,0,0,0,0,3,
+hdca,external,0,0,7,2,25,
+ttdca,external,0,0,8,6,44,
+acon_C,external,0,0,0,0,6,
+hdcea,external,0,0,4,0,20,
+fecost,external,0,0,0,1,19,
+3mop,external,0,0,0,2,19,
+5aop,external,0,0,4,0,20,
+xylt,external,0,0,0,2,20,
+2hb,external,0,0,0,1,19,
+sbt__L,external,0,0,0,2,20,
+nadp,external,0,0,0,1,19,
+2mbald,external,0,0,0,2,21,
+3mbald,external,0,0,0,1,19,
+2mppal,external,0,0,0,1,19,
+id3acald,external,0,0,0,2,21,
+3c3hmp,external,0,0,0,1,19,
+8aonn,external,0,0,0,2,20,
+dttp,external,0,0,0,3,20,
+epist,external,0,0,0,1,19,
+zymst,external,0,0,0,2,20,
+lanost,external,0,0,0,1,19,
+abt,external,0,0,0,2,20,
+dann,external,0,0,0,2,20,
+2phetoh,external,0,0,0,1,19,
+2mbtoh,external,0,0,0,1,19,
+ind3eth,external,0,0,0,1,19,
+iamoh,external,0,0,0,1,19,
+ergst,external,0,0,0,2,20,
+ibutoh,external,0,0,0,1,19,
+dxyl,external,0,0,0,0,3,
+cysi__L,external,0,0,0,0,3,
+4hthr,external,0,0,0,0,3,
+feroxBfe,external,0,0,0,0,2,
+feroxEfe,external,0,0,0,0,2,
+tet,external,0,0,0,0,3,
+tag__D,external,0,0,0,0,3,
+guln__L,external,0,0,0,0,3,
+feroxB,external,0,0,0,0,2,
+salchsx,external,0,0,0,0,3,
+feroxE,external,0,0,0,0,2,
+airs,external,0,0,0,0,3,
+frmd,external,0,0,0,0,3,
+drib,external,0,0,0,0,3,
+remnant1,external,0,0,0,0,2,
+feroxG,external,0,0,0,0,2,
+rnam,external,0,0,0,0,1,
+3pg,external,0,0,0,0,2,
+pep,external,0,0,0,0,5,
+23dhb,external,0,0,0,0,1,
+icit,external,0,0,0,0,4,
+alltn,external,0,0,0,0,8,
+h2s,external,0,0,0,0,2,
+arbtn_fe3,external,0,0,0,0,2,
+cpgn,external,0,0,0,0,2,
+fe3hox,external,0,0,0,0,2,
+fecrm,external,0,0,0,0,2,
+feoxam,external,0,0,0,0,2,
+glcglyc,external,0,0,0,0,4,
+hco3,external,0,0,0,0,4,
+fe,external,0,0,0,0,1,
+h,external,0,0,3,0,0,
+ca2,external,0,0,0,1,2,
+mg2,external,0,0,0,1,2,
+h2o,external,0,0,0,0,3,
+cl,external,0,0,1,0,2,
+k,external,0,0,0,2,2,
+lac-L,external,0,0,0,0,3,
+h2,external,0,0,2,13,13,
+glc__D,external,0,0,0,0,1,
+ac,external,0,0,0,0,1,
+nh4,external,0,0,0,0,1,
+murein5p5p,external,0,0,0,0,2,
+uaagmda,external,0,0,0,0,2,
+murein5p4p,external,0,0,0,0,2,
+murein5p5p5p,external,0,0,0,0,2,
+murein5px4p,external,0,0,0,0,2,
+murein5px4px4p,external,0,0,0,0,2,
+ad,external,0,0,0,0,4,
+meglyxyl,external,0,0,0,0,2,
+lido,external,0,0,0,0,2,
+5fthf,external,0,0,0,0,4,
+cital,external,0,0,0,0,2,
+5flura,external,0,0,0,0,2,
+6mpur,external,0,0,0,0,2,
+tega,external,0,0,0,0,2,
+tgua,external,0,0,0,0,2,
+alltt,external,0,0,0,0,4,
+4hbald,external,0,0,0,0,2,
+bzalc,external,0,0,0,0,2,
+bzal,external,0,0,0,0,4,
+phenol,external,0,0,0,0,2,
+ppoh,external,0,0,0,0,2,
+4hba,external,0,0,0,0,4,
+2obut,external,0,0,0,0,2,
+ibt,external,0,0,0,0,2,
+Lcyst,external,0,0,0,0,2,
+btoh,external,0,0,0,0,2,
+4crsol,external,0,0,0,0,6,
+aa,external,0,0,0,0,2,
+pime,external,0,0,0,0,2,
+2hxic__L,external,0,0,0,0,2,
+2mba,external,0,0,0,0,2,
+2mpa,external,0,0,0,0,2,
+3mbal,external,0,0,0,0,2,
+3mba,external,0,0,0,0,2,
+diact,external,0,0,0,0,2,
+glcn__D,external,0,0,0,0,2,
+orn__L,external,0,0,0,0,4,
+amet,external,0,0,1,0,4,
+ocdca,external,0,0,5,0,2,
+ocdcea,external,0,0,4,0,2,
+lnlc,external,0,0,0,0,2,
+4ahmmp,external,0,0,0,0,2,
+ocdcya,external,0,0,2,0,0,

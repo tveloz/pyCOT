@@ -1,0 +1,390 @@
+id,side,class,n_species,elementary,organization,host_depends_on,interface_rxn,n_host_rxn,n_iface_rxn,n_novel_metabolic_rxn,n_novel_rxn,n_reactions_beyond_E0,n_symb_rxn,novel_host_rxn,novel_symb_rxn,symb_depends_on,species_beyond_E0
+I0,host,host,2,True,True,,,2,0,,,2,0,,,,cit_c icit_c
+I1,host,host,2,True,True,,,2,0,,,2,0,,,,cobya_c copre8_c
+I2,host,host,2,True,True,,,2,0,,,2,0,,,,fprica_c imp_c
+I3,host,host,2,True,True,,,2,0,,,2,0,,,,5aizc_c 5caiz_c
+I4,host,host,2,True,True,,,2,0,,,2,0,,,,dcmp_c dump_c
+I5,host,host,2,True,True,,,2,0,,,2,0,,,,cbasp_c dhor__S_c
+I6,host,host,2,True,True,,,2,0,,,2,0,,,,3dhq_c 3dhsk_c
+I7,host,host,2,True,True,,,2,0,,,2,0,,,,fdox_c fdred_c
+I8,host,host,2,True,True,,,2,0,,,2,0,,,,formh4spt_c menylh4spt_c
+I9,host,host,2,True,True,,,2,0,,,2,0,,,,fum_c mal__L_c
+I10,host,host,2,True,True,,,2,0,,,2,0,,,,gam1p_c gam6p_c
+I11,host,host,2,True,True,,,2,0,,,2,0,,,,1pyr5c_c glu5sa_c
+I12,host,host,2,True,True,,,2,0,,,2,0,,,,10fthf_c methf_c
+I13,symbiont,symbiont,2,True,True,,,0,0,,,2,2,,,,cit_c__endo icit_c__endo
+I14,symbiont,symbiont,2,True,True,,,0,0,,,2,2,,,,cobya_c__endo copre8_c__endo
+I15,symbiont,symbiont,2,True,True,,,0,0,,,2,2,,,,fprica_c__endo imp_c__endo
+I16,symbiont,symbiont,2,True,True,,,0,0,,,2,2,,,,5aizc_c__endo 5caiz_c__endo
+I17,symbiont,symbiont,2,True,True,,,0,0,,,2,2,,,,dcmp_c__endo dump_c__endo
+I18,symbiont,symbiont,2,True,True,,,0,0,,,2,2,,,,cbasp_c__endo dhor__S_c__endo
+I19,symbiont,symbiont,2,True,True,,,0,0,,,2,2,,,,3dhq_c__endo 3dhsk_c__endo
+I20,symbiont,symbiont,2,True,True,,,0,0,,,2,2,,,,fdox_c__endo fdred_c__endo
+I21,symbiont,symbiont,2,True,True,,,0,0,,,2,2,,,,formh4spt_c__endo menylh4spt_c__endo
+I22,symbiont,symbiont,2,True,True,,,0,0,,,2,2,,,,fum_c__endo mal__L_c__endo
+I23,symbiont,symbiont,2,True,True,,,0,0,,,2,2,,,,gam1p_c__endo gam6p_c__endo
+I24,symbiont,symbiont,2,True,True,,,0,0,,,2,2,,,,1pyr5c_c__endo glu5sa_c__endo
+I25,symbiont,symbiont,2,True,True,,,0,0,,,2,2,,,,10fthf_c__endo methf_c__endo
+I26,host,host,3,True,True,,,2,0,,,2,0,,,,adn_c ahcys_c hcys__L_c
+I27,host,host,3,True,True,,,4,0,,,4,0,,,,Rh2cit_c h2acon_C_c tih2cit_c
+I28,host,host,3,True,True,,,4,0,,,4,0,,,,Rh3cit_c h3acon_C_c tih3cit_c
+I29,host,host,3,True,False,,,3,0,,,3,0,,,,f420_2_c f420_2h2_c o2_c
+I30,host,host,3,True,True,,,4,0,,,4,0,,,,2ippm_c 3c2hmp_c 3c3hmp_c
+I31,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,actn__R_c actn__R_c__endo actn__R_e
+I32,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,unknown_rbfdeg_c unknown_rbfdeg_c__endo unknown_rbfdeg_e
+I33,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,s_c s_c__endo s_e
+I34,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,unknown_cbl1deg_c unknown_cbl1deg_c__endo unknown_cbl1deg_e
+I35,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,co_c co_c__endo co_e
+I36,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,urea_c urea_c__endo urea_e
+I37,symbiont,symbiont,3,True,True,,,0,0,,,2,2,,,,adn_c__endo ahcys_c__endo hcys__L_c__endo
+I38,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,gcald_c gcald_c__endo gcald_e
+I39,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,ala__L_c ala__L_c__endo ala__L_e
+I40,symbiont,symbiont,3,True,True,,,0,0,,,4,4,,,,Rh2cit_c__endo h2acon_C_c__endo tih2cit_c__endo
+I41,symbiont,symbiont,3,True,True,,,0,0,,,4,4,,,,Rh3cit_c__endo h3acon_C_c__endo tih3cit_c__endo
+I42,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,ch4s_c ch4s_c__endo ch4s_e
+I43,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,ch4_c ch4_c__endo ch4_e
+I44,symbiont,symbiont,3,True,False,,,0,0,,,3,3,,,,f420_2_c__endo f420_2h2_c__endo o2_c__endo
+I45,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,dma_c dma_c__endo dma_e
+I46,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,dms_c dms_c__endo dms_e
+I47,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,mma_c mma_c__endo mma_e
+I48,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,etha_c etha_c__endo etha_e
+I49,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,glyald_c glyald_c__endo glyald_e
+I50,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,gly_c gly_c__endo gly_e
+I51,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,glcn_c glcn_c__endo glcn_e
+I52,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,fol_c fol_c__endo fol_e
+I53,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,4hphac_c 4hphac_c__endo 4hphac_e
+I54,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,glyc_c glyc_c__endo glyc_e
+I55,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,ile__L_c ile__L_c__endo ile__L_e
+I56,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,ind3ac_c ind3ac_c__endo ind3ac_e
+I57,symbiont,symbiont,3,True,True,,,0,0,,,4,4,,,,2ippm_c__endo 3c2hmp_c__endo 3c3hmp_c__endo
+I58,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,leu__L_c leu__L_c__endo leu__L_e
+I59,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,val__L_c val__L_c__endo val__L_e
+I60,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,n2_c n2_c__endo n2_e
+I61,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,pac_c pac_c__endo pac_e
+I62,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,pnto__R_c pnto__R_c__endo pnto__R_e
+I63,hybrid,juxtaposed,3,True,False,,,3,0,0,0,5,2,,,,tma_c tma_c__endo tma_e
+I64,host,host,4,True,False,,,3,0,,,3,0,,,,dadp_c damp_c datp_c pi_c
+I65,host,host,4,True,True,,,2,0,,,2,0,,,,S2hglut_c akg_c nad_c nadh_c
+I66,host,host,4,True,True,,,2,0,,,2,0,,,,2ppoh_c acetone_c nadp_c nadph_c
+I67,host,host,4,True,True,,,2,0,,,2,0,,,,acald_c etoh_c nadp_c nadph_c
+I68,host,host,4,True,True,,,2,0,,,2,0,,,,8aonn_c amet_c amob_c dann_c
+I69,host,host,4,True,True,,,2,0,,,2,0,,,,dhf_c nadp_c nadph_c thf_c
+I70,host,host,4,True,True,,,2,0,,,2,0,,,,dkfp_c dkmp_c nad_c nadh_c
+I71,host,host,4,True,True,,,2,0,,,2,0,,,,2dr1p_c duri_c pi_c ura_c
+I72,host,host,4,True,False,,,3,0,,,3,0,,,,com_c h4spt_c mcom_c mh4spt_c
+I73,host,host,4,False,True,,,4,0,,,4,0,,,,fdox_c fdred_c formmfr_b_c mfr_b_c
+I74,host,host,4,True,True,,,2,0,,,2,0,,,,aspsa_c hom__L_c nadp_c nadph_c
+I75,host,host,4,True,True,,,2,0,,,2,0,,,,gthox_c gthrd_c nadp_c nadph_c
+I76,host,host,4,True,False,,,3,0,,,3,0,,,,ala_B_c carn_c his__L_c hista_c
+I77,host,host,4,True,True,,,6,0,,,6,0,,,,Shcit_c hacon_C_c hacon_T_c ihcit_T_c
+I78,host,host,4,True,True,,,2,0,,,2,0,,,,2dr1p_c pi_c thym_c thymd_c
+I79,host,host,4,True,True,,,4,0,,,4,0,,,,acmana_c uacgam_c uacmam_c udp_c
+I80,symbiont,symbiont,4,True,False,,,0,0,,,3,3,,,,dadp_c__endo damp_c__endo datp_c__endo pi_c__endo
+I81,symbiont,symbiont,4,True,True,,,0,0,,,2,2,,,,S2hglut_c__endo akg_c__endo nad_c__endo nadh_c__endo
+I82,symbiont,symbiont,4,True,True,,,0,0,,,2,2,,,,2ppoh_c__endo acetone_c__endo nadp_c__endo nadph_c__endo
+I83,symbiont,symbiont,4,True,True,,,0,0,,,2,2,,,,acald_c__endo etoh_c__endo nadp_c__endo nadph_c__endo
+I84,symbiont,symbiont,4,True,True,,,0,0,,,2,2,,,,8aonn_c__endo amet_c__endo amob_c__endo dann_c__endo
+I85,symbiont,symbiont,4,True,True,,,0,0,,,2,2,,,,dhf_c__endo nadp_c__endo nadph_c__endo thf_c__endo
+I86,symbiont,symbiont,4,True,True,,,0,0,,,2,2,,,,dkfp_c__endo dkmp_c__endo nad_c__endo nadh_c__endo
+I87,symbiont,symbiont,4,True,True,,,0,0,,,2,2,,,,2dr1p_c__endo duri_c__endo pi_c__endo ura_c__endo
+I88,symbiont,symbiont,4,True,False,,,0,0,,,3,3,,,,com_c__endo h4spt_c__endo mcom_c__endo mh4spt_c__endo
+I89,symbiont,symbiont,4,False,True,,,0,0,,,4,4,,,,fdox_c__endo fdred_c__endo formmfr_b_c__endo mfr_b_c__endo
+I90,symbiont,symbiont,4,True,True,,,0,0,,,2,2,,,,aspsa_c__endo hom__L_c__endo nadp_c__endo nadph_c__endo
+I91,symbiont,symbiont,4,True,True,,,0,0,,,2,2,,,,gthox_c__endo gthrd_c__endo nadp_c__endo nadph_c__endo
+I92,symbiont,symbiont,4,True,False,,,0,0,,,3,3,,,,ala_B_c__endo carn_c__endo his__L_c__endo hista_c__endo
+I93,symbiont,symbiont,4,True,True,,,0,0,,,6,6,,,,Shcit_c__endo hacon_C_c__endo hacon_T_c__endo ihcit_T_c__endo
+I94,symbiont,symbiont,4,True,True,,,0,0,,,2,2,,,,2dr1p_c__endo pi_c__endo thym_c__endo thymd_c__endo
+I95,symbiont,symbiont,4,True,True,,,0,0,,,4,4,,,,acmana_c__endo uacgam_c__endo uacmam_c__endo udp_c__endo
+I96,host,host,5,True,True,,,2,0,,,2,0,,,,acg5p_c acg5sa_c nadp_c nadph_c pi_c
+I97,host,host,5,True,False,,,3,0,,,3,0,,,,23dhmp_c 2ahbut_c 3mop_c nadp_c nadph_c
+I98,host,host,5,False,False,,,5,0,,,5,0,,,,f420_2_c f420_2h2_c nadp_c nadph_c o2_c
+I99,host,host,5,False,True,,,4,0,,,4,0,,,,2obut_c coa_c fdox_c fdred_c ppcoa_c
+I100,host,host,5,False,True,,,4,0,,,4,0,,,,formh4spt_c formmfr_b_c h4spt_c menylh4spt_c mfr_b_c
+I101,host,host,5,False,True,,,4,0,,,4,0,,,,fum_c mal__L_c nadp_c nadph_c oaa_c
+I102,host,host,5,True,False,,,4,0,,,4,0,,,,glc__D_c glycogen_c udp_c udpg_c udpgal_c
+I103,host,host,5,False,True,,,4,0,,,4,0,,,,coa_c fdox_c fdred_c indaccoa_c indpyr_c
+I104,host,host,5,False,True,,,4,0,,,4,0,,,,coa_c fdox_c fdred_c phaccoa_c phpyr_c
+I105,host,host,5,False,True,,,4,0,,,4,0,,,,34hpp_c coa_c fdox_c fdred_c hphaccoa_c
+I106,host,host,5,False,True,,,4,0,,,4,0,,,,10fthf_c fgam_c gar_c methf_c thf_c
+I107,host,host,5,False,True,,,4,0,,,4,0,,,,akg_c coa_c fdox_c fdred_c succoa_c
+I108,host,host,5,False,True,,,4,0,,,4,0,,,,3dhq_c 3dhsk_c nadp_c nadph_c skm_c
+I109,host,host,5,True,False,,,3,0,,,3,0,,,,2saa_c 3spyr_c nadp_c nadph_c sl__L_c
+I110,host,host,5,True,False,,,4,0,,,4,0,,,,2saa_c 3spyr_c nad_c nadh_c sl__L_c
+I111,host,host,5,False,True,,,4,0,,,4,0,,,,3mob_c coa_c fdox_c fdred_c ibcoa_c
+I112,hybrid,juxtaposed,5,False,False,,,3,0,0,0,7,4,,,,btn_c__endo dtbt_c__endo s_c s_c__endo s_e
+I113,hybrid,juxtaposed,5,True,False,,,4,0,0,0,7,3,,,,4abut_c 4abut_c__endo glu__L_c glu__L_c__endo glu__L_e
+I114,symbiont,symbiont,5,True,True,,,0,0,,,2,2,,,,acg5p_c__endo acg5sa_c__endo nadp_c__endo nadph_c__endo pi_c__endo
+I115,hybrid,juxtaposed,5,True,False,,,5,0,0,0,9,4,,,,36dahx_c 36dahx_c__endo lys__L_c lys__L_c__endo lys__L_e
+I116,symbiont,symbiont,5,True,False,,,0,0,,,3,3,,,,23dhmp_c__endo 2ahbut_c__endo 3mop_c__endo nadp_c__endo nadph_c__endo
+I117,symbiont,symbiont,5,False,False,,,0,0,,,5,5,,,,f420_2_c__endo f420_2h2_c__endo nadp_c__endo nadph_c__endo o2_c__endo
+I118,symbiont,symbiont,5,False,True,,,0,0,,,4,4,,,,2obut_c__endo coa_c__endo fdox_c__endo fdred_c__endo ppcoa_c__endo
+I119,hybrid,juxtaposed,5,False,False,,,5,0,0,0,7,2,,,,acald_c gly_c gly_c__endo gly_e thr__L_c
+I120,hybrid,juxtaposed,5,False,False,,,3,0,0,0,7,4,,,,acald_c__endo gly_c gly_c__endo gly_e thr__L_c__endo
+I121,symbiont,symbiont,5,False,True,,,0,0,,,4,4,,,,formh4spt_c__endo formmfr_b_c__endo h4spt_c__endo menylh4spt_c__endo mfr_b_c__endo
+I122,symbiont,symbiont,5,False,True,,,0,0,,,4,4,,,,fum_c__endo mal__L_c__endo nadp_c__endo nadph_c__endo oaa_c__endo
+I123,symbiont,symbiont,5,True,False,,,0,0,,,4,4,,,,glc__D_c__endo glycogen_c__endo udp_c__endo udpg_c__endo udpgal_c__endo
+I124,symbiont,symbiont,5,False,True,,,0,0,,,4,4,,,,coa_c__endo fdox_c__endo fdred_c__endo indaccoa_c__endo indpyr_c__endo
+I125,symbiont,symbiont,5,False,True,,,0,0,,,4,4,,,,coa_c__endo fdox_c__endo fdred_c__endo phaccoa_c__endo phpyr_c__endo
+I126,symbiont,symbiont,5,False,True,,,0,0,,,4,4,,,,34hpp_c__endo coa_c__endo fdox_c__endo fdred_c__endo hphaccoa_c__endo
+I127,symbiont,symbiont,5,False,True,,,0,0,,,4,4,,,,10fthf_c__endo fgam_c__endo gar_c__endo methf_c__endo thf_c__endo
+I128,symbiont,symbiont,5,False,True,,,0,0,,,4,4,,,,akg_c__endo coa_c__endo fdox_c__endo fdred_c__endo succoa_c__endo
+I129,symbiont,symbiont,5,False,True,,,0,0,,,4,4,,,,3dhq_c__endo 3dhsk_c__endo nadp_c__endo nadph_c__endo skm_c__endo
+I130,symbiont,symbiont,5,True,False,,,0,0,,,3,3,,,,2saa_c__endo 3spyr_c__endo nadp_c__endo nadph_c__endo sl__L_c__endo
+I131,symbiont,symbiont,5,True,False,,,0,0,,,4,4,,,,2saa_c__endo 3spyr_c__endo nad_c__endo nadh_c__endo sl__L_c__endo
+I132,symbiont,symbiont,5,False,True,,,0,0,,,4,4,,,,3mob_c__endo coa_c__endo fdox_c__endo fdred_c__endo ibcoa_c__endo
+I133,host,host,6,True,False,,,5,0,,,5,0,,,,aacoa_c accoa_c actp_c coa_c hmgcoa_c pi_c
+I134,host,host,6,False,True,,,6,0,,,6,0,,,,10fthf_c aicar_c fprica_c imp_c methf_c thf_c
+I135,host,host,6,True,False,,,6,0,,,6,0,,,,2pg_c 3pg_c pep_c pi_c sl__L_c slp__L_c
+I136,hybrid,juxtaposed,6,False,False,,,7,0,0,0,12,5,,,,actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e
+I137,hybrid,juxtaposed,6,False,False,,,5,0,0,0,7,2,,,,8aonn_c ala__L_c ala__L_c__endo ala__L_e coa_c pmcoa_c
+I138,hybrid,juxtaposed,6,False,False,,,3,0,0,0,7,4,,,,8aonn_c__endo ala__L_c ala__L_c__endo ala__L_e coa_c__endo pmcoa_c__endo
+I139,symbiont,symbiont,6,True,False,,,0,0,,,5,5,,,,aacoa_c__endo accoa_c__endo actp_c__endo coa_c__endo hmgcoa_c__endo pi_c__endo
+I140,symbiont,symbiont,6,False,True,,,0,0,,,6,6,,,,10fthf_c__endo aicar_c__endo fprica_c__endo imp_c__endo methf_c__endo thf_c__endo
+I141,symbiont,symbiont,6,True,False,,,0,0,,,6,6,,,,2pg_c__endo 3pg_c__endo pep_c__endo pi_c__endo sl__L_c__endo slp__L_c__endo
+I142,host,host,7,True,False,,,5,0,,,5,0,,,,aacoa_c accoa_c achms_c coa_c hcys__L_c hmgcoa_c hom__L_c
+I143,hybrid,novel,7,False,False,,,5,0,0,1,10,5,,R31__endo,btn_c,btn_c btn_c__endo dtbt_c dtbt_c__endo s_c s_c__endo s_e
+I144,symbiont,symbiont,7,True,False,,,0,0,,,5,5,,,,aacoa_c__endo accoa_c__endo achms_c__endo coa_c__endo hcys__L_c__endo hmgcoa_c__endo hom__L_c__endo
+I145,host,host,8,True,False,,,10,0,,,10,0,,,,f6p_c g1p_c g6p_c inost_c man1p_c man6p_c mi1p__D_c pi_c
+I146,host,host,8,False,False,,,6,0,,,6,0,,,,glc__D_c glycogen_c nad_c nadh_c udp_c udpg_c udpgal_c udpglcur_c
+I147,symbiont,symbiont,8,True,False,,,0,0,,,23,23,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo pi_c__endo ppi_c__endo pppi_c__endo
+I148,hybrid,juxtaposed,8,False,False,,,8,0,0,0,10,2,,,,agm_c arg__L_c citr__L_c hspmd_c ptrc_c urea_c urea_c__endo urea_e
+I149,hybrid,juxtaposed,8,False,False,,,3,0,0,0,10,7,,,,agm_c__endo arg__L_c__endo citr__L_c__endo hspmd_c__endo ptrc_c__endo urea_c urea_c__endo urea_e
+I150,symbiont,symbiont,8,False,False,,,0,0,,,6,6,,,,1pyr5c_c__endo fprica_c__endo glu5sa_c__endo imp_c__endo nad_c__endo nadh_c__endo pro__L_c__endo xmp_c__endo
+I151,symbiont,symbiont,8,True,False,,,0,0,,,10,10,,,,f6p_c__endo g1p_c__endo g6p_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo pi_c__endo
+I152,symbiont,symbiont,8,False,False,,,0,0,,,6,6,,,,glc__D_c__endo glycogen_c__endo nad_c__endo nadh_c__endo udp_c__endo udpg_c__endo udpgal_c__endo udpglcur_c__endo
+I153,hybrid,juxtaposed,9,False,False,,,7,0,0,0,10,3,,,,4abut_c 4abut_c__endo akg_c glu__L_c glu__L_c__endo glu__L_e phe__L_c phpyr_c sucsal_c
+I154,hybrid,juxtaposed,9,False,False,,,7,0,0,0,10,3,,,,4abut_c 4abut_c__endo akg_c glu__L_c glu__L_c__endo glu__L_e indpyr_c sucsal_c trp__L_c
+I155,hybrid,juxtaposed,9,False,False,,,7,0,0,0,10,3,,,,34hpp_c 4abut_c 4abut_c__endo akg_c glu__L_c glu__L_c__endo glu__L_e sucsal_c tyr__L_c
+I156,hybrid,juxtaposed,9,False,True,,,7,0,0,0,9,2,,,,ch4_c ch4_c__endo ch4_e cob_c com_c hsfd_c mcom_c mphen_c mphenh2_c
+I157,hybrid,juxtaposed,9,False,False,,,4,0,0,0,10,6,,,,4abut_c 4abut_c__endo akg_c__endo glu__L_c glu__L_c__endo glu__L_e phe__L_c__endo phpyr_c__endo sucsal_c__endo
+I158,hybrid,novel,9,False,False,,,6,0,0,1,7,1,,R675__endo,pro__L_c,1pyr5c_c fprica_c glu5sa_c imp_c nad_c nadh_c pro__L_c pro__L_c__endo xmp_c
+I159,symbiont,symbiont,9,False,False,,,0,0,,,6,6,,,,1pyr5c_c__endo acald_c__endo etoh_c__endo glu5sa_c__endo nad_c__endo nadh_c__endo nadp_c__endo nadph_c__endo pro__L_c__endo
+I160,symbiont,symbiont,9,False,False,,,0,0,,,8,8,,,,1pyr5c_c__endo Rh2cit_c__endo glu5sa_c__endo h2acon_C_c__endo nad_c__endo nadh_c__endo ohepa_c__endo pro__L_c__endo tih2cit_c__endo
+I161,hybrid,juxtaposed,9,False,False,,,4,0,0,0,10,6,,,,4abut_c 4abut_c__endo akg_c__endo glu__L_c glu__L_c__endo glu__L_e indpyr_c__endo sucsal_c__endo trp__L_c__endo
+I162,hybrid,juxtaposed,9,False,False,,,4,0,0,0,10,6,,,,34hpp_c__endo 4abut_c 4abut_c__endo akg_c__endo glu__L_c glu__L_c__endo glu__L_e sucsal_c__endo tyr__L_c__endo
+I163,hybrid,juxtaposed,9,False,True,,,3,0,0,0,9,6,,,,ch4_c ch4_c__endo ch4_e cob_c__endo com_c__endo hsfd_c__endo mcom_c__endo mphen_c__endo mphenh2_c__endo
+I164,hybrid,juxtaposed,10,False,False,,,8,0,0,0,11,3,,,,4abut_c 4abut_c__endo akg_c ala_B_c asp__L_c glu__L_c glu__L_c__endo glu__L_e oaa_c sucsal_c
+I165,hybrid,juxtaposed,10,False,False,,,10,0,0,0,15,5,,,,23dhmb_c 3mob_c actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e nadp_c nadph_c
+I166,symbiont,symbiont,10,False,False,,,0,0,,,27,27,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo idp_c__endo itp_c__endo pi_c__endo ppi_c__endo pppi_c__endo
+I167,symbiont,symbiont,10,False,False,,,0,0,,,25,25,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo cd2_c cd2_c__endo pi_c__endo ppi_c__endo pppi_c__endo
+I168,symbiont,symbiont,10,False,False,,,0,0,,,25,25,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dann_c__endo dtbt_c__endo pi_c__endo ppi_c__endo pppi_c__endo
+I169,symbiont,symbiont,10,False,False,,,0,0,,,25,25,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo cu2_c cu2_c__endo pi_c__endo ppi_c__endo pppi_c__endo
+I170,hybrid,juxtaposed,10,False,False,,,7,0,0,0,15,8,,,,23dhmb_c__endo 3mob_c__endo actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e nadp_c__endo nadph_c__endo
+I171,hybrid,juxtaposed,10,False,False,,,4,0,0,0,11,7,,,,4abut_c 4abut_c__endo akg_c__endo ala_B_c__endo asp__L_c__endo glu__L_c glu__L_c__endo glu__L_e oaa_c__endo sucsal_c__endo
+I172,symbiont,symbiont,10,False,False,,,0,0,,,25,25,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo mppp9_c__endo pi_c__endo ppi_c__endo ppp9_c__endo pppi_c__endo
+I173,hybrid,novel,10,False,False,,,6,0,0,1,7,1,,R675__endo,pro__L_c,1pyr5c_c acald_c etoh_c glu5sa_c nad_c nadh_c nadp_c nadph_c pro__L_c pro__L_c__endo
+I174,hybrid,novel,10,False,False,,,8,0,0,1,9,1,,R675__endo,pro__L_c,1pyr5c_c Rh2cit_c glu5sa_c h2acon_C_c nad_c nadh_c ohepa_c pro__L_c pro__L_c__endo tih2cit_c
+I175,symbiont,symbiont,10,False,False,,,0,0,,,9,9,,,,1pyr5c_c__endo 2ood_c__endo 7ohp_c__endo Rh3cit_c__endo glu5sa_c__endo h3acon_C_c__endo nad_c__endo nadh_c__endo pro__L_c__endo tih3cit_c__endo
+I176,hybrid,juxtaposed,10,False,False,,,3,0,0,0,11,8,,,,1pyr5c_c__endo acald_c__endo glu5sa_c__endo gly_c gly_c__endo gly_e nad_c__endo nadh_c__endo pro__L_c__endo thr__L_c__endo
+I177,symbiont,symbiont,10,False,False,,,0,0,,,9,9,,,,1pyr5c_c__endo 2ippm_c__endo 3c2hmp_c__endo 3c3hmp_c__endo 3c4mop_c__endo 4mop_c__endo glu5sa_c__endo nad_c__endo nadh_c__endo pro__L_c__endo
+I178,symbiont,symbiont,10,False,False,,,0,0,,,26,26,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dgdp_c__endo dgtp_c__endo pi_c__endo ppi_c__endo pppi_c__endo
+I179,symbiont,symbiont,10,False,False,,,0,0,,,10,10,,,,1pyr5c_c__endo Shcit_c__endo glu5sa_c__endo hacon_C_c__endo hacon_T_c__endo ihcit_T_c__endo nad_c__endo nadh_c__endo ohexa_c__endo pro__L_c__endo
+I180,symbiont,symbiont,10,False,False,,,0,0,,,25,25,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo pi_c__endo ppa_c__endo ppap_c__endo ppi_c__endo pppi_c__endo
+I181,host,host,11,False,False,,,11,0,,,11,0,,,,2pg_c 3pg_c 3psme_c chor_c pep_c phpyr_c pi_c pphn_c skm5p_c sl__L_c slp__L_c
+I182,host,host,11,False,False,,,8,0,,,8,0,,,,2ppoh_c acetone_c acmana_c dudp_c nadp_c nadph_c trdox_c trdrd_c uacgam_c uacmam_c udp_c
+I183,host,host,11,False,False,,,8,0,,,8,0,,,,acald_c acmana_c dudp_c etoh_c nadp_c nadph_c trdox_c trdrd_c uacgam_c uacmam_c udp_c
+I184,host,host,11,False,False,,,8,0,,,8,0,,,,acmana_c dhf_c dudp_c nadp_c nadph_c thf_c trdox_c trdrd_c uacgam_c uacmam_c udp_c
+I185,host,host,11,False,False,,,8,0,,,8,0,,,,acmana_c aspsa_c dudp_c hom__L_c nadp_c nadph_c trdox_c trdrd_c uacgam_c uacmam_c udp_c
+I186,host,host,11,False,False,,,8,0,,,8,0,,,,acmana_c dudp_c gthox_c gthrd_c nadp_c nadph_c trdox_c trdrd_c uacgam_c uacmam_c udp_c
+I187,symbiont,symbiont,11,False,False,,,0,0,,,28,28,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo cdp_c__endo cmp_c__endo ctp_c__endo pi_c__endo ppi_c__endo pppi_c__endo
+I188,symbiont,symbiont,11,False,False,,,0,0,,,28,28,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dtdp_c__endo dtmp_c__endo dttp_c__endo pi_c__endo ppi_c__endo pppi_c__endo
+I189,hybrid,juxtaposed,11,False,False,,,10,0,0,0,15,5,,,,3mop_c 4abut_c 4abut_c__endo akg_c glu__L_c glu__L_c__endo glu__L_e ile__L_c ile__L_c__endo ile__L_e sucsal_c
+I190,hybrid,juxtaposed,11,False,False,,,7,0,0,0,15,8,,,,3mop_c__endo 4abut_c 4abut_c__endo akg_c__endo glu__L_c glu__L_c__endo glu__L_e ile__L_c ile__L_c__endo ile__L_e sucsal_c__endo
+I191,hybrid,juxtaposed,11,False,False,,,10,0,0,0,15,5,,,,4abut_c 4abut_c__endo 4mop_c akg_c glu__L_c glu__L_c__endo glu__L_e leu__L_c leu__L_c__endo leu__L_e sucsal_c
+I192,hybrid,juxtaposed,11,False,False,,,7,0,0,0,15,8,,,,4abut_c 4abut_c__endo 4mop_c__endo akg_c__endo glu__L_c glu__L_c__endo glu__L_e leu__L_c leu__L_c__endo leu__L_e sucsal_c__endo
+I193,hybrid,novel,11,False,False,,,9,0,0,1,10,1,,R675__endo,pro__L_c,1pyr5c_c 2ood_c 7ohp_c Rh3cit_c glu5sa_c h3acon_C_c nad_c nadh_c pro__L_c pro__L_c__endo tih3cit_c
+I194,hybrid,novel,11,False,False,,,9,0,0,1,10,1,,R675__endo,pro__L_c,1pyr5c_c 2ippm_c 3c2hmp_c 3c3hmp_c 3c4mop_c 4mop_c glu5sa_c nad_c nadh_c pro__L_c pro__L_c__endo
+I195,hybrid,novel,11,False,False,,,10,0,0,1,11,1,,R675__endo,pro__L_c,1pyr5c_c Shcit_c glu5sa_c hacon_C_c hacon_T_c ihcit_T_c nad_c nadh_c ohexa_c pro__L_c pro__L_c__endo
+I196,hybrid,novel,11,False,False,,,9,0,0,1,12,3,,R675__endo,pro__L_c,1pyr5c_c acald_c glu5sa_c gly_c gly_c__endo gly_e nad_c nadh_c pro__L_c pro__L_c__endo thr__L_c
+I197,hybrid,juxtaposed,11,False,False,,,10,0,0,0,15,5,,,,3mob_c 4abut_c 4abut_c__endo akg_c glu__L_c glu__L_c__endo glu__L_e sucsal_c val__L_c val__L_c__endo val__L_e
+I198,hybrid,juxtaposed,11,False,False,,,7,0,0,0,15,8,,,,3mob_c__endo 4abut_c 4abut_c__endo akg_c__endo glu__L_c glu__L_c__endo glu__L_e sucsal_c__endo val__L_c val__L_c__endo val__L_e
+I199,hybrid,juxtaposed,11,False,False,,,4,0,0,0,12,8,,,,4abut_c 4abut_c__endo acglu_c__endo acorn_c__endo glu__L_c glu__L_c__endo glu__L_e hspmd_c__endo orn_c__endo pro__L_c__endo ptrc_c__endo
+I200,symbiont,symbiont,11,False,False,,,0,0,,,11,11,,,,2pg_c__endo 3pg_c__endo 3psme_c__endo chor_c__endo pep_c__endo phpyr_c__endo pi_c__endo pphn_c__endo skm5p_c__endo sl__L_c__endo slp__L_c__endo
+I201,symbiont,symbiont,11,False,False,,,0,0,,,27,27,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo pi_c__endo ppi_c__endo pppi_c__endo thm_c__endo thmmp_c__endo thmpp_c__endo
+I202,symbiont,symbiont,11,False,False,,,0,0,,,8,8,,,,2ppoh_c__endo acetone_c__endo acmana_c__endo dudp_c__endo nadp_c__endo nadph_c__endo trdox_c__endo trdrd_c__endo uacgam_c__endo uacmam_c__endo udp_c__endo
+I203,symbiont,symbiont,11,False,False,,,0,0,,,8,8,,,,acald_c__endo acmana_c__endo dudp_c__endo etoh_c__endo nadp_c__endo nadph_c__endo trdox_c__endo trdrd_c__endo uacgam_c__endo uacmam_c__endo udp_c__endo
+I204,symbiont,symbiont,11,False,False,,,0,0,,,8,8,,,,acmana_c__endo dhf_c__endo dudp_c__endo nadp_c__endo nadph_c__endo thf_c__endo trdox_c__endo trdrd_c__endo uacgam_c__endo uacmam_c__endo udp_c__endo
+I205,symbiont,symbiont,11,False,False,,,0,0,,,8,8,,,,acmana_c__endo aspsa_c__endo dudp_c__endo hom__L_c__endo nadp_c__endo nadph_c__endo trdox_c__endo trdrd_c__endo uacgam_c__endo uacmam_c__endo udp_c__endo
+I206,symbiont,symbiont,11,False,False,,,0,0,,,8,8,,,,acmana_c__endo dudp_c__endo gthox_c__endo gthrd_c__endo nadp_c__endo nadph_c__endo trdox_c__endo trdrd_c__endo uacgam_c__endo uacmam_c__endo udp_c__endo
+I207,host,host,12,False,False,,,14,0,,,14,0,,,,f6p_c g1p_c g6p_c gdp_c gdpddman_c gdpmann_c gdpofuc_c inost_c man1p_c man6p_c mi1p__D_c pi_c
+I208,host,host,12,False,False,,,14,0,,,14,0,,,,2pg_c 3pg_c Brfap_c nicrnt_c pep_c pi_c ppi_c prpp_c r15bp_c rb15bp_c sl__L_c slp__L_c
+I209,host,host,12,False,False,,,8,0,,,8,0,,,,2ppoh_c acetone_c dudp_c glc__D_c glycogen_c nadp_c nadph_c trdox_c trdrd_c udp_c udpg_c udpgal_c
+I210,host,host,12,False,False,,,8,0,,,8,0,,,,acald_c dudp_c etoh_c glc__D_c glycogen_c nadp_c nadph_c trdox_c trdrd_c udp_c udpg_c udpgal_c
+I211,host,host,12,False,False,,,8,0,,,8,0,,,,dhf_c dudp_c glc__D_c glycogen_c nadp_c nadph_c thf_c trdox_c trdrd_c udp_c udpg_c udpgal_c
+I212,host,host,12,False,False,,,8,0,,,8,0,,,,aspsa_c dudp_c glc__D_c glycogen_c hom__L_c nadp_c nadph_c trdox_c trdrd_c udp_c udpg_c udpgal_c
+I213,host,host,12,False,False,,,8,0,,,8,0,,,,dudp_c glc__D_c glycogen_c gthox_c gthrd_c nadp_c nadph_c trdox_c trdrd_c udp_c udpg_c udpgal_c
+I214,host,host,12,False,False,,,8,0,,,8,0,,,,acg5p_c acg5sa_c acmana_c dudp_c nadp_c nadph_c pi_c trdox_c trdrd_c uacgam_c uacmam_c udp_c
+I215,host,host,12,False,False,,,9,0,,,9,0,,,,23dhmp_c 2ahbut_c 3mop_c acmana_c dudp_c nadp_c nadph_c trdox_c trdrd_c uacgam_c uacmam_c udp_c
+I216,host,host,12,False,False,,,11,0,,,11,0,,,,acmana_c dudp_c f420_2_c f420_2h2_c nadp_c nadph_c o2_c trdox_c trdrd_c uacgam_c uacmam_c udp_c
+I217,host,host,12,False,False,,,10,0,,,10,0,,,,acmana_c dudp_c fum_c mal__L_c nadp_c nadph_c oaa_c trdox_c trdrd_c uacgam_c uacmam_c udp_c
+I218,host,host,12,False,False,,,10,0,,,10,0,,,,3dhq_c 3dhsk_c acmana_c dudp_c nadp_c nadph_c skm_c trdox_c trdrd_c uacgam_c uacmam_c udp_c
+I219,host,host,12,False,False,,,9,0,,,9,0,,,,2saa_c 3spyr_c acmana_c dudp_c nadp_c nadph_c sl__L_c trdox_c trdrd_c uacgam_c uacmam_c udp_c
+I220,hybrid,juxtaposed,12,False,False,,,11,0,0,0,14,3,,,,4abut_c 4abut_c__endo akg_c cit_c glu__L_c glu__L_c__endo glu__L_e icit_c nadp_c nadph_c succ_c sucsal_c
+I221,hybrid,novel,12,False,False,,,9,0,0,1,13,4,,R675__endo,pro__L_c,4abut_c 4abut_c__endo acglu_c acorn_c glu__L_c glu__L_c__endo glu__L_e hspmd_c orn_c pro__L_c pro__L_c__endo ptrc_c
+I222,symbiont,symbiont,12,False,False,,,0,0,,,14,14,,,,f6p_c__endo g1p_c__endo g6p_c__endo gdp_c__endo gdpddman_c__endo gdpmann_c__endo gdpofuc_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo pi_c__endo
+I223,hybrid,juxtaposed,12,False,False,,,3,0,0,0,14,11,,,,agm_c__endo arg__L_c__endo cbp_c__endo citr__L_c__endo hspmd_c__endo orn_c__endo pi_c__endo pro__L_c__endo ptrc_c__endo urea_c urea_c__endo urea_e
+I224,symbiont,symbiont,12,False,False,,,0,0,,,14,14,,,,2pg_c__endo 3pg_c__endo Brfap_c__endo nicrnt_c__endo pep_c__endo pi_c__endo ppi_c__endo prpp_c__endo r15bp_c__endo rb15bp_c__endo sl__L_c__endo slp__L_c__endo
+I225,symbiont,symbiont,12,False,False,,,0,0,,,8,8,,,,2ppoh_c__endo acetone_c__endo dudp_c__endo glc__D_c__endo glycogen_c__endo nadp_c__endo nadph_c__endo trdox_c__endo trdrd_c__endo udp_c__endo udpg_c__endo udpgal_c__endo
+I226,symbiont,symbiont,12,False,False,,,0,0,,,8,8,,,,acald_c__endo dudp_c__endo etoh_c__endo glc__D_c__endo glycogen_c__endo nadp_c__endo nadph_c__endo trdox_c__endo trdrd_c__endo udp_c__endo udpg_c__endo udpgal_c__endo
+I227,symbiont,symbiont,12,False,False,,,0,0,,,8,8,,,,dhf_c__endo dudp_c__endo glc__D_c__endo glycogen_c__endo nadp_c__endo nadph_c__endo thf_c__endo trdox_c__endo trdrd_c__endo udp_c__endo udpg_c__endo udpgal_c__endo
+I228,symbiont,symbiont,12,False,False,,,0,0,,,8,8,,,,aspsa_c__endo dudp_c__endo glc__D_c__endo glycogen_c__endo hom__L_c__endo nadp_c__endo nadph_c__endo trdox_c__endo trdrd_c__endo udp_c__endo udpg_c__endo udpgal_c__endo
+I229,symbiont,symbiont,12,False,False,,,0,0,,,8,8,,,,dudp_c__endo glc__D_c__endo glycogen_c__endo gthox_c__endo gthrd_c__endo nadp_c__endo nadph_c__endo trdox_c__endo trdrd_c__endo udp_c__endo udpg_c__endo udpgal_c__endo
+I230,hybrid,juxtaposed,12,False,False,,,4,0,0,0,14,10,,,,4abut_c 4abut_c__endo akg_c__endo cit_c__endo glu__L_c glu__L_c__endo glu__L_e icit_c__endo nadp_c__endo nadph_c__endo succ_c__endo sucsal_c__endo
+I231,symbiont,symbiont,12,False,False,,,0,0,,,8,8,,,,acg5p_c__endo acg5sa_c__endo acmana_c__endo dudp_c__endo nadp_c__endo nadph_c__endo pi_c__endo trdox_c__endo trdrd_c__endo uacgam_c__endo uacmam_c__endo udp_c__endo
+I232,symbiont,symbiont,12,False,False,,,0,0,,,9,9,,,,23dhmp_c__endo 2ahbut_c__endo 3mop_c__endo acmana_c__endo dudp_c__endo nadp_c__endo nadph_c__endo trdox_c__endo trdrd_c__endo uacgam_c__endo uacmam_c__endo udp_c__endo
+I233,symbiont,symbiont,12,False,False,,,0,0,,,11,11,,,,acmana_c__endo dudp_c__endo f420_2_c__endo f420_2h2_c__endo nadp_c__endo nadph_c__endo o2_c__endo trdox_c__endo trdrd_c__endo uacgam_c__endo uacmam_c__endo udp_c__endo
+I234,symbiont,symbiont,12,False,False,,,0,0,,,10,10,,,,acmana_c__endo dudp_c__endo fum_c__endo mal__L_c__endo nadp_c__endo nadph_c__endo oaa_c__endo trdox_c__endo trdrd_c__endo uacgam_c__endo uacmam_c__endo udp_c__endo
+I235,symbiont,symbiont,12,False,False,,,0,0,,,10,10,,,,3dhq_c__endo 3dhsk_c__endo acmana_c__endo dudp_c__endo nadp_c__endo nadph_c__endo skm_c__endo trdox_c__endo trdrd_c__endo uacgam_c__endo uacmam_c__endo udp_c__endo
+I236,symbiont,symbiont,12,False,False,,,0,0,,,9,9,,,,2saa_c__endo 3spyr_c__endo acmana_c__endo dudp_c__endo nadp_c__endo nadph_c__endo sl__L_c__endo trdox_c__endo trdrd_c__endo uacgam_c__endo uacmam_c__endo udp_c__endo
+I237,host,host,13,False,False,,,9,0,,,9,0,,,,23dhmp_c 2ahbut_c 3mop_c dudp_c glc__D_c glycogen_c nadp_c nadph_c trdox_c trdrd_c udp_c udpg_c udpgal_c
+I238,host,host,13,False,False,,,11,0,,,11,0,,,,dudp_c f420_2_c f420_2h2_c glc__D_c glycogen_c nadp_c nadph_c o2_c trdox_c trdrd_c udp_c udpg_c udpgal_c
+I239,host,host,13,False,False,,,10,0,,,10,0,,,,dudp_c fum_c glc__D_c glycogen_c mal__L_c nadp_c nadph_c oaa_c trdox_c trdrd_c udp_c udpg_c udpgal_c
+I240,host,host,13,False,False,,,10,0,,,10,0,,,,3dhq_c 3dhsk_c dudp_c glc__D_c glycogen_c nadp_c nadph_c skm_c trdox_c trdrd_c udp_c udpg_c udpgal_c
+I241,host,host,13,False,False,,,9,0,,,9,0,,,,2saa_c 3spyr_c dudp_c glc__D_c glycogen_c nadp_c nadph_c sl__L_c trdox_c trdrd_c udp_c udpg_c udpgal_c
+I242,hybrid,juxtaposed,13,False,False,,,3,0,0,0,30,27,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo gar_c__endo gly_c gly_c__endo gly_e pi_c__endo ppi_c__endo pppi_c__endo pram_c__endo
+I243,hybrid,novel,13,False,False,,,12,0,0,1,15,3,,R675__endo,pro__L_c,agm_c arg__L_c cbp_c citr__L_c hspmd_c orn_c pi_c pro__L_c pro__L_c__endo ptrc_c urea_c urea_c__endo urea_e
+I244,symbiont,symbiont,13,False,False,,,0,0,,,9,9,,,,23dhmp_c__endo 2ahbut_c__endo 3mop_c__endo dudp_c__endo glc__D_c__endo glycogen_c__endo nadp_c__endo nadph_c__endo trdox_c__endo trdrd_c__endo udp_c__endo udpg_c__endo udpgal_c__endo
+I245,symbiont,symbiont,13,False,False,,,0,0,,,11,11,,,,dudp_c__endo f420_2_c__endo f420_2h2_c__endo glc__D_c__endo glycogen_c__endo nadp_c__endo nadph_c__endo o2_c__endo trdox_c__endo trdrd_c__endo udp_c__endo udpg_c__endo udpgal_c__endo
+I246,symbiont,symbiont,13,False,False,,,0,0,,,10,10,,,,dudp_c__endo fum_c__endo glc__D_c__endo glycogen_c__endo mal__L_c__endo nadp_c__endo nadph_c__endo oaa_c__endo trdox_c__endo trdrd_c__endo udp_c__endo udpg_c__endo udpgal_c__endo
+I247,symbiont,symbiont,13,False,False,,,0,0,,,10,10,,,,3dhq_c__endo 3dhsk_c__endo dudp_c__endo glc__D_c__endo glycogen_c__endo nadp_c__endo nadph_c__endo skm_c__endo trdox_c__endo trdrd_c__endo udp_c__endo udpg_c__endo udpgal_c__endo
+I248,symbiont,symbiont,13,False,False,,,0,0,,,9,9,,,,2saa_c__endo 3spyr_c__endo dudp_c__endo glc__D_c__endo glycogen_c__endo nadp_c__endo nadph_c__endo sl__L_c__endo trdox_c__endo trdrd_c__endo udp_c__endo udpg_c__endo udpgal_c__endo
+I249,host,host,14,True,False,,,31,0,,,31,0,,,,actp_c adp_c amp_c atp_c camp_c cu2_c fe2_c fe3_c mn2_c mobd_c pi_c ppi_c pppi_c zn2_c
+I250,symbiont,symbiont,14,False,False,,,0,0,,,28,28,,,,actp_c__endo adcobhex_c__endo adocbi_c__endo adocbip_c__endo adp_c__endo amp_c__endo appl_c__endo applp_c__endo atp_c__endo camp_c__endo cbi_c__endo pi_c__endo ppi_c__endo pppi_c__endo
+I251,hybrid,juxtaposed,14,False,False,,,7,0,0,0,24,17,,,,acald_c__endo actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e fum_c__endo lac__L_c__endo mal__L_c__endo nad_c__endo nadh_c__endo oaa_c__endo pyr_c__endo
+I252,hybrid,juxtaposed,14,False,False,,,7,0,0,0,20,13,,,,aacoa_c__endo acald_c__endo accoa_c__endo actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e coa_c__endo fdox_c__endo fdred_c__endo hmgcoa_c__endo pyr_c__endo
+I253,symbiont,symbiont,14,False,False,,,0,0,,,14,14,,,,1pyr5c_c__endo 2ins_c__endo f6p_c__endo g1p_c__endo g6p_c__endo glu5sa_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nad_c__endo nadh_c__endo pi_c__endo pro__L_c__endo
+I254,hybrid,juxtaposed,14,False,False,,,4,0,0,0,15,11,,,,4abut_c 4abut_c__endo acg5sa_c__endo acglu_c__endo acorn_c__endo akg_c__endo glu__L_c glu__L_c__endo glu__L_e hspmd_c__endo orn_c__endo pro__L_c__endo ptrc_c__endo sucsal_c__endo
+I255,symbiont,symbiont,14,False,False,,,0,0,,,35,35,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo cdp_c__endo cmp_c__endo ctp_c__endo pi_c__endo ppi_c__endo pppi_c__endo udp_c__endo ump_c__endo utp_c__endo
+I256,host,host,15,False,False,,,17,0,,,17,0,,,,2pg_c 3pg_c Brfap_c nicrnt_c orot5p_c orot_c pep_c pi_c ppi_c prpp_c r15bp_c rb15bp_c sl__L_c slp__L_c ump_c
+I257,hybrid,novel,15,False,False,,,15,0,0,1,28,13,,R703__endo,pyr_c,acald_c acald_c__endo acser_c acser_c__endo actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e cys__L_c cys__L_c__endo cys__L_e pyr_c pyr_c__endo
+I258,hybrid,novel,15,False,False,,,14,0,0,1,15,1,,R675__endo,pro__L_c,1pyr5c_c 2ins_c f6p_c g1p_c g6p_c glu5sa_c inost_c man1p_c man6p_c mi1p__D_c nad_c nadh_c pi_c pro__L_c pro__L_c__endo
+I259,hybrid,novel,15,False,False,,,12,0,0,1,16,4,,R675__endo,pro__L_c,4abut_c 4abut_c__endo acg5sa_c acglu_c acorn_c akg_c glu__L_c glu__L_c__endo glu__L_e hspmd_c orn_c pro__L_c pro__L_c__endo ptrc_c sucsal_c
+I260,symbiont,symbiont,15,False,False,,,0,0,,,17,17,,,,2pg_c__endo 3pg_c__endo Brfap_c__endo nicrnt_c__endo orot5p_c__endo orot_c__endo pep_c__endo pi_c__endo ppi_c__endo prpp_c__endo r15bp_c__endo rb15bp_c__endo sl__L_c__endo slp__L_c__endo ump_c__endo
+I261,host,host,16,False,False,,,21,0,,,21,0,,,,f6p_c g1p_c g6p_c gal1p_c glc__D_c glycogen_c inost_c man1p_c man6p_c mi1p__D_c pi_c ppi_c udp_c udpg_c udpgal_c utp_c
+I262,host,host,16,False,False,,,35,0,,,35,0,,,,actp_c adp_c amp_c atp_c camp_c cu2_c fe2_c fe3_c idp_c itp_c mn2_c mobd_c pi_c ppi_c pppi_c zn2_c
+I263,host,host,16,False,False,,,34,0,,,34,0,,,,actp_c adp_c amp_c atp_c camp_c cd2_c cd2_e cu2_c fe2_c fe3_c mn2_c mobd_c pi_c ppi_c pppi_c zn2_c
+I264,host,host,16,False,False,,,33,0,,,33,0,,,,actp_c adp_c amp_c atp_c camp_c cu2_c dann_c dtbt_c fe2_c fe3_c mn2_c mobd_c pi_c ppi_c pppi_c zn2_c
+I265,host,host,16,False,False,,,33,0,,,33,0,,,,actp_c adp_c amp_c atp_c camp_c cu2_c fe2_c fe3_c mn2_c mobd_c mppp9_c pi_c ppi_c ppp9_c pppi_c zn2_c
+I266,host,host,16,False,False,,,34,0,,,34,0,,,,actp_c adp_c amp_c atp_c camp_c cu2_c dgdp_c dgtp_c fe2_c fe3_c mn2_c mobd_c pi_c ppi_c pppi_c zn2_c
+I267,host,host,16,False,False,,,33,0,,,33,0,,,,actp_c adp_c amp_c atp_c camp_c cu2_c fe2_c fe3_c mn2_c mobd_c pi_c ppa_c ppap_c ppi_c pppi_c zn2_c
+I268,hybrid,novel,16,False,False,,,19,0,0,1,27,8,,R703__endo,pyr_c,acald_c acald_c__endo actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e fum_c lac__L_c mal__L_c nad_c nadh_c oaa_c pyr_c pyr_c__endo
+I269,hybrid,novel,16,False,False,,,15,0,0,1,23,8,,R703__endo,pyr_c,aacoa_c acald_c acald_c__endo accoa_c actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e coa_c fdox_c fdred_c hmgcoa_c pyr_c pyr_c__endo
+I270,hybrid,juxtaposed,16,False,False,,,7,0,0,0,22,15,,,,aacoa_c__endo acald_c__endo accoa_c__endo actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e coa_c__endo fdox_c__endo fdred_c__endo h4spt_c__endo hmgcoa_c__endo mh4spt_c__endo pyr_c__endo
+I271,symbiont,symbiont,16,False,False,,,0,0,,,21,21,,,,f6p_c__endo g1p_c__endo g6p_c__endo gal1p_c__endo glc__D_c__endo glycogen_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo pi_c__endo ppi_c__endo udp_c__endo udpg_c__endo udpgal_c__endo utp_c__endo
+I272,host,host,17,False,False,,,36,0,,,36,0,,,,actp_c adp_c amp_c atp_c camp_c cdp_c cmp_c ctp_c cu2_c fe2_c fe3_c mn2_c mobd_c pi_c ppi_c pppi_c zn2_c
+I273,host,host,17,False,False,,,36,0,,,36,0,,,,actp_c adp_c amp_c atp_c camp_c cu2_c dtdp_c dtmp_c dttp_c fe2_c fe3_c mn2_c mobd_c pi_c ppi_c pppi_c zn2_c
+I274,host,host,17,False,False,,,35,0,,,35,0,,,,actp_c adp_c amp_c atp_c camp_c cu2_c fe2_c fe3_c mn2_c mobd_c pi_c ppi_c pppi_c thm_c thmmp_c thmpp_c zn2_c
+I275,hybrid,juxtaposed,17,False,False,,,16,0,0,0,21,5,,,,23dhmb_c 3mob_c acmana_c actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e dudp_c nadp_c nadph_c trdox_c trdrd_c uacgam_c uacmam_c udp_c
+I276,symbiont,symbiont,17,False,False,,,0,0,,,32,32,,,,25aics_c__endo 4pasp_c__endo 5aizc_c__endo 5caiz_c__endo actp_c__endo adp_c__endo aicar_c__endo ala_B_c__endo amp_c__endo asp__L_c__endo atp_c__endo camp_c__endo fum_c__endo mal__L_c__endo pi_c__endo ppi_c__endo pppi_c__endo
+I277,symbiont,symbiont,17,False,False,,,0,0,,,35,35,,,,acg5p_c__endo acg5sa_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dadp_c__endo damp_c__endo datp_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppi_c__endo pppi_c__endo trdox_c__endo trdrd_c__endo
+I278,symbiont,symbiont,17,False,False,,,0,0,,,35,35,,,,2ppoh_c__endo acetone_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dadp_c__endo damp_c__endo datp_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppi_c__endo pppi_c__endo trdox_c__endo trdrd_c__endo
+I279,symbiont,symbiont,17,False,False,,,0,0,,,35,35,,,,acald_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dadp_c__endo damp_c__endo datp_c__endo etoh_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppi_c__endo pppi_c__endo trdox_c__endo trdrd_c__endo
+I280,symbiont,symbiont,17,False,False,,,0,0,,,35,35,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dadp_c__endo damp_c__endo datp_c__endo dhf_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppi_c__endo pppi_c__endo thf_c__endo trdox_c__endo trdrd_c__endo
+I281,symbiont,symbiont,17,False,False,,,0,0,,,35,35,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dadp_c__endo damp_c__endo datp_c__endo gthox_c__endo gthrd_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppi_c__endo pppi_c__endo trdox_c__endo trdrd_c__endo
+I282,hybrid,juxtaposed,17,False,False,,,7,0,0,0,21,14,,,,23dhmb_c__endo 3mob_c__endo acmana_c__endo actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e dudp_c__endo nadp_c__endo nadph_c__endo trdox_c__endo trdrd_c__endo uacgam_c__endo uacmam_c__endo udp_c__endo
+I283,hybrid,juxtaposed,18,False,False,,,16,0,0,0,21,5,,,,23dhmb_c 3mob_c actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e dudp_c glc__D_c glycogen_c nadp_c nadph_c trdox_c trdrd_c udp_c udpg_c udpgal_c
+I284,hybrid,novel,18,False,False,,,17,0,0,1,25,8,,R703__endo,pyr_c,aacoa_c acald_c acald_c__endo accoa_c actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e coa_c fdox_c fdred_c h4spt_c hmgcoa_c mh4spt_c pyr_c pyr_c__endo
+I285,hybrid,juxtaposed,18,False,False,,,14,0,0,0,29,15,,,,4abut_c 4abut_c__endo acald_c__endo actn__R_c actn__R_c__endo actn__R_e akg_c__endo ala__L_c ala__L_c__endo ala__L_e alac__S_c alac__S_c__endo alac__S_e glu__L_c glu__L_c__endo glu__L_e pyr_c__endo sucsal_c__endo
+I286,symbiont,symbiont,18,False,False,,,0,0,,,36,36,,,,23dhmp_c__endo 2ahbut_c__endo 3mop_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dadp_c__endo damp_c__endo datp_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppi_c__endo pppi_c__endo trdox_c__endo trdrd_c__endo
+I287,symbiont,symbiont,18,False,False,,,0,0,,,37,37,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dadp_c__endo damp_c__endo datp_c__endo fum_c__endo mal__L_c__endo nadp_c__endo nadph_c__endo oaa_c__endo pi_c__endo ppi_c__endo pppi_c__endo trdox_c__endo trdrd_c__endo
+I288,hybrid,juxtaposed,18,False,False,,,7,0,0,0,21,14,,,,23dhmb_c__endo 3mob_c__endo actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e dudp_c__endo glc__D_c__endo glycogen_c__endo nadp_c__endo nadph_c__endo trdox_c__endo trdrd_c__endo udp_c__endo udpg_c__endo udpgal_c__endo
+I289,symbiont,symbiont,18,False,False,,,0,0,,,36,36,,,,2saa_c__endo 3spyr_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dadp_c__endo damp_c__endo datp_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppi_c__endo pppi_c__endo sl__L_c__endo trdox_c__endo trdrd_c__endo
+I290,host,host,19,False,False,,,27,0,,,27,0,,,,db4p_c dha_c dhap_c e4p_c f6p_c fdp_c for_c g1p_c g3p_c g6p_c inost_c man1p_c man6p_c mi1p__D_c pi_c r5p_c ru5p__D_c s7p_c xu5p__D_c
+I291,hybrid,juxtaposed,19,False,False,,,17,0,0,0,20,3,,,,4abut_c 4abut_c__endo acmana_c akg_c cit_c dudp_c glu__L_c glu__L_c__endo glu__L_e icit_c nadp_c nadph_c succ_c sucsal_c trdox_c trdrd_c uacgam_c uacmam_c udp_c
+I292,hybrid,juxtaposed,19,False,False,,,36,0,0,0,38,2,,,,actp_c adp_c amp_c atp_c camp_c cu2_c fe2_c fe3_c gar_c gly_c gly_c__endo gly_e mn2_c mobd_c pi_c ppi_c pppi_c pram_c zn2_c
+I293,symbiont,symbiont,19,False,False,,,0,0,,,40,40,,,,actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dadp_c__endo damp_c__endo datp_c__endo f390a_c__endo f420_2_c__endo f420_2h2_c__endo nadp_c__endo nadph_c__endo o2_c__endo pi_c__endo ppi_c__endo pppi_c__endo trdox_c__endo trdrd_c__endo
+I294,symbiont,symbiont,19,False,False,,,0,0,,,38,38,,,,3dhq_c__endo 3dhsk_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dadp_c__endo damp_c__endo datp_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppi_c__endo pppi_c__endo skm5p_c__endo skm_c__endo trdox_c__endo trdrd_c__endo
+I295,symbiont,symbiont,19,False,False,,,0,0,,,27,27,,,,db4p_c__endo dha_c__endo dhap_c__endo e4p_c__endo f6p_c__endo fdp_c__endo for_c__endo g1p_c__endo g3p_c__endo g6p_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo pi_c__endo r5p_c__endo ru5p__D_c__endo s7p_c__endo xu5p__D_c__endo
+I296,hybrid,juxtaposed,19,False,False,,,4,0,0,0,20,16,,,,4abut_c 4abut_c__endo acmana_c__endo akg_c__endo cit_c__endo dudp_c__endo glu__L_c glu__L_c__endo glu__L_e icit_c__endo nadp_c__endo nadph_c__endo succ_c__endo sucsal_c__endo trdox_c__endo trdrd_c__endo uacgam_c__endo uacmam_c__endo udp_c__endo
+I297,host,host,20,False,False,,,19,0,,,19,0,,,,acg5p_c acg5sa_c dgdp_c f6p_c g1p_c g6p_c gdp_c gdpddman_c gdpfuc_c gdpmann_c gdpofuc_c inost_c man1p_c man6p_c mi1p__D_c nadp_c nadph_c pi_c trdox_c trdrd_c
+I298,host,host,20,False,False,,,19,0,,,19,0,,,,2ppoh_c acetone_c dgdp_c f6p_c g1p_c g6p_c gdp_c gdpddman_c gdpfuc_c gdpmann_c gdpofuc_c inost_c man1p_c man6p_c mi1p__D_c nadp_c nadph_c pi_c trdox_c trdrd_c
+I299,host,host,20,False,False,,,19,0,,,19,0,,,,acald_c dgdp_c etoh_c f6p_c g1p_c g6p_c gdp_c gdpddman_c gdpfuc_c gdpmann_c gdpofuc_c inost_c man1p_c man6p_c mi1p__D_c nadp_c nadph_c pi_c trdox_c trdrd_c
+I300,host,host,20,False,False,,,19,0,,,19,0,,,,dgdp_c dhf_c f6p_c g1p_c g6p_c gdp_c gdpddman_c gdpfuc_c gdpmann_c gdpofuc_c inost_c man1p_c man6p_c mi1p__D_c nadp_c nadph_c pi_c thf_c trdox_c trdrd_c
+I301,host,host,20,False,False,,,19,0,,,19,0,,,,aspsa_c dgdp_c f6p_c g1p_c g6p_c gdp_c gdpddman_c gdpfuc_c gdpmann_c gdpofuc_c hom__L_c inost_c man1p_c man6p_c mi1p__D_c nadp_c nadph_c pi_c trdox_c trdrd_c
+I302,host,host,20,False,False,,,19,0,,,19,0,,,,dgdp_c f6p_c g1p_c g6p_c gdp_c gdpddman_c gdpfuc_c gdpmann_c gdpofuc_c gthox_c gthrd_c inost_c man1p_c man6p_c mi1p__D_c nadp_c nadph_c pi_c trdox_c trdrd_c
+I303,host,host,20,False,False,,,19,0,,,19,0,,,,acg5p_c acg5sa_c dudp_c f6p_c g1p_c g6p_c glc__D_c glycogen_c inost_c man1p_c man6p_c mi1p__D_c nadp_c nadph_c pi_c trdox_c trdrd_c udp_c udpg_c udpgal_c
+I304,host,host,20,False,False,,,36,0,,,36,0,,,,actp_c adcobhex_c adocbi_c adocbip_c adp_c amp_c appl_c applp_c atp_c camp_c cbi_c cu2_c fe2_c fe3_c mn2_c mobd_c pi_c ppi_c pppi_c zn2_c
+I305,host,host,20,False,False,,,43,0,,,43,0,,,,actp_c adp_c amp_c atp_c camp_c cdp_c cmp_c ctp_c cu2_c fe2_c fe3_c mn2_c mobd_c pi_c ppi_c pppi_c udp_c ump_c utp_c zn2_c
+I306,hybrid,juxtaposed,20,False,False,,,17,0,0,0,20,3,,,,4abut_c 4abut_c__endo akg_c cit_c dudp_c glc__D_c glu__L_c glu__L_c__endo glu__L_e glycogen_c icit_c nadp_c nadph_c succ_c sucsal_c trdox_c trdrd_c udp_c udpg_c udpgal_c
+I307,hybrid,novel,20,False,False,,,19,0,0,1,32,13,,R703__endo,pyr_c,aacoa_c acald_c acald_c__endo accoa_c acser_c acser_c__endo actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e coa_c cys__L_c cys__L_c__endo cys__L_e hmgcoa_c pyr_c pyr_c__endo ser__L_c
+I308,hybrid,novel,20,False,False,,,15,0,0,1,32,17,,R703__endo,pyr_c,aacoa_c__endo acald_c acald_c__endo accoa_c__endo acser_c acser_c__endo actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e coa_c__endo cys__L_c cys__L_c__endo cys__L_e hmgcoa_c__endo pyr_c pyr_c__endo ser__L_c__endo
+I309,symbiont,symbiont,20,False,False,,,0,0,,,19,19,,,,acg5p_c__endo acg5sa_c__endo dgdp_c__endo f6p_c__endo g1p_c__endo g6p_c__endo gdp_c__endo gdpddman_c__endo gdpfuc_c__endo gdpmann_c__endo gdpofuc_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nadp_c__endo nadph_c__endo pi_c__endo trdox_c__endo trdrd_c__endo
+I310,symbiont,symbiont,20,False,False,,,0,0,,,19,19,,,,2ppoh_c__endo acetone_c__endo dgdp_c__endo f6p_c__endo g1p_c__endo g6p_c__endo gdp_c__endo gdpddman_c__endo gdpfuc_c__endo gdpmann_c__endo gdpofuc_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nadp_c__endo nadph_c__endo pi_c__endo trdox_c__endo trdrd_c__endo
+I311,symbiont,symbiont,20,False,False,,,0,0,,,19,19,,,,acald_c__endo dgdp_c__endo etoh_c__endo f6p_c__endo g1p_c__endo g6p_c__endo gdp_c__endo gdpddman_c__endo gdpfuc_c__endo gdpmann_c__endo gdpofuc_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nadp_c__endo nadph_c__endo pi_c__endo trdox_c__endo trdrd_c__endo
+I312,symbiont,symbiont,20,False,False,,,0,0,,,19,19,,,,dgdp_c__endo dhf_c__endo f6p_c__endo g1p_c__endo g6p_c__endo gdp_c__endo gdpddman_c__endo gdpfuc_c__endo gdpmann_c__endo gdpofuc_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nadp_c__endo nadph_c__endo pi_c__endo thf_c__endo trdox_c__endo trdrd_c__endo
+I313,symbiont,symbiont,20,False,False,,,0,0,,,19,19,,,,aspsa_c__endo dgdp_c__endo f6p_c__endo g1p_c__endo g6p_c__endo gdp_c__endo gdpddman_c__endo gdpfuc_c__endo gdpmann_c__endo gdpofuc_c__endo hom__L_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nadp_c__endo nadph_c__endo pi_c__endo trdox_c__endo trdrd_c__endo
+I314,symbiont,symbiont,20,False,False,,,0,0,,,19,19,,,,dgdp_c__endo f6p_c__endo g1p_c__endo g6p_c__endo gdp_c__endo gdpddman_c__endo gdpfuc_c__endo gdpmann_c__endo gdpofuc_c__endo gthox_c__endo gthrd_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nadp_c__endo nadph_c__endo pi_c__endo trdox_c__endo trdrd_c__endo
+I315,symbiont,symbiont,20,False,False,,,0,0,,,19,19,,,,acg5p_c__endo acg5sa_c__endo dudp_c__endo f6p_c__endo g1p_c__endo g6p_c__endo glc__D_c__endo glycogen_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nadp_c__endo nadph_c__endo pi_c__endo trdox_c__endo trdrd_c__endo udp_c__endo udpg_c__endo udpgal_c__endo
+I316,hybrid,juxtaposed,20,False,False,,,4,0,0,0,20,16,,,,4abut_c 4abut_c__endo akg_c__endo cit_c__endo dudp_c__endo glc__D_c__endo glu__L_c glu__L_c__endo glu__L_e glycogen_c__endo icit_c__endo nadp_c__endo nadph_c__endo succ_c__endo sucsal_c__endo trdox_c__endo trdrd_c__endo udp_c__endo udpg_c__endo udpgal_c__endo
+I317,host,host,21,False,False,,,20,0,,,20,0,,,,23dhmp_c 2ahbut_c 3mop_c dgdp_c f6p_c g1p_c g6p_c gdp_c gdpddman_c gdpfuc_c gdpmann_c gdpofuc_c inost_c man1p_c man6p_c mi1p__D_c nadp_c nadph_c pi_c trdox_c trdrd_c
+I318,host,host,21,False,False,,,21,0,,,21,0,,,,dgdp_c f6p_c fum_c g1p_c g6p_c gdp_c gdpddman_c gdpfuc_c gdpmann_c gdpofuc_c inost_c mal__L_c man1p_c man6p_c mi1p__D_c nadp_c nadph_c oaa_c pi_c trdox_c trdrd_c
+I319,host,host,21,False,False,,,21,0,,,21,0,,,,3dhq_c 3dhsk_c dgdp_c f6p_c g1p_c g6p_c gdp_c gdpddman_c gdpfuc_c gdpmann_c gdpofuc_c inost_c man1p_c man6p_c mi1p__D_c nadp_c nadph_c pi_c skm_c trdox_c trdrd_c
+I320,host,host,21,False,False,,,20,0,,,20,0,,,,2saa_c 3spyr_c dgdp_c f6p_c g1p_c g6p_c gdp_c gdpddman_c gdpfuc_c gdpmann_c gdpofuc_c inost_c man1p_c man6p_c mi1p__D_c nadp_c nadph_c pi_c sl__L_c trdox_c trdrd_c
+I321,host,host,21,False,False,,,29,0,,,29,0,,,,db4p_c dha_c dhap_c e4p_c f6p_c fc1p_c fdp_c for_c g1p_c g3p_c g6p_c inost_c lald__L_c man1p_c man6p_c mi1p__D_c pi_c r5p_c ru5p__D_c s7p_c xu5p__D_c
+I322,host,host,21,False,False,,,29,0,,,29,0,,,,db4p_c dha_c dhap_c e4p_c f6p_c fdp_c for_c g1p_c g3p_c g6p_c inost_c man1p_c man6p_c mi1p__D_c pi_c psd5p_c r5p_c ru5p__D_c s7p_c ura_c xu5p__D_c
+I323,symbiont,symbiont,21,False,False,,,0,0,,,20,20,,,,23dhmp_c__endo 2ahbut_c__endo 3mop_c__endo dgdp_c__endo f6p_c__endo g1p_c__endo g6p_c__endo gdp_c__endo gdpddman_c__endo gdpfuc_c__endo gdpmann_c__endo gdpofuc_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nadp_c__endo nadph_c__endo pi_c__endo trdox_c__endo trdrd_c__endo
+I324,symbiont,symbiont,21,False,False,,,0,0,,,21,21,,,,dgdp_c__endo f6p_c__endo fum_c__endo g1p_c__endo g6p_c__endo gdp_c__endo gdpddman_c__endo gdpfuc_c__endo gdpmann_c__endo gdpofuc_c__endo inost_c__endo mal__L_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nadp_c__endo nadph_c__endo oaa_c__endo pi_c__endo trdox_c__endo trdrd_c__endo
+I325,symbiont,symbiont,21,False,False,,,0,0,,,21,21,,,,3dhq_c__endo 3dhsk_c__endo dgdp_c__endo f6p_c__endo g1p_c__endo g6p_c__endo gdp_c__endo gdpddman_c__endo gdpfuc_c__endo gdpmann_c__endo gdpofuc_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nadp_c__endo nadph_c__endo pi_c__endo skm_c__endo trdox_c__endo trdrd_c__endo
+I326,symbiont,symbiont,21,False,False,,,0,0,,,20,20,,,,2saa_c__endo 3spyr_c__endo dgdp_c__endo f6p_c__endo g1p_c__endo g6p_c__endo gdp_c__endo gdpddman_c__endo gdpfuc_c__endo gdpmann_c__endo gdpofuc_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nadp_c__endo nadph_c__endo pi_c__endo sl__L_c__endo trdox_c__endo trdrd_c__endo
+I327,symbiont,symbiont,21,False,False,,,0,0,,,29,29,,,,db4p_c__endo dha_c__endo dhap_c__endo e4p_c__endo f6p_c__endo fc1p_c__endo fdp_c__endo for_c__endo g1p_c__endo g3p_c__endo g6p_c__endo inost_c__endo lald__L_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo pi_c__endo r5p_c__endo ru5p__D_c__endo s7p_c__endo xu5p__D_c__endo
+I328,symbiont,symbiont,21,False,False,,,0,0,,,29,29,,,,db4p_c__endo dha_c__endo dhap_c__endo e4p_c__endo f6p_c__endo fdp_c__endo for_c__endo g1p_c__endo g3p_c__endo g6p_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo pi_c__endo psd5p_c__endo r5p_c__endo ru5p__D_c__endo s7p_c__endo ura_c__endo xu5p__D_c__endo
+I329,host,host,22,False,False,,,23,0,,,23,0,,,,6pgl_c dgdp_c f420_2_c f420_2h2_c f6p_c g1p_c g6p_c gdp_c gdpddman_c gdpfuc_c gdpmann_c gdpofuc_c inost_c man1p_c man6p_c mi1p__D_c nadp_c nadph_c o2_c pi_c trdox_c trdrd_c
+I330,hybrid,novel,22,False,False,,,19,0,0,1,35,16,,R703__endo,pyr_c,4abut_c 4abut_c__endo acald_c acald_c__endo actn__R_c actn__R_c__endo actn__R_e akg_c akg_c__endo ala__L_c ala__L_c__endo ala__L_e alac__S_c alac__S_c__endo alac__S_e glu__L_c glu__L_c__endo glu__L_e pyr_c pyr_c__endo sucsal_c sucsal_c__endo
+I331,symbiont,symbiont,22,False,False,,,0,0,,,23,23,,,,6pgl_c__endo dgdp_c__endo f420_2_c__endo f420_2h2_c__endo f6p_c__endo g1p_c__endo g6p_c__endo gdp_c__endo gdpddman_c__endo gdpfuc_c__endo gdpmann_c__endo gdpofuc_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nadp_c__endo nadph_c__endo o2_c__endo pi_c__endo trdox_c__endo trdrd_c__endo
+I332,host,host,23,False,False,,,40,0,,,40,0,,,,25aics_c 4pasp_c 5aizc_c 5caiz_c actp_c adp_c aicar_c ala_B_c amp_c asp__L_c atp_c camp_c cu2_c fe2_c fe3_c fum_c mal__L_c mn2_c mobd_c pi_c ppi_c pppi_c zn2_c
+I333,host,host,23,False,False,,,43,0,,,43,0,,,,acg5p_c acg5sa_c actp_c adp_c amp_c atp_c camp_c cu2_c dadp_c damp_c datp_c fe2_c fe3_c mn2_c mobd_c nadp_c nadph_c pi_c ppi_c pppi_c trdox_c trdrd_c zn2_c
+I334,host,host,23,False,False,,,43,0,,,43,0,,,,2ppoh_c acetone_c actp_c adp_c amp_c atp_c camp_c cu2_c dadp_c damp_c datp_c fe2_c fe3_c mn2_c mobd_c nadp_c nadph_c pi_c ppi_c pppi_c trdox_c trdrd_c zn2_c
+I335,host,host,23,False,False,,,43,0,,,43,0,,,,acald_c actp_c adp_c amp_c atp_c camp_c cu2_c dadp_c damp_c datp_c etoh_c fe2_c fe3_c mn2_c mobd_c nadp_c nadph_c pi_c ppi_c pppi_c trdox_c trdrd_c zn2_c
+I336,host,host,23,False,False,,,43,0,,,43,0,,,,actp_c adp_c amp_c atp_c camp_c cu2_c dadp_c damp_c datp_c dhf_c fe2_c fe3_c mn2_c mobd_c nadp_c nadph_c pi_c ppi_c pppi_c thf_c trdox_c trdrd_c zn2_c
+I337,host,host,23,False,False,,,43,0,,,43,0,,,,actp_c adp_c amp_c atp_c camp_c cu2_c dadp_c damp_c datp_c fe2_c fe3_c gthox_c gthrd_c mn2_c mobd_c nadp_c nadph_c pi_c ppi_c pppi_c trdox_c trdrd_c zn2_c
+I338,hybrid,juxtaposed,23,False,False,,,3,0,0,0,43,40,,,,25dhpp_c__endo 6hmhpt_c__endo 6hmhptpp_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dhnpt_c__endo dhp23cp_c__endo dhpmp_c__endo dhpt_c__endo for_c__endo gcald_c gcald_c__endo gcald_e gdp_c__endo gmp_c__endo gtp_c__endo pi_c__endo ppi_c__endo pppi_c__endo ptp_c__endo
+I339,hybrid,juxtaposed,23,False,False,,,4,0,0,0,42,38,,,,4abut_c 4abut_c__endo 4pasp_c__endo 5oxpro_c__endo actp_c__endo adp_c__endo ala_B_c__endo amp_c__endo asn__L_c__endo asp__L_c__endo atp_c__endo camp_c__endo cbasp_c__endo cbp_c__endo dhor__S_c__endo gln__L_c__endo glu5p_c__endo glu__L_c glu__L_c__endo glu__L_e pi_c__endo ppi_c__endo pppi_c__endo
+I340,hybrid,juxtaposed,23,False,False,,,7,0,0,0,48,41,,,,23dhmb_c__endo 3mob_c__endo actn__R_c actn__R_c__endo actn__R_e actp_c__endo adp_c__endo alac__S_c alac__S_c__endo alac__S_e amp_c__endo atp_c__endo camp_c__endo dadp_c__endo damp_c__endo datp_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppi_c__endo pppi_c__endo trdox_c__endo trdrd_c__endo
+I341,host,host,24,False,False,,,44,0,,,44,0,,,,23dhmp_c 2ahbut_c 3mop_c actp_c adp_c amp_c atp_c camp_c cu2_c dadp_c damp_c datp_c fe2_c fe3_c mn2_c mobd_c nadp_c nadph_c pi_c ppi_c pppi_c trdox_c trdrd_c zn2_c
+I342,host,host,24,False,False,,,45,0,,,45,0,,,,actp_c adp_c amp_c atp_c camp_c cu2_c dadp_c damp_c datp_c fe2_c fe3_c fum_c mal__L_c mn2_c mobd_c nadp_c nadph_c oaa_c pi_c ppi_c pppi_c trdox_c trdrd_c zn2_c
+I343,host,host,24,False,False,,,44,0,,,44,0,,,,2saa_c 3spyr_c actp_c adp_c amp_c atp_c camp_c cu2_c dadp_c damp_c datp_c fe2_c fe3_c mn2_c mobd_c nadp_c nadph_c pi_c ppi_c pppi_c sl__L_c trdox_c trdrd_c zn2_c
+I344,host,host,25,False,False,,,48,0,,,48,0,,,,actp_c adp_c amp_c atp_c camp_c cu2_c dadp_c damp_c datp_c f390a_c f420_2_c f420_2h2_c fe2_c fe3_c mn2_c mobd_c nadp_c nadph_c o2_c pi_c ppi_c pppi_c trdox_c trdrd_c zn2_c
+I345,host,host,25,False,False,,,46,0,,,46,0,,,,3dhq_c 3dhsk_c actp_c adp_c amp_c atp_c camp_c cu2_c dadp_c damp_c datp_c fe2_c fe3_c mn2_c mobd_c nadp_c nadph_c pi_c ppi_c pppi_c skm5p_c skm_c trdox_c trdrd_c zn2_c
+I346,hybrid,juxtaposed,26,False,False,,,27,0,0,0,32,5,,,,23dhmb_c 3mob_c actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e dgdp_c f6p_c g1p_c g6p_c gdp_c gdpddman_c gdpfuc_c gdpmann_c gdpofuc_c inost_c man1p_c man6p_c mi1p__D_c nadp_c nadph_c pi_c trdox_c trdrd_c
+I347,hybrid,juxtaposed,26,False,False,,,7,0,0,0,32,25,,,,23dhmb_c__endo 3mob_c__endo actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e dgdp_c__endo f6p_c__endo g1p_c__endo g6p_c__endo gdp_c__endo gdpddman_c__endo gdpfuc_c__endo gdpmann_c__endo gdpofuc_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nadp_c__endo nadph_c__endo pi_c__endo trdox_c__endo trdrd_c__endo
+I348,hybrid,juxtaposed,26,False,False,,,3,0,0,0,35,32,,,,4r5au_c__endo 5hbzid_c__endo db4p_c__endo dha_c__endo dhap_c__endo dmlz_c__endo e4p_c__endo f6p_c__endo fdp_c__endo for_c__endo g1p_c__endo g3p_c__endo g6p_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo pi_c__endo r5p_c__endo ribflv_c__endo ru5p__D_c__endo s7p_c__endo unknown_rbfdeg_c unknown_rbfdeg_c__endo unknown_rbfdeg_e xu5p__D_c__endo
+I349,hybrid,novel,28,False,False,,,33,0,0,1,37,4,,R717__endo,ribflv_c,4r5au_c 5hbzid_c 5hbzid_c__endo db4p_c dha_c dhap_c dmlz_c e4p_c f6p_c fdp_c for_c g1p_c g3p_c g6p_c inost_c man1p_c man6p_c mi1p__D_c pi_c r5p_c ribflv_c ribflv_c__endo ru5p__D_c s7p_c unknown_rbfdeg_c unknown_rbfdeg_c__endo unknown_rbfdeg_e xu5p__D_c
+I350,hybrid,juxtaposed,28,False,False,,,28,0,0,0,31,3,,,,4abut_c 4abut_c__endo akg_c cit_c dgdp_c f6p_c g1p_c g6p_c gdp_c gdpddman_c gdpfuc_c gdpmann_c gdpofuc_c glu__L_c glu__L_c__endo glu__L_e icit_c inost_c man1p_c man6p_c mi1p__D_c nadp_c nadph_c pi_c succ_c sucsal_c trdox_c trdrd_c
+I351,hybrid,juxtaposed,28,False,False,,,4,0,0,0,31,27,,,,4abut_c 4abut_c__endo akg_c__endo cit_c__endo dgdp_c__endo f6p_c__endo g1p_c__endo g6p_c__endo gdp_c__endo gdpddman_c__endo gdpfuc_c__endo gdpmann_c__endo gdpofuc_c__endo glu__L_c glu__L_c__endo glu__L_e icit_c__endo inost_c__endo man1p_c__endo man6p_c__endo mi1p__D_c__endo nadp_c__endo nadph_c__endo pi_c__endo succ_c__endo sucsal_c__endo trdox_c__endo trdrd_c__endo
+I352,hybrid,juxtaposed,28,False,False,,,4,0,0,0,43,39,,,,2ppoh_c__endo 4abut_c 4abut_c__endo 5aop_c__endo 5oxpro_c__endo acetone_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo cbp_c__endo gln__L_c__endo glu1sa_c__endo glu5p_c__endo glu__L_c glu__L_c__endo glu__L_e glutrna_c__endo hmbil_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppbng_c__endo ppi_c__endo pppi_c__endo trnaglu_c__endo uppg3_c__endo
+I353,hybrid,juxtaposed,28,False,False,,,4,0,0,0,43,39,,,,4abut_c 4abut_c__endo 5aop_c__endo 5oxpro_c__endo acald_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo cbp_c__endo etoh_c__endo gln__L_c__endo glu1sa_c__endo glu5p_c__endo glu__L_c glu__L_c__endo glu__L_e glutrna_c__endo hmbil_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppbng_c__endo ppi_c__endo pppi_c__endo trnaglu_c__endo uppg3_c__endo
+I354,hybrid,juxtaposed,28,False,False,,,4,0,0,0,43,39,,,,4abut_c 4abut_c__endo 5aop_c__endo 5oxpro_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo cbp_c__endo dhf_c__endo gln__L_c__endo glu1sa_c__endo glu5p_c__endo glu__L_c glu__L_c__endo glu__L_e glutrna_c__endo hmbil_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppbng_c__endo ppi_c__endo pppi_c__endo thf_c__endo trnaglu_c__endo uppg3_c__endo
+I355,hybrid,juxtaposed,28,False,False,,,4,0,0,0,43,39,,,,4abut_c 4abut_c__endo 5aop_c__endo 5oxpro_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo cbp_c__endo gln__L_c__endo glu1sa_c__endo glu5p_c__endo glu__L_c glu__L_c__endo glu__L_e glutrna_c__endo gthox_c__endo gthrd_c__endo hmbil_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppbng_c__endo ppi_c__endo pppi_c__endo trnaglu_c__endo uppg3_c__endo
+I356,hybrid,juxtaposed,29,False,False,,,47,0,0,0,50,3,,,,4abut_c 4abut_c__endo 4pasp_c 5oxpro_c actp_c adp_c ala_B_c amp_c asn__L_c asp__L_c atp_c camp_c cbasp_c cbp_c cu2_c dhor__S_c fe2_c fe3_c gln__L_c glu5p_c glu__L_c glu__L_c__endo glu__L_e mn2_c mobd_c pi_c ppi_c pppi_c zn2_c
+I357,hybrid,juxtaposed,29,False,False,,,51,0,0,0,56,5,,,,23dhmb_c 3mob_c actn__R_c actn__R_c__endo actn__R_e actp_c adp_c alac__S_c alac__S_c__endo alac__S_e amp_c atp_c camp_c cu2_c dadp_c damp_c datp_c fe2_c fe3_c mn2_c mobd_c nadp_c nadph_c pi_c ppi_c pppi_c trdox_c trdrd_c zn2_c
+I358,hybrid,juxtaposed,29,False,False,,,49,0,0,0,51,2,,,,25dhpp_c 6hmhpt_c 6hmhptpp_c actp_c adp_c amp_c atp_c camp_c cu2_c dhnpt_c dhp23cp_c dhpmp_c dhpt_c fe2_c fe3_c for_c gcald_c gcald_c__endo gcald_e gdp_c gmp_c gtp_c mn2_c mobd_c pi_c ppi_c pppi_c ptp_c zn2_c
+I359,hybrid,juxtaposed,29,False,False,,,3,0,0,0,48,45,,,,25dhpp_c__endo 25dthpp_c__endo 4r5au_c__endo 5aprbu_c__endo 6hmhpt_c__endo 6hmhptpp_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo dhnpt_c__endo dhp23cp_c__endo dhpmp_c__endo dhpt_c__endo for_c__endo gcald_c gcald_c__endo gcald_e gdp_c__endo gmp_c__endo gtp_c__endo nad_c__endo nadh_c__endo nadp_c__endo pi_c__endo ppi_c__endo pppi_c__endo ptp_c__endo
+I360,hybrid,juxtaposed,29,False,False,,,4,0,0,0,52,48,,,,4abut_c 4abut_c__endo 5oxpro_c__endo actp_c__endo adp_c__endo akg_c__endo amp_c__endo atp_c__endo camp_c__endo cbp_c__endo cit_c__endo dadp_c__endo damp_c__endo datp_c__endo gln__L_c__endo glu5p_c__endo glu__L_c glu__L_c__endo glu__L_e icit_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppi_c__endo pppi_c__endo succ_c__endo sucsal_c__endo trdox_c__endo trdrd_c__endo
+I361,hybrid,juxtaposed,29,False,False,,,4,0,0,0,44,40,,,,2saa_c__endo 3spyr_c__endo 4abut_c 4abut_c__endo 5aop_c__endo 5oxpro_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo cbp_c__endo gln__L_c__endo glu1sa_c__endo glu5p_c__endo glu__L_c glu__L_c__endo glu__L_e glutrna_c__endo hmbil_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppbng_c__endo ppi_c__endo pppi_c__endo sl__L_c__endo trnaglu_c__endo uppg3_c__endo
+I362,hybrid,juxtaposed,30,False,False,,,4,0,0,0,48,44,,,,4abut_c 4abut_c__endo 5aop_c__endo 5oxpro_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo cbp_c__endo f390a_c__endo f420_2_c__endo f420_2h2_c__endo gln__L_c__endo glu1sa_c__endo glu5p_c__endo glu__L_c glu__L_c__endo glu__L_e glutrna_c__endo hmbil_c__endo nadp_c__endo nadph_c__endo o2_c__endo pi_c__endo ppbng_c__endo ppi_c__endo pppi_c__endo trnaglu_c__endo uppg3_c__endo
+I363,hybrid,juxtaposed,30,False,False,,,4,0,0,0,46,42,,,,3dhq_c__endo 3dhsk_c__endo 4abut_c 4abut_c__endo 5aop_c__endo 5oxpro_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo cbp_c__endo gln__L_c__endo glu1sa_c__endo glu5p_c__endo glu__L_c glu__L_c__endo glu__L_e glutrna_c__endo hmbil_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppbng_c__endo ppi_c__endo pppi_c__endo skm5p_c__endo skm_c__endo trnaglu_c__endo uppg3_c__endo
+I364,hybrid,juxtaposed,31,False,False,,,4,0,0,0,48,44,,,,4abut_c 4abut_c__endo 5aop_c__endo 5oxpro_c__endo actp_c__endo adp_c__endo akg_c__endo amp_c__endo atp_c__endo camp_c__endo cbp_c__endo cit_c__endo gln__L_c__endo glu1sa_c__endo glu5p_c__endo glu__L_c glu__L_c__endo glu__L_e glutrna_c__endo hmbil_c__endo icit_c__endo nadp_c__endo nadph_c__endo pi_c__endo ppbng_c__endo ppi_c__endo pppi_c__endo succ_c__endo sucsal_c__endo trnaglu_c__endo uppg3_c__endo
+I365,hybrid,juxtaposed,34,False,False,,,48,0,0,0,51,3,,,,2ppoh_c 4abut_c 4abut_c__endo 5aop_c 5oxpro_c acetone_c actp_c adp_c amp_c atp_c camp_c cbp_c cu2_c fe2_c fe3_c gln__L_c glu1sa_c glu5p_c glu__L_c glu__L_c__endo glu__L_e glutrna_c hmbil_c mn2_c mobd_c nadp_c nadph_c pi_c ppbng_c ppi_c pppi_c trnaglu_c uppg3_c zn2_c
+I366,hybrid,juxtaposed,34,False,False,,,48,0,0,0,51,3,,,,4abut_c 4abut_c__endo 5aop_c 5oxpro_c acald_c actp_c adp_c amp_c atp_c camp_c cbp_c cu2_c etoh_c fe2_c fe3_c gln__L_c glu1sa_c glu5p_c glu__L_c glu__L_c__endo glu__L_e glutrna_c hmbil_c mn2_c mobd_c nadp_c nadph_c pi_c ppbng_c ppi_c pppi_c trnaglu_c uppg3_c zn2_c
+I367,hybrid,juxtaposed,34,False,False,,,48,0,0,0,51,3,,,,4abut_c 4abut_c__endo 5aop_c 5oxpro_c actp_c adp_c amp_c atp_c camp_c cbp_c cu2_c dhf_c fe2_c fe3_c gln__L_c glu1sa_c glu5p_c glu__L_c glu__L_c__endo glu__L_e glutrna_c hmbil_c mn2_c mobd_c nadp_c nadph_c pi_c ppbng_c ppi_c pppi_c thf_c trnaglu_c uppg3_c zn2_c
+I368,hybrid,juxtaposed,34,False,False,,,48,0,0,0,51,3,,,,4abut_c 4abut_c__endo 5aop_c 5oxpro_c actp_c adp_c amp_c atp_c camp_c cbp_c cu2_c fe2_c fe3_c gln__L_c glu1sa_c glu5p_c glu__L_c glu__L_c__endo glu__L_e glutrna_c gthox_c gthrd_c hmbil_c mn2_c mobd_c nadp_c nadph_c pi_c ppbng_c ppi_c pppi_c trnaglu_c uppg3_c zn2_c
+I369,symbiont,symbiont,34,False,False,,,0,0,,,51,51,,,,3hfrdp_c__endo 3hggdp_c__endo 3hgrdp_c__endo 5dpmev_c__endo 5pmev_c__endo aacoa_c__endo acald_c__endo accoa_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo coa_c__endo dmpp_c__endo etoh_c__endo f390a_c__endo f420_2_c__endo f420_2h2_c__endo frdp_c__endo ggdp_c__endo grdp_c__endo hmgcoa_c__endo ipdp_c__endo m3hdp_c__endo mev__R_c__endo nad_c__endo nadh_c__endo nadp_c__endo nadph_c__endo o2_c__endo pi_c__endo ppi_c__endo pppi_c__endo
+I370,hybrid,juxtaposed,34,False,False,,,35,0,0,0,42,7,,,,10fthf_c 2dhp_c 2pg_c 2saa_c 3mob_c 3pg_c 3php_c 3spyr_c 4abut_c 4abut_c__endo S2hglut_c akg_c glu__L_c glu__L_c__endo glu__L_e gly_c gly_c__endo gly_e methf_c mlthf_c nad_c nadh_c pep_c pi_c pser__L_c ser__L_c sl__L_c slp__L_c succ_c sucsal_c thf_c val__L_c val__L_c__endo val__L_e
+I371,hybrid,juxtaposed,34,False,False,,,10,0,0,0,42,32,,,,10fthf_c__endo 2dhp_c__endo 2pg_c__endo 2saa_c__endo 3mob_c__endo 3pg_c__endo 3php_c__endo 3spyr_c__endo 4abut_c 4abut_c__endo S2hglut_c__endo akg_c__endo glu__L_c glu__L_c__endo glu__L_e gly_c gly_c__endo gly_e methf_c__endo mlthf_c__endo nad_c__endo nadh_c__endo pep_c__endo pi_c__endo pser__L_c__endo ser__L_c__endo sl__L_c__endo slp__L_c__endo succ_c__endo sucsal_c__endo thf_c__endo val__L_c val__L_c__endo val__L_e
+I372,hybrid,juxtaposed,35,False,False,,,57,0,0,0,60,3,,,,4abut_c 4abut_c__endo 5oxpro_c actp_c adp_c akg_c amp_c atp_c camp_c cbp_c cit_c cu2_c dadp_c damp_c datp_c fe2_c fe3_c gln__L_c glu5p_c glu__L_c glu__L_c__endo glu__L_e icit_c mn2_c mobd_c nadp_c nadph_c pi_c ppi_c pppi_c succ_c sucsal_c trdox_c trdrd_c zn2_c
+I373,hybrid,juxtaposed,35,False,False,,,49,0,0,0,52,3,,,,2saa_c 3spyr_c 4abut_c 4abut_c__endo 5aop_c 5oxpro_c actp_c adp_c amp_c atp_c camp_c cbp_c cu2_c fe2_c fe3_c gln__L_c glu1sa_c glu5p_c glu__L_c glu__L_c__endo glu__L_e glutrna_c hmbil_c mn2_c mobd_c nadp_c nadph_c pi_c ppbng_c ppi_c pppi_c sl__L_c trnaglu_c uppg3_c zn2_c
+I374,hybrid,juxtaposed,35,False,False,,,54,0,0,0,56,2,,,,25dhpp_c 25dthpp_c 4r5au_c 5aprbu_c 6hmhpt_c 6hmhptpp_c actp_c adp_c amp_c atp_c camp_c cu2_c dhnpt_c dhp23cp_c dhpmp_c dhpt_c fe2_c fe3_c for_c gcald_c gcald_c__endo gcald_e gdp_c gmp_c gtp_c mn2_c mobd_c nad_c nadh_c nadp_c pi_c ppi_c pppi_c ptp_c zn2_c
+I375,hybrid,novel,35,False,False,,,37,0,0,1,54,17,,R703__endo,pyr_c,2dhp_c 2ippm_c 3c2hmp_c 3c3hmp_c 3mob_c aacoa_c acald_c acald_c__endo accoa_c acser_c acser_c__endo actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e coa_c cys__L_c cys__L_c__endo cys__L_e fdox_c fdred_c gly_c gly_c__endo gly_e hmgcoa_c ibcoa_c mlthf_c pyr_c pyr_c__endo ser__L_c thf_c thr__L_c thr__L_c__endo
+I376,hybrid,novel,35,False,False,,,20,0,0,1,54,34,,R703__endo,pyr_c,2dhp_c__endo 2ippm_c__endo 3c2hmp_c__endo 3c3hmp_c__endo 3mob_c__endo aacoa_c__endo acald_c acald_c__endo accoa_c__endo acser_c acser_c__endo actn__R_c actn__R_c__endo actn__R_e alac__S_c alac__S_c__endo alac__S_e coa_c__endo cys__L_c cys__L_c__endo cys__L_e fdox_c__endo fdred_c__endo gly_c gly_c__endo gly_e hmgcoa_c__endo ibcoa_c__endo mlthf_c__endo pyr_c pyr_c__endo ser__L_c__endo thf_c__endo thr__L_c thr__L_c__endo
+I377,hybrid,juxtaposed,36,False,False,,,53,0,0,0,56,3,,,,4abut_c 4abut_c__endo 5aop_c 5oxpro_c actp_c adp_c amp_c atp_c camp_c cbp_c cu2_c f390a_c f420_2_c f420_2h2_c fe2_c fe3_c gln__L_c glu1sa_c glu5p_c glu__L_c glu__L_c__endo glu__L_e glutrna_c hmbil_c mn2_c mobd_c nadp_c nadph_c o2_c pi_c ppbng_c ppi_c pppi_c trnaglu_c uppg3_c zn2_c
+I378,hybrid,juxtaposed,36,False,False,,,51,0,0,0,54,3,,,,3dhq_c 3dhsk_c 4abut_c 4abut_c__endo 5aop_c 5oxpro_c actp_c adp_c amp_c atp_c camp_c cbp_c cu2_c fe2_c fe3_c gln__L_c glu1sa_c glu5p_c glu__L_c glu__L_c__endo glu__L_e glutrna_c hmbil_c mn2_c mobd_c nadp_c nadph_c pi_c ppbng_c ppi_c pppi_c skm5p_c skm_c trnaglu_c uppg3_c zn2_c
+I379,hybrid,juxtaposed,37,False,False,,,53,0,0,0,56,3,,,,4abut_c 4abut_c__endo 5aop_c 5oxpro_c actp_c adp_c akg_c amp_c atp_c camp_c cbp_c cit_c cu2_c fe2_c fe3_c gln__L_c glu1sa_c glu5p_c glu__L_c glu__L_c__endo glu__L_e glutrna_c hmbil_c icit_c mn2_c mobd_c nadp_c nadph_c pi_c ppbng_c ppi_c pppi_c succ_c sucsal_c trnaglu_c uppg3_c zn2_c
+I380,symbiont,symbiont,37,False,False,,,0,0,,,54,54,,,,2ippm_c__endo 3c2hmp_c__endo 3c3hmp_c__endo 3c4mop_c__endo 3hfrdp_c__endo 3hggdp_c__endo 3hgrdp_c__endo 4mop_c__endo 5dpmev_c__endo 5pmev_c__endo aacoa_c__endo accoa_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo coa_c__endo dmpp_c__endo f390a_c__endo f420_2_c__endo f420_2h2_c__endo frdp_c__endo ggdp_c__endo grdp_c__endo hmgcoa_c__endo ipdp_c__endo m3hdp_c__endo mev__R_c__endo nad_c__endo nadh_c__endo nadp_c__endo nadph_c__endo o2_c__endo pi_c__endo ppi_c__endo pppi_c__endo
+I381,symbiont,symbiont,39,False,False,,,0,0,,,55,55,,,,2ood_c__endo 3hfrdp_c__endo 3hggdp_c__endo 3hgrdp_c__endo 5dpmev_c__endo 5pmev_c__endo 7ohp_c__endo Rh3cit_c__endo aacoa_c__endo accoa_c__endo actp_c__endo adp_c__endo amp_c__endo atp_c__endo camp_c__endo coa_c__endo dmpp_c__endo f390a_c__endo f420_2_c__endo f420_2h2_c__endo frdp_c__endo ggdp_c__endo glyc__R_c__endo grdp_c__endo h3acon_C_c__endo hmgcoa_c__endo ipdp_c__endo m3hdp_c__endo mev__R_c__endo nad_c__endo nadh_c__endo nadp_c__endo nadph_c__endo o2_c__endo pi_c__endo pmcoa_c__endo ppi_c__endo pppi_c__endo tih3cit_c__endo
+I382,host,host,40,False,False,,,59,0,,,59,0,,,,3hfrdp_c 3hggdp_c 3hgrdp_c 5dpmev_c 5pmev_c aacoa_c acald_c accoa_c actp_c adp_c amp_c atp_c camp_c coa_c cu2_c dmpp_c etoh_c f390a_c f420_2_c f420_2h2_c fe2_c fe3_c frdp_c ggdp_c grdp_c hmgcoa_c ipdp_c m3hdp_c mev__R_c mn2_c mobd_c nad_c nadh_c nadp_c nadph_c o2_c pi_c ppi_c pppi_c zn2_c
+I383,host,host,43,False,False,,,62,0,,,62,0,,,,2ippm_c 3c2hmp_c 3c3hmp_c 3c4mop_c 3hfrdp_c 3hggdp_c 3hgrdp_c 4mop_c 5dpmev_c 5pmev_c aacoa_c accoa_c actp_c adp_c amp_c atp_c camp_c coa_c cu2_c dmpp_c f390a_c f420_2_c f420_2h2_c fe2_c fe3_c frdp_c ggdp_c grdp_c hmgcoa_c ipdp_c m3hdp_c mev__R_c mn2_c mobd_c nad_c nadh_c nadp_c nadph_c o2_c pi_c ppi_c pppi_c zn2_c
+I384,host,host,45,False,False,,,63,0,,,63,0,,,,2ood_c 3hfrdp_c 3hggdp_c 3hgrdp_c 5dpmev_c 5pmev_c 7ohp_c Rh3cit_c aacoa_c accoa_c actp_c adp_c amp_c atp_c camp_c coa_c cu2_c dmpp_c f390a_c f420_2_c f420_2h2_c fe2_c fe3_c frdp_c ggdp_c glyc__R_c grdp_c h3acon_C_c hmgcoa_c ipdp_c m3hdp_c mev__R_c mn2_c mobd_c nad_c nadh_c nadp_c nadph_c o2_c pi_c pmcoa_c ppi_c pppi_c tih3cit_c zn2_c
+I385,hybrid,novel,54,False,False,,,55,0,0,1,84,29,,R703__endo,pyr_c,2dhp_c 2ippm_c 3c2hmp_c 3c3hmp_c 3mob_c 3mob_c__endo 4abut_c 4abut_c__endo Shcit_c aacoa_c acald_c acald_c__endo accoa_c acglu_c acser_c acser_c__endo actn__R_c actn__R_c__endo actn__R_e akg_c akg_c__endo ala__L_c ala__L_c__endo ala__L_e alac__S_c alac__S_c__endo alac__S_e coa_c cys__L_c cys__L_c__endo cys__L_e glu__L_c glu__L_c__endo glu__L_e gly_c gly_c__endo gly_e hacon_C_c hacon_T_c hcit_c hmgcoa_c ihcit_T_c mlthf_c pyr_c pyr_c__endo ser__L_c sucsal_c sucsal_c__endo thf_c thr__L_c thr__L_c__endo val__L_c val__L_c__endo val__L_e
+I386,hybrid,novel,54,False,False,,,35,0,0,1,84,49,,R703__endo,pyr_c,2dhp_c__endo 2ippm_c__endo 3c2hmp_c__endo 3c3hmp_c__endo 3mob_c 3mob_c__endo 4abut_c 4abut_c__endo Shcit_c__endo aacoa_c__endo acald_c acald_c__endo accoa_c__endo acglu_c__endo acser_c acser_c__endo actn__R_c actn__R_c__endo actn__R_e akg_c akg_c__endo ala__L_c ala__L_c__endo ala__L_e alac__S_c alac__S_c__endo alac__S_e coa_c__endo cys__L_c cys__L_c__endo cys__L_e glu__L_c glu__L_c__endo glu__L_e gly_c gly_c__endo gly_e hacon_C_c__endo hacon_T_c__endo hcit_c__endo hmgcoa_c__endo ihcit_T_c__endo mlthf_c__endo pyr_c pyr_c__endo ser__L_c__endo sucsal_c sucsal_c__endo thf_c__endo thr__L_c thr__L_c__endo val__L_c val__L_c__endo val__L_e
+I387,hybrid,novel,59,False,False,,,64,0,0,1,93,29,,R703__endo,pyr_c,10fthf_c 2dhp_c 2ood_c 3mob_c 3mob_c__endo 4abut_c 4abut_c__endo 7mhp_c 7ohp_c Rh3cit_c S2hglut_c acald_c acald_c__endo acser_c acser_c__endo actn__R_c actn__R_c__endo actn__R_e akg_c akg_c__endo ala_B_c ala__L_c ala__L_c__endo ala__L_e alac__S_c alac__S_c__endo alac__S_e asp__L_c cys__L_c cys__L_c__endo cys__L_e fum_c glu__L_c glu__L_c__endo glu__L_e gly_c gly_c__endo gly_e h3acon_C_c lac__L_c mal__L_c methf_c mlthf_c nad_c nadh_c oaa_c pyr_c pyr_c__endo ser__L_c succ_c sucsal_c sucsal_c__endo thf_c thr__L_c thr__L_c__endo tih3cit_c val__L_c val__L_c__endo val__L_e
+I388,hybrid,novel,59,False,False,,,35,0,0,1,93,58,,R703__endo,pyr_c,10fthf_c__endo 2dhp_c__endo 2ood_c__endo 3mob_c 3mob_c__endo 4abut_c 4abut_c__endo 7mhp_c__endo 7ohp_c__endo Rh3cit_c__endo S2hglut_c__endo acald_c acald_c__endo acser_c acser_c__endo actn__R_c actn__R_c__endo actn__R_e akg_c akg_c__endo ala_B_c__endo ala__L_c ala__L_c__endo ala__L_e alac__S_c alac__S_c__endo alac__S_e asp__L_c__endo cys__L_c cys__L_c__endo cys__L_e fum_c__endo glu__L_c glu__L_c__endo glu__L_e gly_c gly_c__endo gly_e h3acon_C_c__endo lac__L_c__endo mal__L_c__endo methf_c__endo mlthf_c__endo nad_c__endo nadh_c__endo oaa_c__endo pyr_c pyr_c__endo ser__L_c__endo succ_c__endo sucsal_c sucsal_c__endo thf_c__endo thr__L_c thr__L_c__endo tih3cit_c__endo val__L_c val__L_c__endo val__L_e

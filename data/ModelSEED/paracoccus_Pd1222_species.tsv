@@ -1,0 +1,1456 @@
+id	name	bigg	compartment
+N2O			
+PHB			
+PHV			
+cpd00001_c0	H2O	h2o,oh1	c
+cpd00001_e0	H2O	h2o,oh1	e
+cpd00002_c0	ATP	atp	c
+cpd00003_c0	NAD	nad,nad+	c
+cpd00004_c0	NADH	nadh	c
+cpd00005_c0	NADPH	nadph	c
+cpd00006_c0	NADP	nadp,nadp+	c
+cpd00007_c0	O2	o2	c
+cpd00007_e0	O2	o2	e
+cpd00008_c0	ADP	adp	c
+cpd00009_c0	Phosphate	pi	c
+cpd00009_e0	Phosphate	pi	e
+cpd00010_c0	CoA	coa	c
+cpd00011_c0	CO2	co2,dco2	c
+cpd00011_e0	CO2	co2,dco2	e
+cpd00012_c0	PPi	ppi	c
+cpd00012_e0	PPi	ppi	e
+cpd00013_c0	NH3	dnh3,nh3,nh4	c
+cpd00013_e0	NH3	dnh3,nh3,nh4	e
+cpd00014_c0	UDP	udp	c
+cpd00015_c0	FAD	fad	c
+cpd00016_c0	Pyridoxal phosphate	pydx5p	c
+cpd00017_c0	S-Adenosyl-L-methionine	amet	c
+cpd00018_c0	AMP	amp	c
+cpd00019_c0	S-Adenosyl-homocysteine	ahcys	c
+cpd00020_c0	Pyruvate	pyr	c
+cpd00022_c0	Acetyl-CoA	accoa	c
+cpd00023_c0	L-Glutamate	glu-L,glu_L,glu__L	c
+cpd00023_e0	L-Glutamate	glu-L,glu_L,glu__L	e
+cpd00024_c0	2-Oxoglutarate	akg	c
+cpd00024_e0	2-Oxoglutarate	akg	e
+cpd00025_c0	H2O2	h2o2	c
+cpd00026_c0	UDP-glucose	udpg	c
+cpd00027_c0	D-Glucose	glc-D,glc_D,glc__D	c
+cpd00027_e0	D-Glucose	glc-D,glc_D,glc__D	e
+cpd00028_c0	Heme	pheme	c
+cpd00029_c0	Acetate	ac	c
+cpd00030_c0	Mn2+	mn2	c
+cpd00030_e0	Mn2+	mn2	e
+cpd00031_c0	GDP	gdp	c
+cpd00032_c0	Oxaloacetate	oaa	c
+cpd00033_c0	Glycine	gly	c
+cpd00034_c0	Zn2+	zn2	c
+cpd00034_e0	Zn2+	zn2	e
+cpd00035_c0	L-Alanine	ala-L,ala_L,ala__L	c
+cpd00035_e0	L-Alanine	ala-L,ala_L,ala__L	e
+cpd00036_c0	Succinate	succ	c
+cpd00036_e0	Succinate	succ	e
+cpd00037_c0	UDP-N-acetylglucosamine	uacgam	c
+cpd00038_c0	GTP	gtp	c
+cpd00039_c0	L-Lysine	lys-L,lys_L,lys__L	c
+cpd00039_e0	L-Lysine	lys-L,lys_L,lys__L	e
+cpd00040_c0	Glyoxalate	glx	c
+cpd00041_c0	L-Aspartate	asp-L,asp_L,asp__L	c
+cpd00041_e0	L-Aspartate	asp-L,asp_L,asp__L	e
+cpd00042_c0	GSH	gthrd	c
+cpd00043_c0	UDP-galactose	udpgal	c
+cpd00044_c0	3-phosphoadenylylsulfate	35paps,paps	c
+cpd00045_c0	Adenosine 3-5-bisphosphate	pap	c
+cpd00046_c0	CMP	cmp	c
+cpd00047_c0	Formate	for	c
+cpd00048_c0	Sulfate	so4	c
+cpd00048_e0	Sulfate	so4	e
+cpd00049_c0	Carboxylic acid		c
+cpd00050_c0	FMN	fmn	c
+cpd00051_c0	L-Arginine	arg-L,arg_L,arg__L	c
+cpd00052_c0	CTP	ctp	c
+cpd00053_c0	L-Glutamine	gln-L,gln_L,gln__L	c
+cpd00053_e0	L-Glutamine	gln-L,gln_L,gln__L	e
+cpd00054_c0	L-Serine	ser-L,ser_L,ser__L	c
+cpd00055_c0	Formaldehyde	fald	c
+cpd00056_c0	TPP	thmpp	c
+cpd00057_c0	Alcohol	trnagln	c
+cpd00058_c0	Cu2+	cu2	c
+cpd00058_e0	Cu2+	cu2	e
+cpd00060_c0	L-Methionine	met-L,met_L,met__L	c
+cpd00061_c0	Phosphoenolpyruvate	pep	c
+cpd00062_c0	UTP	utp	c
+cpd00063_c0	Ca2+	ca2	c
+cpd00063_e0	Ca2+	ca2	e
+cpd00064_c0	Ornithine	orn,orn-L,orn__L	c
+cpd00064_e0	Ornithine	orn,orn-L,orn__L	e
+cpd00065_c0	L-Tryptophan	trp-L,trp_L,trp__L	c
+cpd00066_c0	L-Phenylalanine	phe-L,phe_L,phe__L	c
+cpd00067_c0	H+	h	c
+cpd00067_e0	H+	h	e
+cpd00068_c0	ITP	itp	c
+cpd00069_c0	L-Tyrosine	tyr-L,tyr_L,tyr__L	c
+cpd00070_c0	Malonyl-CoA	malcoa	c
+cpd00071_c0	Acetaldehyde	acald	c
+cpd00072_c0	D-fructose-6-phosphate	f6p,f6p-B,f6p_B	c
+cpd00073_c0	Urea	urea	c
+cpd00073_e0	Urea	urea	e
+cpd00075_c0	Nitrite	no2	c
+cpd00076_c0	Sucrose	sucr	c
+cpd00077_c0	Catechol	catechol	c
+cpd00078_c0	Succinyl-CoA	succoa	c
+cpd00079_c0	D-glucose-6-phosphate	g6p	c
+cpd00080_c0	Glycerol-3-phosphate	gly3p,glyc3p	c
+cpd00080_e0	Glycerol-3-phosphate	gly3p,glyc3p	e
+cpd00081_c0	Sulfite	so3	c
+cpd00082_c0	D-Fructose	fru	c
+cpd00082_e0	D-Fructose	fru	e
+cpd00083_c0	GDP-mannose	gdpman,gdpmann	c
+cpd00084_c0	L-Cysteine	cys-L,cys_L,cys__L	c
+cpd00085_c0	beta-Alanine	ala-B,ala_B	c
+cpd00086_c0	Propionyl-CoA	ppcoa	c
+cpd00087_c0	Tetrahydrofolate	thf	c
+cpd00089_c0	Glucose-1-phosphate	g1p	c
+cpd00090_c0	IDP	idp	c
+cpd00091_c0	UMP	ump	c
+cpd00092_c0	Uracil	ura	c
+cpd00092_e0	Uracil	ura	e
+cpd00093_c0	Anthranilate	anth	c
+cpd00094_c0	2-Oxobutyrate	2obut	c
+cpd00095_c0	Glycerone-phosphate	dhap,glyonep	c
+cpd00096_c0	CDP	cdp	c
+cpd00097_c0	Pyrroloquinoline-quinone	pqq	c
+cpd00098_c0	Choline	chol	c
+cpd00098_e0	Choline	chol	e
+cpd00099_c0	Cl-	cl	c
+cpd00099_e0	Cl-	cl	e
+cpd00100_c0	Glycerol	glyc	c
+cpd00100_e0	Glycerol	glyc	e
+cpd00101_c0	ribose-5-phosphate	r5p	c
+cpd00102_c0	Glyceraldehyde3-phosphate	g3p	c
+cpd00103_c0	PRPP	prpp	c
+cpd00104_c0	BIOT	btn	c
+cpd00104_e0	BIOT	btn	e
+cpd00105_c0	D-Ribose	rib-D,rib_D,rib__D	c
+cpd00106_c0	Fumarate	fum	c
+cpd00106_e0	Fumarate	fum	e
+cpd00107_c0	L-Leucine	leu-L,leu_L,leu__L	c
+cpd00107_e0	L-Leucine	leu-L,leu_L,leu__L	e
+cpd00109_c0	Cytochrome c3+	ficytC,ficytc,ficytcc,ficytcc553	c
+cpd00110_c0	Cytochrome c2+	focytC,focytc,focytcc,focytcc553	c
+cpd00111_c0	Oxidized glutathione	gthox	c
+cpd00112_c0	CMP-N-acetylneuraminate	cmpacna	c
+cpd00113_c0	Isopentenyldiphosphate	ipdp	c
+cpd00114_c0	IMP	imp	c
+cpd00115_c0	dATP	datp	c
+cpd00116_c0	Methanol	meoh	c
+cpd00117_c0	D-Alanine	ala-D,ala_D,ala__D	c
+cpd00117_e0	D-Alanine	ala-D,ala_D,ala__D	e
+cpd00118_c0	Putrescine	ptrc	c
+cpd00119_c0	L-Histidine	his-L,his_L,his__L	c
+cpd00119_e0	L-Histidine	his-L,his_L,his__L	e
+cpd00120_c0	Butyryl-CoA	btcoa,butlcoa	c
+cpd00121_c0	L-Inositol	inost	c
+cpd00122_c0	N-Acetyl-D-glucosamine	acegluam-D,acgam	c
+cpd00122_e0	N-Acetyl-D-glucosamine	acegluam-D,acgam	e
+cpd00123_c0	3-Methyl-2-oxobutanoate	3mob	c
+cpd00125_c0	5-10-Methylenetetrahydrofolate	mlthf	c
+cpd00126_c0	GMP	gmp	c
+cpd00127_c0	Phenol	phenol	c
+cpd00128_c0	Adenine	ade	c
+cpd00129_c0	L-Proline	pro-L,pro_L,pro__L	c
+cpd00130_c0	L-Malate	mal-L,mal_L,mal__L	c
+cpd00130_e0	L-Malate	mal-L,mal_L,mal__L	e
+cpd00132_c0	L-Asparagine	asn-L,asn_L,asn__L	c
+cpd00133_c0	Nicotinamide	ncam	c
+cpd00134_c0	Palmitoyl-CoA	pmtcoa	c
+cpd00135_c0	Homocysteine	hcys-L,hcys_L,hcys__L	c
+cpd00136_c0	4-Hydroxybenzoate	4hbz	c
+cpd00137_c0	Citrate	cit	c
+cpd00137_e0	Citrate	cit	e
+cpd00139_c0	Glycolate	glyclt	c
+cpd00141_c0	Propionate	ppa	c
+cpd00142_c0	Acetoacetate	acac	c
+cpd00143_c0	Phenylpyruvate	phpyr	c
+cpd00144_c0	UDPglucuronate	udpglcur	c
+cpd00145_c0	Hydroxypyruvate	hpyr	c
+cpd00146_c0	Carbamoylphosphate	cbp	c
+cpd00147_c0	5-Methylthioadenosine	5mta	c
+cpd00149_c0	Co2+	cobalt2	c
+cpd00149_e0	Co2+	cobalt2	e
+cpd00150_c0	HCN	cyan	c
+cpd00151_c0	Thymine	thym	c
+cpd00152_c0	Agmatine	agm	c
+cpd00153_c0	Benzoate	bz	c
+cpd00154_c0	Xylose	xyl-D,xyl_D,xyl__D	c
+cpd00155_c0	Glycogen	glycogen	c
+cpd00156_c0	L-Valine	val-L,val_L,val__L	c
+cpd00157_c0	Glycerone	dha,glyone	c
+cpd00159_c0	L-Lactate	lac-L,lac-S,lac_L,lac__L	c
+cpd00159_e0	L-Lactate	lac-L,lac-S,lac_L,lac__L	e
+cpd00161_c0	L-Threonine	thr-L,thr_L,thr__L	c
+cpd00162_c0	Aminoethanol	etha	c
+cpd00164_c0	Glucuronate	glcur	c
+cpd00166_c0	Calomide	adocbl,cobamcoa	c
+cpd00167_c0	Ceramide	cera-D	c
+cpd00169_c0	3-Phosphoglycerate	3pg	c
+cpd00171_c0	D-Ribulose5-phosphate	ru5p-D,ru5p_D,ru5p__D	c
+cpd00175_c0	UDP-N-acetyl-D-galactosamine	uacgala,udpacgal	c
+cpd00176_c0	2-keto-3-deoxygluconate	2ddglcn	c
+cpd00177_c0	dADP	dadp	c
+cpd00179_c0	Maltose	malt	c
+cpd00180_c0	Oxalate	oxa	c
+cpd00182_c0	Adenosine	adn	c
+cpd00183_c0	Sarcosine	sarcs	c
+cpd00184_c0	Thymidine	thymd	c
+cpd00185_c0	D-Arabinose	arab-D,arab_D,arab__D	c
+cpd00186_c0	D-Glutamate	glu-D,glu_D,glu__D	c
+cpd00187_c0	Methanamine	mea,mma	c
+cpd00190_c0	beta-D-Glucose	glc-D-B	c
+cpd00191_c0	3-Oxopropanoate	msa	c
+cpd00192_c0	4-Coumaroyl-CoA	4cmcoa,coucoa	c
+cpd00193_c0	APS	aps	c
+cpd00195_c0	1-Alcohol		c
+cpd00196_c0	Acetylphosphate	actp	c
+cpd00197_c0	Protocatechuate	34dhbz	c
+cpd00198_c0	D-Xylulose5-phosphate	xu5p-D,xu5p_D,xu5p__D	c
+cpd00199_c0	4-Oxobutanoate	succsa,sucsal	c
+cpd00200_c0	4MOP	4mop	c
+cpd00201_c0	10-Formyltetrahydrofolate	10fthf	c
+cpd00202_c0	DMAPP	dmpp	c
+cpd00203_c0	1,3-Bisphospho-D-glycerate	13dpg	c
+cpd00205_c0	K+	k	c
+cpd00205_e0	K+	k	e
+cpd00206_c0	dCMP	dcmp	c
+cpd00207_c0	Guanine	gua	c
+cpd00209_c0	Nitrate	no3	c
+cpd00209_e0	Nitrate	no3	e
+cpd00210_c0	Taurine	taur	c
+cpd00210_e0	Taurine	taur	e
+cpd00211_c0	Butyrate	but	c
+cpd00213_c0	Lipoamide	lpam	c
+cpd00214_c0	Palmitate	hdca,palac	c
+cpd00215_c0	Pyridoxal	pydx	c
+cpd00216_c0	Chorismate	chor	c
+cpd00218_c0	Niacin	nac	c
+cpd00219_c0	Prephenate	pphn	c
+cpd00220_c0	Riboflavin	ribflv	c
+cpd00221_c0	D-Lactate	lac-D,lac_D,lac__D	c
+cpd00222_c0	GLCN	glcn,glcn-D,glcn__D	c
+cpd00223_c0	Glycerate	glyc-R,glyc_R,glyc__R	c
+cpd00224_c0	L-Arabinose	arab-L,arab_L,arab__L	c
+cpd00226_c0	HYXN	hxan	c
+cpd00226_e0	HYXN	hxan	e
+cpd00227_c0	L-Homoserine	hom-L,hom_L,hom__L	c
+cpd00229_c0	Glycolaldehyde	gcald	c
+cpd00231_c0	Dihydrobiopterin	78dhp,dhbpt	c
+cpd00232_c0	Neu5Ac	acnam	c
+cpd00235_c0	D-mannose-6-phosphate	man6p	c
+cpd00236_c0	D-Erythrose4-phosphate	e4p	c
+cpd00238_c0	Sedoheptulose7-phosphate	s7p	c
+cpd00239_c0	H2S	dh2s,h2s	c
+cpd00241_c0	dGTP	dgtp	c
+cpd00242_c0	H2CO3	h2co3,hco3	c
+cpd00246_c0	Inosine	ins	c
+cpd00247_c0	Orotate	orot	c
+cpd00249_c0	Uridine	uri	c
+cpd00251_c0	ADPribose	adprib	c
+cpd00254_c0	Mg	mg2	c
+cpd00254_e0	Mg	mg2	e
+cpd00258_c0	D-Ribulose	rbl-D,rbl_D,rbl__D	c
+cpd00259_c0	D-Lyxulose	rbl__L,xylu-D,xylu_D,xylu__D	c
+cpd00260_c0	Isocitrate	icit	c
+cpd00262_c0	Oxalyl-CoA	oxalcoa	c
+cpd00264_c0	Spermidine	spmd	c
+cpd00264_e0	Spermidine	spmd	e
+cpd00266_c0	Carnitine	crn	c
+cpd00268_c0	H2S2O3	tsul	c
+cpd00268_e0	H2S2O3	tsul	e
+cpd00269_c0	2-Oxoadipate	2oxoadp	c
+cpd00270_c0	Caffeoyl-CoA	caffcoa	c
+cpd00272_c0	GDP-L-fucose	gdpfuc	c
+cpd00274_c0	Citrulline	citr-L,citr_L,citr__L	c
+cpd00275_c0	L-Kynurenine	Lkynr,kynr-L	c
+cpd00277_c0	Deoxyguanosine	dgsn	c
+cpd00279_c0	Acetoacetyl-CoA	aacoa	c
+cpd00281_c0	GABA	4abut,amibut	c
+cpd00282_c0	S-Dihydroorotate	dhor-S,dhor_S,dhor__S	c
+cpd00283_c0	Geranyldiphosphate	grdp	c
+cpd00284_c0	6-Phospho-D-gluconate	6pgc	c
+cpd00285_c0	Phosphoethanolamine	ethamp	c
+cpd00286_c0	Undecaprenylphosphate	udcpp	c
+cpd00287_c0	3-Oxo-2-methylpropanoate	2mop,mmtsa	c
+cpd00288_c0	D-Glucosamine phosphate	gam6p	c
+cpd00290_c0	D-fructose-1,6-bisphosphate	fdp	c
+cpd00291_c0	L-Dopa	34dhphe	c
+cpd00292_c0	HMG-CoA	hmgcoa	c
+cpd00293_c0	N-Acetyl-D-glucosamine 6-phosphate	acgam6p,nacgam6p	c
+cpd00294_c0	dAMP	damp	c
+cpd00295_c0	dGDP	dgdp	c
+cpd00296_c0	dGMP	dgmp	c
+cpd00297_c0	dTDP	dtdp	c
+cpd00298_c0	dTMP	dtmp	c
+cpd00299_c0	dUMP	dump	c
+cpd00300_c0	Urate	urate	c
+cpd00301_c0	Sterol		c
+cpd00304_c0	Retinal	retinal	c
+cpd00305_c0	Thiamin	thm	c
+cpd00306_c0	Xylitol	xylt	c
+cpd00307_c0	Cytosine	csn	c
+cpd00307_e0	Cytosine	csn	e
+cpd00309_c0	XAN	xan	c
+cpd00309_e0	XAN	xan	e
+cpd00311_c0	Guanosine	gsn	c
+cpd00314_c0	D-Mannitol	manni-D,mnl	c
+cpd00314_e0	D-Mannitol	manni-D,mnl	e
+cpd00315_c0	GDP-glucose		c
+cpd00322_c0	L-Isoleucine	ile-L,ile_L,ile__L	c
+cpd00327_c0	strcoa	stcoa,strcoa	c
+cpd00329_c0	Cyclohexanone		c
+cpd00330_c0	Dihydrofolate	dhf	c
+cpd00331_c0	cis-Aconitate	acon-C,acon_C	c
+cpd00332_c0	Mevalonic acid	mev-R,mev__R	c
+cpd00333_c0	(E)-Cinnamate	cinnm	c
+cpd00337_c0	Hydrouracil	56dura	c
+cpd00338_c0	5-Aminolevulinate	5amev,5aop	c
+cpd00340_c0	2,5-Dioxopentanoate	25dop	c
+cpd00342_c0	N-Acetylornithine	acorn	c
+cpd00343_c0	N-Carbamoyl-L-aspartate	cbasp	c
+cpd00344_c0	N-Formimino-L-glutamate	forglu	c
+cpd00345_c0	5-Methyltetrahydrofolate	5mthf	c
+cpd00346_c0	L-Aspartate4-semialdehyde	aspsa	c
+cpd00347_c0	5-10-Methenyltetrahydrofolate	methf	c
+cpd00349_c0	Sedoheptulose 1,7-bisphosphate	s17bp	c
+cpd00350_c0	Farnesyldiphosphate	frdp	c
+cpd00351_c0	Saccharopine	saccrp-L,saccrp__L	c
+cpd00354_c0	NDP		c
+cpd00355_c0	Nicotinamide ribonucleotide	nmn	c
+cpd00356_c0	dCTP	dctp	c
+cpd00357_c0	TTP	dttp	c
+cpd00358_c0	dUTP	dutp	c
+cpd00359_c0	indol	indole	c
+cpd00361_c0	ACTN		c
+cpd00363_c0	Ethanol	etoh	c
+cpd00364_c0	Chinone		c
+cpd00365_c0	Retinol	retinol	c
+cpd00366_c0	Ribitol	rbt	c
+cpd00367_c0	Cytidine	cysta-L,cytd	c
+cpd00378_c0	Formamide	frmd	c
+cpd00383_c0	Shikimate	skm	c
+cpd00387_c0	ADPglucose	adpglc	c
+cpd00388_c0	Allantoate	alltt	c
+cpd00392_c0	Phycite		c
+cpd00393_c0	Folate	fol	c
+cpd00393_e0	Folate	fol	e
+cpd00395_e0	L-Cysteate	Lcyst	e
+cpd00397_c0	L-Ribulose	rbl-L,rbl_L,rbl__L,xylu__D	c
+cpd00400_c0	Acrylate	acryl	c
+cpd00402_c0	CDPglycerol	cdpglyc	c
+cpd00403_c0	D-Mannonate	mana	c
+cpd00408_c0	Pantoate	pant-R,pant_R,pant__R	c
+cpd00412_c0	Deoxyuridine	duri	c
+cpd00413_c0	Glutaryl-CoA	glutcoa	c
+cpd00415_c0	Quinol	hqn	c
+cpd00418_c0	NO	no	c
+cpd00418_e0	NO	no	e
+cpd00421_c0		pppi	c
+cpd00424_c0		cyst_L	c
+cpd00425_c0		dma	c
+cpd00426_c0		hgentis	c
+cpd00427_c0			c
+cpd00428_c0		mthgxl	c
+cpd00430_c0		pac	c
+cpd00431_c0			c
+cpd00434_c0		4abutn	c
+cpd00435_c0		bzalc	c
+cpd00438_c0		dad-2,dad_2	c
+cpd00442_c0			c
+cpd00443_c0		4abz	c
+cpd00444_c0		cdpea	c
+cpd00445_c0			c
+cpd00446_c0		35camp,camp	c
+cpd00447_c0		betald	c
+cpd00448_c0		glyald	c
+cpd00449_c0		dhlam	c
+cpd00451_c0		gudac	c
+cpd00457_c0		cholp	c
+cpd00460_c0		2saa	c
+cpd00461_c0		chpd,op4en	c
+cpd00464_c0		pacald	c
+cpd00472_c0		udpgalur	c
+cpd00475_c0		r1p	c
+cpd00477_c0		acglu	c
+cpd00478_c0		pdx5p	c
+cpd00479_c0			c
+cpd00481_c0		ibcoa,ibutcoa	c
+cpd00482_c0		2pg	c
+cpd00483_c0		3hanthrn	c
+cpd00485_c0		man1p	c
+cpd00492_c0		acmana	c
+cpd00497_c0		xmp	c
+cpd00498_c0		2ahbut,achybu	c
+cpd00499_c0			c
+cpd00502_c0		5forthf	c
+cpd00504_c0		26dap-LL,26dap_LL	c
+cpd00506_c0		glucys	c
+cpd00508_c0		3mop	c
+cpd00509_c0		2dr1p	c
+cpd00510_c0		2dr5p	c
+cpd00515_c0		5d4dglcr,5dh4dglc	c
+cpd00516_c0		26dap-M,26dap_M,26dap__M	c
+cpd00519_c0		mmcoa-S,mmcoa__S	c
+cpd00520_c0			c
+cpd00521_c0		dtdp4d6dg,dtdpddg	c
+cpd00522_c0		dtdp4d6dm,dtdpddm	c
+cpd00524_c0		2ins	c
+cpd00525_c0		uamag	c
+cpd00526_c0		cholate	c
+cpd00528_c0		n2	c
+cpd00528_e0		n2	e
+cpd00531_c0		hg2	c
+cpd00531_e0		hg2	e
+cpd00532_c0		o2-,o2s	c
+cpd00533_c0		dcdp	c
+cpd00540_c0		glyb	c
+cpd00549_c0		lys-D,lys__D	c
+cpd00557_c0		sheme	c
+cpd00567_c0		pro__D	c
+cpd00573_c0		idon-L,idon__L	c
+cpd00581_c0		urcan	c
+cpd00585_c0		crtn	c
+cpd00586_c0		arg__D	c
+cpd00588_c0		sbt-D,sbt__D	c
+cpd00589_c0		tag__D	c
+cpd00616_c0		Largn	c
+cpd00626_c0		dtdpglc,dtdpglu	c
+cpd00630_c0		3oxadp,3oxoadp	c
+cpd00635_e0		cbl1	e
+cpd00638_c0		dnad	c
+cpd00641_c0		histd	c
+cpd00644_c0		pnto-R,pnto_R,pnto__R	c
+cpd00644_e0		pnto-R,pnto_R,pnto__R	e
+cpd00646_c0		4nph	c
+cpd00650_c0		b2coa,butd2coa,crotcoa	c
+cpd00652_c0		galct-D,galct__D,galctr-D	c
+cpd00655_c0		dpcoa	c
+cpd00658_c0		ichor	c
+cpd00659_c0		n2o	c
+cpd00659_e0		n2o	e
+cpd00660_c0		ptcoa	c
+cpd00663_c0		pp2coa,prpncoa	c
+cpd00667_c0		retinol_cis_11	c
+cpd00668_c0		alac-,alac_S,alac__S	c
+cpd00672_c0		fruur	c
+cpd00673_c0		56dthm	c
+cpd00681_c0		chols	c
+cpd00683_c0		dhpt	c
+cpd00687_c0			c
+cpd00689_c0		ppbng	c
+cpd00691_c0		udparab	c
+cpd00693_c0		lald-D,lald__D	c
+cpd00699_c0		3dhq	c
+cpd00703_c0		ind3ac,indac	c
+cpd00705_c0		L2aadp	c
+cpd00706_c0		mercppyr	c
+cpd00712_c0		2dhp	c
+cpd00714_c0		3hppnl	c
+cpd00722_c0		acser	c
+cpd00726_c0		13dampp,tmetdia	c
+cpd00727_c0		2pglyc	c
+cpd00728_c0		4hdxbutn,ghb	c
+cpd00731_c0		alaala,diala-L,diala__L	c
+cpd00738_c0		ophse,pser-L,pser_L,pser__L	c
+cpd00739_c0		rbflvrd,ribflvRD	c
+cpd00742_c0		allphn,ureacar	c
+cpd00745_c0		3hpp	c
+cpd00751_c0		fuc-L,fuc__L	c
+cpd00755_c0		hmbil	c
+cpd00756_c0		dmgly	c
+cpd00759_c0		Sfglutth,fglut-S	c
+cpd00760_c0		2mbcoa	c
+cpd00762_c0		4gubut,4gudbutn	c
+cpd00763_c0		4mlacac	c
+cpd00764_c0		dann	c
+cpd00767_c0		Nacasp	c
+cpd00769_c0			c
+cpd00770_c0		Nforglu	c
+cpd00773_c0		uamr	c
+cpd00774_c0		uppg3	c
+cpd00776_c0		2,3epsq,Ssq23epx	c
+cpd00781_c0		5dglcn	c
+cpd00782_c0		picoa,pmcoa	c
+cpd00788_c0			c
+cpd00790_c0		achms	c
+cpd00791_c0		pppg9	c
+cpd00793_e0		thmmp	e
+cpd00794_c0		tre	c
+cpd00794_e0		tre	e
+cpd00797_c0		3hbut-R,bhb	c
+cpd00800_c0		8aonn	c
+cpd00802_c0		f1p	c
+cpd00807_c0		hisp	c
+cpd00808_c0		ru5p-L,ru5p_L,ru5p__L	c
+cpd00809_c0		phom	c
+cpd00810_c0		orot5p	c
+cpd00812_c0		5pmev	c
+cpd00817_c0		ara5p	c
+cpd00822_c0		suchms	c
+cpd00830_c0		4h2oglt	c
+cpd00834_c0		pan4p	c
+cpd00836_c0		adhlam,sacdhpoa	c
+cpd00840_c0		36dahx	c
+cpd00842_c0		3hbcoa,3hbycoa	c
+cpd00843_c0		2h3opp,2h3oppan	c
+cpd00847_c0		r15bp	c
+cpd00851_c0		4hpro-LT,4hpro_LT	c
+cpd00853_c0		23dpg,bpglyc-D	c
+cpd00856_c0		3cmuc,CCbuttc	c
+cpd00858_c0		glu5sa	c
+cpd00860_c0		sdhlam	c
+cpd00863_c0		g6p-B,g6p_B	c
+cpd00867_c0		mi1p-D,mi1p_D,mi1p__D	c
+cpd00868_c0		2h34hppr,34hpp	c
+cpd00871_c0		rb15bp	c
+cpd00873_c0		nicrnt	c
+cpd00875_c0		kdo	c
+cpd00876_c0		3hibut,3hmp	c
+cpd00880_c0		glcur1p	c
+cpd00885_c0		inoshp,minohp,ppmi1346p	c
+cpd00888_c0			c
+cpd00890_c0		uama	c
+cpd00891_c0		mmcoa-R,mmcoa__R	c
+cpd00894_c0		2dh3dgal	c
+cpd00900_c0		gdpddm,gdpddman	c
+cpd00904_c0		dhea	c
+cpd00905_c0		gdpdp,ppgpp	c
+cpd00906_c0		hexdp	c
+cpd00907_c0			c
+cpd00908_c0		g3pe	c
+cpd00911_c0		6pgl	c
+cpd00914_c0		mi134p	c
+cpd00916_c0		mi145p,mi145tp-D	c
+cpd00918_c0		acg5sa	c
+cpd00930_c0		imacp	c
+cpd00931_c0		5am5pramur,5apru	c
+cpd00932_c0		3psme	c
+cpd00933_c0			c
+cpd00934_c0		mi1345p	c
+cpd00938_c0		2c25dho,4cml	c
+cpd00939_c0		4ahmmp	c
+cpd00945_c0		2dh3dgal6p	c
+cpd00953_c0			c
+cpd00954_c0		2ahhmp,6hmhpt	c
+cpd00956_c0		2cpr5p	c
+cpd00957_c0		25dhpp,25drapp	c
+cpd00971_c0		na,na1	c
+cpd00971_e0		na,na1	e
+cpd00978_c0		dudp	c
+cpd00982_c0		fadh2	c
+cpd00986_c0		pqqh2	c
+cpd00988_c0		3amp	c
+cpd00989_c0		3ump	c
+cpd00992_c0			c
+cpd01012_c0	Cd2+	cd2	c
+cpd01012_e0	Cd2+	cd2	e
+cpd01017_c0	Cys-Gly	cgly,lcygly	c
+cpd01030_e0	Salicin	salcn	e
+cpd01043_c0			c
+cpd01047_c0			c
+cpd01048_e0		arsna,aso4	e
+cpd01061_c0			c
+cpd01078_c0		seln	c
+cpd01080_c0		ocdca,steac	c
+cpd01092_c0		alltn	c
+cpd01107_c0		dca,decac	c
+cpd01113_c0		hxa	c
+cpd01123_c0		malm	c
+cpd01150_c0		aa	c
+cpd01171_c0		galt	c
+cpd01171_e0		galt	e
+cpd01188_c0		lanost	c
+cpd01211_c0		tcynt	c
+cpd01217_c0		xtsn	c
+cpd01221_c0			c
+cpd01237_c0		cholcoa	c
+cpd01238_c0			c
+cpd01242_c0		drib	c
+cpd01260_c0		ddcacoa,ddcoa,lauocoa	c
+cpd01262_c0		malttr	c
+cpd01270_c0		fmnh2	c
+cpd01311_c0		dtbt	c
+cpd01318_c0		gchola	c
+cpd01324_c0			c
+cpd01329_c0		malthx	c
+cpd01329_e0		malthx	e
+cpd01332_c0			c
+cpd01335_c0		occoa	c
+cpd01357_c0			c
+cpd01371_c0			c
+cpd01373_c0			c
+cpd01399_c0		maltttr	c
+cpd01413_c0			c
+cpd01419_c0		udg	c
+cpd01441_c0		acmalt	c
+cpd01447_c0		benz	c
+cpd01466_c0			c
+cpd01476_c0		ppp9	c
+cpd01489_c0			c
+cpd01501_c0		2mcit	c
+cpd01504_c0		aproa	c
+cpd01507_c0		oxadpcoa	c
+cpd01530_c0			c
+cpd01536_c0			c
+cpd01560_c0			c
+cpd01567_c0			c
+cpd01570_c0		23camp	c
+cpd01571_c0		23ccmp	c
+cpd01572_c0		23cump	c
+cpd01586_c0			c
+cpd01587_c0		5mcsn	c
+cpd01618_c0		13ppd	c
+cpd01620_c0		dscl,pre2	c
+cpd01630_c0		ccmuac,hdd-CC,muc	c
+cpd01634_c0			c
+cpd01638_c0			c
+cpd01646_c0		2ispma,3c3hmp	c
+cpd01647_c0		pad	c
+cpd01651_c0			c
+cpd01663_c0			c
+cpd01679_c0			c
+cpd01691_c0			c
+cpd01695_c0		myricoa,tdcoa	c
+cpd01709_c0			c
+cpd01710_c0		2ippm	c
+cpd01715_c0			c
+cpd01716_c0		3dhsk	c
+cpd01720_c0		cala	c
+cpd01741_c0		ddca,lauac	c
+cpd01741_e0		ddca,lauac	e
+cpd01747_c0		iad	c
+cpd01749_c0		Lfmkynr	c
+cpd01759_c0			c
+cpd01765_c0			c
+cpd01775_c0		prbatp	c
+cpd01777_c0		prbamp	c
+cpd01820_c0			c
+cpd01831_c0		im4ac,imzac	c
+cpd01844_c0		ppap	c
+cpd01877_c0			c
+cpd01882_c0		ivcoa	c
+cpd01912_c0		fuc1p-L,fuc1p__L	c
+cpd01921_c0			c
+cpd01932_c0			c
+cpd01947_c0		btd-RR,btd_RR	c
+cpd01949_c0			c
+cpd01950_c0			c
+cpd01960_c0		2oh3d,2ohed	c
+cpd01966_c0		3mb2coa	c
+cpd01973_c0		4gudbd	c
+cpd01974_c0		4hglu	c
+cpd01977_c0		4pasp	c
+cpd01981_c0		5mtr	c
+cpd01982_c0		pram	c
+cpd01997_c0		dmbzid	c
+cpd02005_c0	DMF		c
+cpd02014_c0	N-Malonylanthranilate		c
+cpd02016_c0	N-Ribosylnicotinamide	rnam	c
+cpd02021_c0	Succinylbenzoyl-CoA	sbzcoa	c
+cpd02024_c0	Phosphonoacetaldehyde	Pald,pald,ppaca	c
+cpd02030_c0	3-phosphoshikimate	skm3p,skm5p	c
+cpd02039_c0	1-Aminopropan-2-ol	appl	c
+cpd02045_c0	1-Hydroxy-2-naphthoate		c
+cpd02046_c0	10-Formyldihydrofolate		c
+cpd02048_c0	12-Dehydrotetracycline		c
+cpd02060_c0	(2E)-Dodecenoyl-CoA	dd2coa,trans-dd2coa,trans_dd2coa	c
+cpd02065_c0	3-Hydroxy-L-kynurenine	hLkynr	c
+cpd02068_c0	3-Methylglutaconyl-CoA	3mgcoa	c
+cpd02069_c0	3-Phosphonooxypyruvate	3phnopyr,3php	c
+cpd02083_c0	CoproporphyrinogenIII	cpppg3	c
+cpd02090_c0	Glycerophosphoglycerol	g3pg	c
+cpd02095_c0	L-2,4-Diaminobutyrate	24dab	c
+cpd02097_c0	L-Glutamyl 5-phosphate	glu5p	c
+cpd02100_c0	L-Xylulose 5-phosphate	xu5p-L,xu5p__L	c
+cpd02102_c0	N-Adenylylanthranilate		c
+cpd02113_c0	dTDP-rhamnose	dtdp6dm,dtdprmn	c
+cpd02124_c0	2-Methylacetoacetyl-CoA	2m3aacoa,2maacoa	c
+cpd02125_c0	Tiglyl-CoA	2mb2coa,2mb2ecoa	c
+cpd02132_c0	3-Phospho-D-erythronate		c
+cpd02135_c0	4-Nitrophenyl phosphate		c
+cpd02140_c0	AIR	air	c
+cpd02152_c0	L-Argininosuccinate	argsuc	c
+cpd02172_c0		atnodp	c
+cpd02175_c0			c
+cpd02182_c0		lgt-S,lgt__S	c
+cpd02184_c0		retpalm_11_cis	c
+cpd02187_c0		2mp2coa,macrycoa	c
+cpd02195_c0			c
+cpd02197_c0		5fthf	c
+cpd02200_c0			c
+cpd02201_c0		4ppan	c
+cpd02203_c0			c
+cpd02210_c0		3ig3p	c
+cpd02227_c0		rhcys	c
+cpd02229_c0		dtpcudcpp,udcpdp	c
+cpd02230_c0		mi4p-D,mi4p_D,mi4p__D	c
+cpd02233_c0		2aeppn,2ameph	c
+cpd02234_c0		3hbcoa__R	c
+cpd02238_c0			c
+cpd02243_c0			c
+cpd02254_c0			c
+cpd02255_c0		5odhf2a	c
+cpd02258_c0		4h2opntn,4h2oxov	c
+cpd02298_c0			c
+cpd02311_c0		4izp	c
+cpd02333_c0		quln	c
+cpd02375_c0		dcamp	c
+cpd02380_c0			c
+cpd02394_c0		gar	c
+cpd02419_c0		3no4hyben	c
+cpd02428_c0		B_ara1p	c
+cpd02431_c0		1pyr5c	c
+cpd02465_c0		thdp	c
+cpd02484_c0		1in3p,mi3p-D,mi3p_D,mi3p__D	c
+cpd02490_c0			c
+cpd02498_c0		23dhmb	c
+cpd02502_c0			c
+cpd02503_c0		3hibutcoa	c
+cpd02505_c0			c
+cpd02507_c0		5c2oh3e,5cohe	c
+cpd02513_c0		mi34p	c
+cpd02519_c0			c
+cpd02528_c0			c
+cpd02535_c0		23dhmp	c
+cpd02536_c0		25d5o2a,mucl	c
+cpd02542_c0			c
+cpd02545_c0			c
+cpd02546_c0		ckdo,cmpkdo	c
+cpd02547_c0		1ap2olp,applp	c
+cpd02552_c0		acg5p	c
+cpd02555_c0		hpglu,thglu	c
+cpd02557_c0		octdp,octdp_5	c
+cpd02566_c0		23ddhb	c
+cpd02590_c0		hepdp	c
+cpd02597_c0		2mcacn	c
+cpd02601_c0			c
+cpd02603_c0			c
+cpd02605_c0		3c4mop	c
+cpd02611_c0		acgam1p,nacgam1p	c
+cpd02612_c0		acmanap	c
+cpd02616_c0			c
+cpd02626_c0			c
+cpd02631_c0		C06891,dkdi	c
+cpd02636_c0		4mhetz,hyemeth	c
+cpd02642_c0		pran	c
+cpd02645_c0			c
+cpd02656_c0		dmlz	c
+cpd02658_c0			c
+cpd02666_c0		4ppcys	c
+cpd02678_c0		fgam	c
+cpd02688_c0			c
+cpd02691_c0		3h2mbcoa,3hmbcoa	c
+cpd02693_c0		3c2hmp,3ispma	c
+cpd02698_c0		sl26da	c
+cpd02700_c0		2mpdhl	c
+cpd02701_c0		amob	c
+cpd02711_c0		2ddg6p	c
+cpd02715_c0			c
+cpd02721_c0		C06893,d5kgp	c
+cpd02724_c0		sl2a6o	c
+cpd02730_c0		kdo8p	c
+cpd02733_c0			c
+cpd02738_c0		5mthglu,mhpglu	c
+cpd02740_c0		gdptp	c
+cpd02744_c0			c
+cpd02745_c0			c
+cpd02774_c0		dheas	c
+cpd02775_c0		4ampm	c
+cpd02788_c0		mi12356p	c
+cpd02799_c0		m_i_cit,micit	c
+cpd02805_c0			c
+cpd02820_c0		uaccg	c
+cpd02826_c0		fpram	c
+cpd02835_c0		u23ga	c
+cpd02843_c0		eig3p	c
+cpd02847_c0			c
+cpd02851_c0		aicar	c
+cpd02857_c0		2dda7p	c
+cpd02861_c0		uAgl,uGgl	c
+cpd02862_c0		uAgla,uGgla	c
+cpd02864_c0			c
+cpd02880_c0			c
+cpd02882_c0		4r5au,4riadhp	c
+cpd02884_c0		fprica	c
+cpd02886_c0		u3aga	c
+cpd02893_c0		5aizc,pdaic	c
+cpd02894_c0		2mahmp	c
+cpd02904_c0		5prdmbz	c
+cpd02920_c0		2ahhmd,6hmhptpp	c
+cpd02921_c0		25aics	c
+cpd02930_c0		lipidX,lipidX_HP	c
+cpd02948_c0		uaGgla	c
+cpd02961_c0		dhnpt	c
+cpd02964_c0		uggmd,ugmd	c
+cpd02968_c0		uggmda,ugmda	c
+cpd02972_c0			c
+cpd02978_c0		ahdt,dhn3tp	c
+cpd02979_c0		prfp	c
+cpd02991_c0		prlp	c
+cpd02993_c0		lipidA	c
+cpd02996_c0			c
+cpd02999_c0			c
+cpd03002_c0	Lipid A disaccharide	lipidAds	c
+cpd03034_c0	3-Ureidoisobutyrate	3uib	c
+cpd03043_c0	3-Hydroxybutanoyl-CoA	3hbutcoa,3hc4coa	c
+cpd03045_c0	S-(2-Methylbutanoyl)-dihydrolipoamide	2mbdhl,2mbutdhla	c
+cpd03047_c0	Taurocholate	tchola	c
+cpd03049_c0	2-Hydroxyethyl-ThPP	2ahethmpp	c
+cpd03052_c0	Imidazole acetaldehyde	im4act,imzacd	c
+cpd03063_c0	3-Aminoisobutanoate		c
+cpd03078_c0	Selenophosphate	selnp	c
+cpd03083_c0	(R)-Reticuline		c
+cpd03091_c0	5'-Deoxyadenosine	dad-5,dad_5	c
+cpd03113_c0	(S)-3-Hydroxyhexadecanoyl-CoA	3hhdcoa	c
+cpd03114_c0	3-Oxopalmitoyl-CoA	3ohdcoa	c
+cpd03115_c0	(S)-3-Hydroxytetradecanoyl-CoA	3htdcoa	c
+cpd03116_c0	(S)-3-Hydroxydodecanoyl-CoA	3hddcoa	c
+cpd03117_c0	3-Oxododecanoyl-CoA	3oddcoa	c
+cpd03118_c0	(S)-Hydroxydecanoyl-CoA	3hdccoa,3hdcoa	c
+cpd03119_c0	3-Oxodecanoyl-CoA	3odcoa	c
+cpd03120_c0	(S)-Hydroxyoctanoyl-CoA	3hocoa	c
+cpd03121_c0	3-Oxooctanoyl-CoA	3oocoa	c
+cpd03122_c0	(S)-Hydroxyhexanoyl-CoA	3hhcoa	c
+cpd03123_c0	3-Oxohexanoyl-CoA	3ohcoa,3oxhexcoa	c
+cpd03124_c0	Hexanoyl-CoA	hexcoa,hxcoa	c
+cpd03125_c0	(2E)-Hexenoyl-CoA	hx2coa	c
+cpd03126_c0	(2E)-Hexadecenoyl-CoA	hdd2coa	c
+cpd03127_c0	(2E)-Tetradecenoyl-CoA	td2coa	c
+cpd03128_c0	Decanoyl-CoA	dcacoa,dccoa	c
+cpd03129_c0	(2E)-Decenoyl-CoA	dc2coa	c
+cpd03130_c0	(2E)-Octenoyl-CoA	oc2coa	c
+cpd03187_c0	Oxalosuccinate	oxasucc	c
+cpd03189_c0	3-Carboxy-1-hydroxypropyl-ThPP		c
+cpd03227_c0	5beta-Cholestane-3alpha,7alpha,26-triol	xol7ah3	c
+cpd03228_c0	3alpha,7alpha-Dihydroxy-5beta-cholestan-26-al	xol7ah2al	c
+cpd03231_c0	3alpha,7alpha,24-Trihydroxy-5beta-cholestanoyl-CoA	thcholoylcoa	c
+cpd03232_c0	3alpha,7alpha-Dihydroxy-5beta-24-oxocholestanoyl-CoA		c
+cpd03233_c0	3alpha,7alpha,12alpha,24-Tetrahydroxy-5beta-cholestanoyl-CoA		c
+cpd03244_c0	Taurodeoxycholate		c
+cpd03245_c0	Glycodeoxycholate		c
+cpd03246_c0	Taurochenodeoxycholate	tdchola	c
+cpd03247_c0	Glycochenodeoxycholate		c
+cpd03248_c0	3alpha,7alpha,12alpha-Trihydroxy-5beta-24-oxocholestanoyl-CoA	cholcoaone	c
+cpd03279_c0	Deoxyinosine	din	c
+cpd03306_c0		34dhoxpeg	c
+cpd03307_c0		34dhmald	c
+cpd03326_c0		2hh24dd	c
+cpd03336_c0			c
+cpd03343_e0		pppn	e
+cpd03351_c0			c
+cpd03365_c0			c
+cpd03366_c0			c
+cpd03375_c0		3hpcoa	c
+cpd03379_c0		cmp2amep	c
+cpd03388_c0		adsel	c
+cpd03393_c0		seahcys	c
+cpd03396_c0		sel	c
+cpd03397_c0		selhcys	c
+cpd03398_c0		selcyst	c
+cpd03407_c0			c
+cpd03413_c0			c
+cpd03414_c0		uppg1	c
+cpd03416_c0		cpppg1	c
+cpd03421_c0		cobrnt,cobya	c
+cpd03422_c0		cbi	c
+cpd03423_c0		rdmbzi	c
+cpd03426_c0		scl,shcl	c
+cpd03443_c0		3ophb	c
+cpd03444_c0		2oph	c
+cpd03445_c0		2ohph	c
+cpd03446_c0		2omph	c
+cpd03447_c0		2ombz,2ombzl	c
+cpd03448_c0		2ommb,2ommbl	c
+cpd03449_c0		2omhmbl	c
+cpd03454_c0		3cmp	c
+cpd03455_c0		mercplac	c
+cpd03470_c0		iasp	c
+cpd03480_c0		2hyoxplac	c
+cpd03487_c0		uaaAgla	c
+cpd03488_c0		uaaAgtla	c
+cpd03491_c0		uaaGgla	c
+cpd03492_c0		uaaGgtla	c
+cpd03494_c0		uagmda	c
+cpd03495_c0		uaagmda	c
+cpd03496_c0		uaagtmda	c
+cpd03518_c0			c
+cpd03519_c0			c
+cpd03524_c0		10fthfglu__L	c
+cpd03561_c0		2hb,2hbut	c
+cpd03572_c0		3hibutcoa,hibcoa	c
+cpd03584_c0		u3hga	c
+cpd03585_c0		kdolipid4,kdolipid4_HP	c
+cpd03586_c0		kdo2lipid4	c
+cpd03587_c0		lipa	c
+cpd03588_c0			c
+cpd03589_c0		mescoa	c
+cpd03593_c0		r3mmal	c
+cpd03606_c0		ohpb	c
+cpd03607_c0		phthr	c
+cpd03608_c0		4hthr	c
+cpd03640_c0			c
+cpd03641_c0			c
+cpd03642_c0			c
+cpd03643_c0			c
+cpd03646_c0			c
+cpd03654_c0			c
+cpd03655_c0			c
+cpd03660_c0			c
+cpd03666_c0			c
+cpd03671_c0		gam1p	c
+cpd03680_c0			c
+cpd03696_e0		arbt	e
+cpd03706_c0			c
+cpd03708_c0		24dhh2ed,24dhhed	c
+cpd03734_c0		ad	c
+cpd03736_c0		kdo2lipid4L	c
+cpd03759_c0			c
+cpd03762_c0		bencisdiol,bz12diol	c
+cpd03778_c0			c
+cpd03802_c0		hspmd	c
+cpd03830_c0		adphep-D,adphep_DD	c
+cpd03831_c0		adphep-L,adphep-L,D,adphep-LD,adphep_LD	c
+cpd03832_c0		hgbyr	c
+cpd03834_c0		pre4	c
+cpd03835_c0		pre8	c
+cpd03839_c0		pre5	c
+cpd03846_c0		octa	c
+cpd03847_c0		myrac,myrt,ttdca	c
+cpd03897_c0		4hthb	c
+cpd03913_c0		hgbam	c
+cpd03914_c0		co2dam	c
+cpd03915_c0		co1dam	c
+cpd03916_c0		adcobdam	c
+cpd03917_c0		adcobhex	c
+cpd03918_c0		adcoba,adocbi	c
+cpd03919_c0		adcobap,adocbip	c
+cpd03920_c0		adgcoba,agdpcbi	c
+cpd03963_c0			c
+cpd04015_c0	trans-3-Chloro-2-propene-1-ol		c
+cpd04016_c0	cis-3-Chloro-2-propene-1-ol		c
+cpd04017_c0	3-Chloroallyl aldehyde		c
+cpd04058_c0	L-N2-(2-Carboxyethyl)arginine		c
+cpd04079_c0	4-Sulfobenzyl alcohol		c
+cpd04080_c0	4-Sulfobenzaldehyde		c
+cpd04097_e0	Pb		e
+cpd04103_c0	3-Hydroxypimelyl-CoA	3hpimcoa	c
+cpd04105_c0	Mycothiol		c
+cpd04106_c0	S-Formylmycothiol		c
+cpd04117_c0	4-Methylcatechol	4mcat	c
+cpd04122_c0	Aminoacetaldehyde	aacald,amacald	c
+cpd04167_c0	TCE		c
+cpd04242_c0	DKH		c
+cpd04248_c0	Chloral hydrate		c
+cpd04491_c0			c
+cpd04539_c0		amopbut-L	c
+cpd04661_c0			c
+cpd04806_c0			c
+cpd04918_c0		gmhep7p	c
+cpd04920_c0		gmhep1p	c
+cpd05196_c0	Docosanoate		c
+cpd05231_c0	Erucic acid		c
+cpd05235_c0	tetracosanoate	lgnc,ttc	c
+cpd05238_c0	Nervonic acid	nrvnc	c
+cpd05513_c0	Neoxanthin	neoxan	c
+cpd05521_c0	Violaxanthin	vioxan	c
+cpd05546_c0	Cyanin		c
+cpd05556_c0	Isoliquiritigenin		c
+cpd05630_c0	Pelargonin		c
+cpd06227_c0	THF-L-glutamate	thfglu	c
+cpd06705_c0			c
+cpd06707_c0			c
+cpd06711_c0		hmpscoa	c
+cpd06712_c0			c
+cpd06717_c0			c
+cpd06739_c0			c
+cpd06996_c0			c
+cpd08210_c0	ADC	4adcho	c
+cpd08211_c0	trans,trans,cis-Geranylgeranyl diphosphate	tcggrpp,ttc_ggdp	c
+cpd08238_c0	(S)-(-)-Citronellal		c
+cpd08279_c0	1-Hydroxy-2-naphthaldehyde		c
+cpd08286_c0	2-C-methyl-D-erythritol4-phosphate	2me4p	c
+cpd08287_c0	4--cytidine5-diphospho-2-C-methyl-D-erythritol	4c2me	c
+cpd08288_c0	2-phospho-4--cytidine5-diphospho-2-C-methyl-D-erythritol	2p4c2me	c
+cpd08289_c0	1-deoxy-D-xylulose5-phosphate	dxyl5p	c
+cpd08301_c0	2-C-methyl-D-erythritol2-4-cyclodiphosphate	2mecdp	c
+cpd08316_c0	D-Glycero-D-manno-heptose1-7-bisphosphate	gmhep17bp	c
+cpd08358_c0	UDP-6-sulfoquinovose	udpsq	c
+cpd08371_c0	Cobalt-precorrin 5	copre5	c
+cpd08375_c0	Cobalt-precorrin 8	copre8	c
+cpd08434_c0			c
+cpd08449_c0		aopp	c
+cpd08615_c0		h2mb4p	c
+cpd08707_c0			c
+cpd08739_c0			c
+cpd08740_c0			c
+cpd08746_c0			c
+cpd08747_c0			c
+cpd08928_c0		thrp	c
+cpd09264_c0	Laricitrin		c
+cpd09310_c0	3,4,6-Trichlorocatechol		c
+cpd09312_c0	2,3,5-Trichloro-cis,cis-muconate		c
+cpd09350_c0	N2-Acetyl-L-aminoadipyl-delta-phosphate		c
+cpd09351_c0	N2-Acetyl-L-aminoadipate semialdehyde		c
+cpd09433_c0	9'-cis-Neoxanthin		c
+cpd09434_c0	9-cis-Violaxanthin		c
+cpd09790_c0	3-Methylsalicylaldehyde		c
+cpd09791_c0	3-Methylsalicylate		c
+cpd09792_c0	1-Naphthalenemethanol		c
+cpd09793_c0	1-Naphthaldehyde		c
+cpd09794_c0	1-Naphthoic acid		c
+cpd09802_c0	2-Naphthaldehyde		c
+cpd09804_c0	2-Naphthoic acid		c
+cpd09811_c0	4-Hydroxymethylsalicylaldehyde		c
+cpd09812_c0	4-Hydroxymethylsalicylate		c
+cpd09842_c0	Adipyl-CoA		c
+cpd09844_c0	(3S)-3-Hydroxyadipyl-CoA	3hadpcoa	c
+cpd09878_e0	Sulfoacetate	sula,sulfac	e
+cpd09879_c0	S-(Hydroxymethyl)glutathione	hmglut-S,hmgth	c
+cpd10497_c0	1-Nitronaphthalene-5,6-oxide		c
+cpd10499_c0	1-Nitronaphthalene-7,8-oxide		c
+cpd10501_c0	1-Nitro-7-glutathionyl-8-hydroxy-7,8-dihydronaphthalene		c
+cpd10503_c0	1-Nitro-5-glutathionyl-6-hydroxy-5,6-dihydronaphthalene		c
+cpd10515_c0	Fe+2	fe2	c
+cpd10516_c0	Fe+3	fe3	c
+cpd10516_e0	Fe+3	fe3	e
+cpd10565_c0	DCVG		c
+cpd11206_c0	Precorrin 1		c
+cpd11209_c0			c
+cpd11217_c0			c
+cpd11225_c0		db4p	c
+cpd11310_c0		5caiz	c
+cpd11341_c0		ggbutal,ggluaba	c
+cpd11408_c0		gg4abut,ggluabt	c
+cpd11416_c0		Biomass,biomass	c
+cpd11420_c0		trdox	c
+cpd11421_c0		trdrd	c
+cpd11430_c0		fa1	c
+cpd11431_c0		fa11	c
+cpd11432_c0			c
+cpd11433_c0		fa12	c
+cpd11434_c0			c
+cpd11435_c0			c
+cpd11436_c0		fa3	c
+cpd11437_c0			c
+cpd11438_c0		fa4	c
+cpd11439_c0			c
+cpd11440_c0		fa6	c
+cpd11441_c0			c
+cpd11464_c0		butACP,butlacp	c
+cpd11465_c0		2beACP,but2eACP	c
+cpd11466_c0		myrsACP,tetdeacp	c
+cpd11467_c0		tmrs2eACP,ttetdeenacp	c
+cpd11468_c0		ddcaACP	c
+cpd11469_c0		2tddACP,tddec2eACP,tdodeacp	c
+cpd11470_c0		ocACP,octACP	c
+cpd11471_c0		2toceACP,tocenacp,toct2eACP	c
+cpd11472_c0		hexACP,hexacp	c
+cpd11473_c0		2theACP,theenacp,thex2eACP	c
+cpd11474_c0		dcaACP,decACP	c
+cpd11475_c0		2tdeACP,tdeacp,tdec2eACP	c
+cpd11476_c0		hedacp,palmACP	c
+cpd11477_c0		thenedacp,tpalm2eACP	c
+cpd11480_c0		3hddACP,3hddecACP	c
+cpd11483_c0		3hocACP,3hoctACP	c
+cpd11484_c0		3hmrsACP,3htdACP	c
+cpd11485_c0		3opalmACP,3oxhdACP,3oxphexacp	c
+cpd11486_c0		3ohexACP,3oxhACP,3oxhexacp	c
+cpd11487_c0		3odecACP,3oxdeACP,3oxdecacp	c
+cpd11488_c0		aceacp,actACP	c
+cpd11489_c0		3oddecACP,3oxddACP,3oxododacp	c
+cpd11490_c0		3ooctACP,3oxocACP,3oxoctacp	c
+cpd11491_c0		3omrsACP,3oxtdACP,3oxtetdeacp	c
+cpd11492_c0		malACP	c
+cpd11493_c0		ACP,acphsr	c
+cpd11494_c0		acACP	c
+cpd11495_c0			c
+cpd11496_c0			c
+cpd11497_c0			c
+cpd11498_c0			c
+cpd11499_c0			c
+cpd11500_c0			c
+cpd11501_c0			c
+cpd11502_c0			c
+cpd11503_c0			c
+cpd11504_c0			c
+cpd11505_c0			c
+cpd11506_c0			c
+cpd11507_c0			c
+cpd11508_c0			c
+cpd11509_c0			c
+cpd11510_c0			c
+cpd11511_c0			c
+cpd11512_c0			c
+cpd11513_c0			c
+cpd11514_c0			c
+cpd11515_c0			c
+cpd11516_c0			c
+cpd11517_c0			c
+cpd11518_c0			c
+cpd11519_c0			c
+cpd11520_c0			c
+cpd11521_c0			c
+cpd11522_c0			c
+cpd11523_c0			c
+cpd11524_c0			c
+cpd11525_c0			c
+cpd11526_c0			c
+cpd11527_c0			c
+cpd11528_c0			c
+cpd11529_c0			c
+cpd11530_c0			c
+cpd11531_c0			c
+cpd11532_c0			c
+cpd11533_c0			c
+cpd11534_c0			c
+cpd11535_c0			c
+cpd11536_c0			c
+cpd11537_c0			c
+cpd11538_c0			c
+cpd11539_c0			c
+cpd11540_c0			c
+cpd11541_c0			c
+cpd11542_c0			c
+cpd11543_c0			c
+cpd11544_c0			c
+cpd11545_c0			c
+cpd11546_c0			c
+cpd11548_c0			c
+cpd11549_c0			c
+cpd11550_c0			c
+cpd11552_c0			c
+cpd11553_c0			c
+cpd11554_c0			c
+cpd11556_c0			c
+cpd11557_c0			c
+cpd11558_c0			c
+cpd11561_c0			c
+cpd11562_c0			c
+cpd11564_c0			c
+cpd11565_c0			c
+cpd11566_c0			c
+cpd11568_c0			c
+cpd11569_c0			c
+cpd11570_c0			c
+cpd11572_c0			c
+cpd11573_c0			c
+cpd11578_e0			e
+cpd11580_c0		gly-gln-L	c
+cpd11581_c0		gly-asn-L	c
+cpd11581_e0		gly-asn-L	e
+cpd11582_c0		ala-L-Thr-L	c
+cpd11583_c0		ala-L-leu-L	c
+cpd11584_c0		ala-L-his-L	c
+cpd11585_e0		L-alagly,L_alagly	e
+cpd11586_e0		ala-L-glu-L	e
+cpd11587_c0		ala-L-gln-L	c
+cpd11587_e0		ala-L-gln-L	e
+cpd11588_c0		gly-pro-L	c
+cpd11589_c0		gly-asp-L	c
+cpd11590_c0		met-L-ala-L	c
+cpd11590_e0		met-L-ala-L	e
+cpd11591_c0		gly-met-L	c
+cpd11592_c0		gly-glu-L	c
+cpd11592_e0		gly-glu-L	e
+cpd11593_c0		ala-L-asp-L	c
+cpd11593_e0		ala-L-asp-L	e
+cpd11596_e0		buts,butso3	e
+cpd11606_e0		mqn7	e
+cpd11611_c0		acoa	c
+cpd11616_c0			c
+cpd11620_c0		fdxrd	c
+cpd11621_c0		fdxox	c
+cpd11624_c0		pc_EC,pc_SC	c
+cpd11625_c0			c
+cpd11636_c0			c
+cpd11637_c0		3oacoa	c
+cpd11640_e0		h2	e
+cpd11665_c0		qh2	c
+cpd11669_c0		q	c
+cpd11679_c0			c
+cpd11693_c0			c
+cpd11712_c0			c
+cpd11714_c0			c
+cpd11718_c0		3hacoa	c
+cpd11727_c0			c
+cpd11733_c0			c
+cpd11794_c0			c
+cpd11830_c0		alpro	c
+cpd11849_c0			c
+cpd11888_c0			c
+cpd11912_c0		trnaglu	c
+cpd11953_c0			c
+cpd11979_c0			c
+cpd12005_c0	Lipoylprotein	lpro	c
+cpd12044_c0	Protein serine		c
+cpd12184_c0	1-Alkyl-sn-glycerol		c
+cpd12190_c0	Calmodulin L-lysine		c
+cpd12225_c0	Dihydrolipolprotein	dhlpro	c
+cpd12227_c0	L-Glutamyl-tRNA-Glu	glutrna	c
+cpd12230_c0	N-Acyl-D-glucosamine		c
+cpd12232_c0	Nucleoside phosphate		c
+cpd12273_c0	1-Alkyl-2-acylglycerol	ak2g_hs	c
+cpd12300_c0	Acylglycerone phosphate	acpho	c
+cpd12322_c0	1-Alkenyl-2-acylglycerol		c
+cpd12370_c0	apo-ACP	apoACP	c
+cpd12400_c0	1-Alkyl-2-acetyl-sn-glycerol		c
+cpd12431_c0	Calmodulin N6-methyl-L-lysine		c
+cpd12458_c0	Stearoyl-[acyl-carrier protein]	ocdcaACP,stearacp	c
+cpd12473_c0	N-Acyl-D-glucosamine 6-phosphate		c
+cpd12508_c0	Protein N-pros-phosphohistidine		c
+cpd12522_c0	EF-2 N-(ADP-D-ribosyl)diphthamide		c
+cpd12543_c0	Carboxybiotin-carboxyl-carrier protein	btn_co2,cbtnCCP	c
+cpd12547_c0	L-2-Lysophosphatidylethanolamine	1agpe180	c
+cpd12554_c0	1-Alkyl-2-acylglycerophosphoethanolamine		c
+cpd12572_c0	1-Phosphatidyl-1D-myo-inositol 3-phosphate	pi3p	c
+cpd12592_c0	alpha-N-Acetylneuraminyl-2,3-beta-D-galactosyl-R		c
+cpd12599_c0	GM3		c
+cpd12606_c0	Plasmenylethanolamine		c
+cpd12689_c0	3-Oxotetradecanoyl-CoA	3otdcoa	c
+cpd12736_c0	Protein N6-methyl-L-lysine		c
+cpd12737_c0	Protein N6,N6-dimethyl-L-lysine	Ndmelys	c
+cpd12738_c0	Protein N6,N6,N6-trimethyl-L-lysine	Ntmelys	c
+cpd12848_c0	Holo-[carboxylase]	btnCCP,btn_cbxl	c
+cpd12868_c0	[Protein]-D-serine		c
+cpd13383_c0	1-Phosphatidyl-1D-myo-inositol 3,4-bisphosphate		c
+cpd14474_c0	R-S-S-R		c
+cpd14475_c0	ROOH		c
+cpd14545_c0	Iminoglycine	dhgly	c
+cpd14655_c0	L-Galactose 1-phosphate		c
+cpd14698_c0	3-Methyl-1-hydroxybutyl-TPP	3mhtpp	c
+cpd14699_c0	S-(3-Methylbutanoyl)-dihydrolipoamide-E		c
+cpd14700_c0	2-Methyl-1-hydroxypropyl-TPP	2mhop	c
+cpd14702_c0	2-Methyl-1-hydroxybutyl-TPP	2mhob	c
+cpd14703_c0	S-(2-Methylbutanoyl)-dihydrolipoamide-E		c
+cpd14790_c0	3-Sulfolactate		c
+cpd14795_c0	Benzyl cyanide		c
+cpd14796_c0	(Z)-Phenylacetaldehyde oxime		c
+cpd14887_c0	(7Z,10Z,13Z,16Z,19Z)-Docosapentaenoyl-CoA	clpndcoa	c
+cpd14891_c0	(7Z,10Z,13Z,16Z)-Docosatetraenoyl-CoA	adrncoa	c
+cpd14899_c0	(11Z,14Z,17Z)-Icosatrienoyl-CoA		c
+cpd14900_c0	(11Z,14Z)-Icosadienoyl-CoA		c
+cpd14938_c0		3ooctdACP,3oxocdacp,3oxstacp	c
+cpd14940_c0		tocdeenacp,toctd2eACP	c
+cpd14960_c0		codscl5b,copre5b	c
+cpd15028_c0	Delphin		c
+cpd15029_c0	Delphinidin 3-glucoside 5-caffoyl-glucoside		c
+cpd15045_c0	3-Hydroxy-OPC8-CoA		c
+cpd15046_c0	3-Oxo-OPC8-CoA		c
+cpd15049_c0	3-Hydroxy-OPC6-CoA		c
+cpd15050_c0	3-Oxo-OPC6-CoA		c
+cpd15053_c0	3-Hydroxy-OPC4-CoA		c
+cpd15054_c0	3-Oxo-OPC4-CoA		c
+cpd15064_c0	cis-3-Chloroallyl aldehyde		c
+cpd15067_c0	Delphinidin 3-O-beta-D-glucoside 5-O-(6-coumaroyl-beta-D-glucoside)		c
+cpd15087_c0	Pelargonidin 3-glucoside 5-caffeoylglucoside		c
+cpd15088_c0	Cyanidin 3-glucoside 5-caffeoylglucoside		c
+cpd15130_c0	Isopentenyl-ATP		c
+cpd15131_c0	Isopentenyl-ADP		c
+cpd15165_c0	Geranic acid		c
+cpd15166_c0	Citronellate		c
+cpd15173_c0	3-Hydroxy-5-methylhex-4-enoyl-CoA		c
+cpd15175_c0	5-Methyl-3-oxo-4-hexenoyl-CoA		c
+cpd15176_c0	3-Fluorocatechol		c
+cpd15177_c0	4-Fluorocatechol		c
+cpd15178_c0	3-Fluoro-cis,cis-muconate		c
+cpd15179_c0	2-Fluoro-cis,cis-muconate		c
+cpd15237_c0		hdcea	c
+cpd15238_c0		hdcoa	c
+cpd15239_c0		hdeACP	c
+cpd15269_c0		ocdcea	c
+cpd15274_c0		odecoa	c
+cpd15297_c0		lgnccoa	c
+cpd15298_c0		ttdcea	c
+cpd15302_c0		glycogenb	c
+cpd15313_c0		1agpe120	c
+cpd15314_c0		1agpe140	c
+cpd15316_c0		1agpe160	c
+cpd15319_c0		1agpg140	c
+cpd15320_c0		1agpg141	c
+cpd15321_c0		1agpg160	c
+cpd15322_c0		1agpg161	c
+cpd15323_c0		1agpg180	c
+cpd15324_c0		1agpg181	c
+cpd15325_c0		1ddecg3p	c
+cpd15326_c0		1hdec9eg3p	c
+cpd15327_c0		1hdecg3p	c
+cpd15328_c0		1odec11eg3p	c
+cpd15329_c0		1odecg3p	c
+cpd15330_c0		1tdec7eg3p	c
+cpd15331_c0		1tdecg3p	c
+cpd15336_c0		2agpe120	c
+cpd15337_c0		2agpe140	c
+cpd15338_c0		2agpe141	c
+cpd15339_c0		2agpe160	c
+cpd15340_c0		2agpe161	c
+cpd15341_c0		2agpe180	c
+cpd15342_c0		2agpe181	c
+cpd15343_c0		2agpg120	c
+cpd15344_c0		2agpg140	c
+cpd15346_c0		2agpg160	c
+cpd15347_c0		2agpg161	c
+cpd15348_c0		2agpg180	c
+cpd15349_c0		2agpg181	c
+cpd15350_c0		2ddecg3p	c
+cpd15352_c0		2dmmq8	c
+cpd15353_c0		2dmmql8	c
+cpd15354_c0		2hdec9eg3p	c
+cpd15355_c0		2hdecg3p	c
+cpd15357_c0		2odec11eg3p	c
+cpd15358_c0		2odecg3p	c
+cpd15359_c0		2ombz,2ombzl	c
+cpd15361_c0		2ommb,2ommbl	c
+cpd15362_c0		2tdec7eg3p	c
+cpd15363_c0		2tdecg3p	c
+cpd15364_c0		2tpr3dpcoa	c
+cpd15380_c0		5drib	c
+cpd15414_c0		btnso	c
+cpd15417_c0		cdpdddecg	c
+cpd15418_c0		cdpdhdec9eg	c
+cpd15419_c0		cdpdhdecg	c
+cpd15420_c0		cdpdodec11eg	c
+cpd15421_c0		cdpdodecg	c
+cpd15422_c0		cdpdtdec7eg	c
+cpd15423_c0		cdpdtdecg	c
+cpd15432_c0		colipa	c
+cpd15469_c0		gagicolipa	c
+cpd15475_c0		ggagicolipa	c
+cpd15477_c0		gggagicolipa	c
+cpd15479_c0		gicolipa	c
+cpd15484_c0		hhlipa	c
+cpd15485_c0		hlipa	c
+cpd15488_c0		hphhlipa	c
+cpd15489_c0		icolipa	c
+cpd15492_c0		kphphhlipa	c
+cpd15494_c0		malthp	c
+cpd15495_c0		maltpt	c
+cpd15499_c0		mql8	c
+cpd15500_c0		mqn8	c
+cpd15521_c0		pa120	c
+cpd15522_c0		pa140	c
+cpd15523_c0		pa141	c
+cpd15524_c0		pa160	c
+cpd15525_c0		pa161	c
+cpd15526_c0		pa180	c
+cpd15527_c0		pa181	c
+cpd15528_c0		pe120	c
+cpd15529_c0		pe140	c
+cpd15530_c0		pe141	c
+cpd15531_c0		pe160	c
+cpd15532_c0		pe161	c
+cpd15533_c0		pe180	c
+cpd15534_c0		pe181	c
+cpd15535_c0		pg120	c
+cpd15536_c0		pg140	c
+cpd15537_c0		pg141	c
+cpd15538_c0		pg160	c
+cpd15539_c0		pg161	c
+cpd15540_c0		pg180	c
+cpd15542_c0		pgp120	c
+cpd15543_c0		pgp140	c
+cpd15544_c0		pgp141	c
+cpd15545_c0		pgp160	c
+cpd15546_c0		pgp161	c
+cpd15547_c0		pgp180	c
+cpd15548_c0		pgp181	c
+cpd15549_c0		phhlipa	c
+cpd15550_c0		phphhlipa	c
+cpd15552_c0		ps120	c
+cpd15553_c0		ps140	c
+cpd15554_c0		ps141	c
+cpd15555_c0		ps160	c
+cpd15556_c0		ps161	c
+cpd15557_c0		ps180	c
+cpd15558_c0		ps181	c
+cpd15560_c0		q8,q8h2,ubq8	c
+cpd15561_c0		q8,q8h2,ubq8h2	c
+cpd15563_c0		sectrna	c
+cpd15565_c0		sertrna(sec),sertrna-sec,sertrna_sec	c
+cpd15603_c0			c
+cpd15603_e0			e
+cpd15604_c0			c
+cpd15605_c0			c
+cpd15606_c0			c
+cpd15665_c0			c
+cpd15666_c0			c
+cpd15671_c0			c
+cpd15672_c0			c
+cpd15673_c0			c
+cpd15674_c0			c
+cpd15677_c0			c
+cpd15678_c0			c
+cpd15679_c0			c
+cpd15680_c0			c
+cpd15681_c0			c
+cpd15682_c0			c
+cpd15683_c0			c
+cpd15684_c0			c
+cpd15685_c0			c
+cpd15686_c0			c
+cpd15687_c0			c
+cpd15688_c0			c
+cpd15689_c0			c
+cpd15690_c0			c
+cpd15691_c0			c
+cpd15692_c0			c
+cpd15693_c0			c
+cpd15694_c0			c
+cpd15695_c0			c
+cpd15696_c0			c
+cpd15697_c0			c
+cpd15698_c0			c
+cpd15699_c0			c
+cpd15700_c0			c
+cpd15716_c0			c
+cpd15717_c0			c
+cpd15718_c0			c
+cpd15719_c0			c
+cpd15721_c0			c
+cpd15722_c0			c
+cpd15723_c0			c
+cpd15724_c0			c
+cpd15725_c0			c
+cpd15727_c0			c
+cpd15793_c0			c
+cpd15794_c0			c
+cpd15795_c0			c
+cpd16301_c0	Docosapentaenoic acid	clpnd	c
+cpd16329_c0	Doxifluridine		c
+cpd16337_c0	ETA		c
+cpd16340_c0	Icosadienoic acid		c
+cpd16341_c0	Icosenoic acid		c
+cpd16342_c0	Adrenic acid	adrn	c
+cpd16343_c0	Behenoyl-CoA		c
+cpd16344_c0	Icosenoyl-CoA		c
+cpd16345_c0	Docosenoyl-CoA		c
+cpd16346_c0	Nervonoyl-CoA		c
+cpd16347_c0	13,16-Docosadienoic acid		c
+cpd16365_c0	Alcophosphamide		c
+cpd16395_c0	2-Phenyl-1,3-propanediol monocarbamate		c
+cpd16396_c0	3-Carbamoyl-2-phenylpropionaldehyde		c
+cpd16401_c0	4-Hydroxy-5-phenyltetrahydro-1,3-oxazin-2-one		c
+cpd16402_c0	5-Phenyl-1,3-oxazinane-2,4-dione		c
+cpd16439_c0	5'-Deoxy-5-fluorocytidine		c
+cpd16448_c0	(13Z,16Z)-Docosadi-13,16-enoyl-CoA		c
+cpd16640_c0	trans-pent-2-enoyl-coa		c
+cpd16641_c0	3-hydroxypentanoyl-coa		c
+cpd16642_c0	3-oxopentanoyl-coa		c
+cpd18007_c0	Leachianone G		c
+cpd18009_c0	Ethylmalonyl-CoA		c
+cpd18036_c0	Sophoraflavanone G		c
+cpd19589_c0			c
+cpd21080_c0	D-erythro-3-Hydroxyaspartate		c
+cpd21488_c0		23dhdp	c
+cpd23932_c0			c
+cpd23934_c0			c
+cpd25679_c0			c
+cpd28230_c0	trans-2,3-dehydroadipyl-coA		c
+cpd31890_c0	(20S)-20-O-beta-(D-glucosyl)-3-hydroxydammarene		c

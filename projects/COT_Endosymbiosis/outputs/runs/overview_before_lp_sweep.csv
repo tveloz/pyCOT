@@ -1,0 +1,5 @@
+host,symbiont,scenario,irr_host,irr_symbiont,irr_merged,merged_host,merged_symbiont,merged_juxtaposed,merged_interdependent,merged_novel,host_irr_absorbed,symb_irr_absorbed,E0_gain,complete,minutes
+M_acetivorans_iVS941,P_denitrificans_Pd1222,methanol_acetate,334,592,1733,186,205,918,230,194,147,432,h2o2_c,True,9.1
+M_acetivorans_iVS941,P_denitrificans_Pd1222,methanol_acetate,334,592,1733,186,205,918,230,194,147,432,h2o2_c,True,69.2
+M_acetivorans_iVS941,P_denitrificans_Pd1222,methanol_acetate,334,592,1733,186,205,918,230,194,147,432,h2o2_c,True,6.5
+M_acetivorans_iVS941,Synechocystis_iJN678,methanol_acetate,334,159,484,138,91,252,3,0,195,75,ac_c__endo ac_p__endo co2_c__endo h2o2_c hco3_c__endo hco3_p__endo nh4_c__endo nh4_p__endo,True,0.4
