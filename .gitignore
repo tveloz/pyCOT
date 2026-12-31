@@ -2,8 +2,17 @@
 networks
 .~lock.*#
 projects/COT_Fundamental_Generators_Exploration/outputs/gen_v2_checkpoints/
-# COT_EI_Link project removed from repo (large simulation outputs)
-projects/COT_EI_Link/
+# RN_Semantic_Information (Entropy paper): code, data, outputs and paper source are tracked; local material is not
+projects/RN_Semantic_Information/archive/
+projects/RN_Semantic_Information/outputs/modular/logs/
+projects/RN_Semantic_Information/outputs/modular_included/
+projects/RN_Semantic_Information/paper/*.aux
+projects/RN_Semantic_Information/paper/*.log
+projects/RN_Semantic_Information/paper/*.out
+projects/RN_Semantic_Information/paper/*.synctex.gz
+projects/RN_Semantic_Information/paper/*.pdf
+projects/RN_Semantic_Information/paper/cover_letter*
+projects/RN_Semantic_Information/paper/Definitions/*-eps-converted-to.pdf
 # LaTeX build files and caches of the irreducible-organizations paper
 projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/*.aux
 projects/COT_Fundamental_Generators_Exploration/paper_irreducible_orgs/*.log

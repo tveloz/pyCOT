@@ -1,0 +1,1170 @@
+\documentclass[entropy,article,accept,pdftex,moreauthors]{Definitions/mdpi} 
+%\documentclass[preprints,article,submit,pdftex,moreauthors]{Definitions/mdpi} 
+% For posting an early version of this manuscript as a preprint, you may use "preprints" as the journal. Changing "submit" to "accept" before posting will remove line numbers.
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\usepackage{graphicx}
+
+%=================================================================
+% MDPI internal commands - do not modify
+\firstpage{1} 
+\makeatletter 
+\setcounter{page}{\@firstpage} 
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+%\externaleditor{} % More than 1 editor, please add `` and '' before the last editor name
+\datereceived{31 December 2026} 
+%\daterevised{} % Comment out if no revised date
+\dateaccepted{ }
+\datepublished{ }
+%\usepackage[margin=2.3cm]{geometry}
+\renewcommand{\topfraction}{0.85}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
+% graphicx, amsmath, amssymb, amsthm, booktabs, xcolor, hyperref, array and caption are loaded by mdpi.cls
+\graphicspath{{figures/}}
+\newcommand{\Ez}{E_\emptyset}
+\newcommand{\Cl}{\mathrm{clos}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\K}{\mathcal K}
+\newcommand{\bx}{\mathbf x}
+\newcommand{\by}{\mathbf y}
+\newcommand{\bS}{\mathbf S}
+\newcommand{\bv}{\mathbf v}
+\newcommand{\bw}{\mathbf w}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\be}{\mathbf e}
+\newcommand{\X}{\mathbb X}
+\newcommand{\Y}{\mathbb Y}
+\newcommand{\Pest}{P_{\mathrm{est}}}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\modAB}{\mathrm{mod}_{AB}}
+\newcommand{\mods}[2]{\mathrm{mod}_{#1}^{\mathrm{#2}}}
+% mdpi.cls defines the theorem environments Definition, Proposition, Corollary (capitalized); lower-case aliases:
+\let\definition\Definition \let\enddefinition\endDefinition
+\let\proposition\Proposition \let\endproposition\endProposition
+\let\corollary\Corollary \let\endcorollary\endCorollary
+
+\Title{Semantic Information in Reaction Networks: Kantian Wholes, Viability, and Affordances}
+\Author{Tomas Veloz $^{1}$ and Olha Sobetska $^{2}$}
+\AuthorNames{Tomas Veloz and Olha Sobetska}
+\address{%
+$^{1}$ \quad Department of Mathematics, Universidad Tecnol\'ogica Metropolitana, Santiago 833038, Chile\\
+$^{2}$ \quad Centre Leo Apostel, Vrije Universiteit Brussel, Brussels, Belgium}
+\abstract{Semantic information, in the sense of Kolchinsky and Wolpert, is the part of the information that a
+system has about its environment that is causally necessary for the system to maintain itself.
+Its definition requires a cut between system and environment, a viability function and a timescale,
+which are usually supplied by the modeller. Using reaction networks with inflow, we show how these three choices can be naturally made 
+once a model of a Kantian whole is fixed. In this work we apply chemical organization theory as
+such model, and assume a periodic inflow model that enables identifying viability and timescales with self-maintenanance, and by scrambling inflow properties during simulations, we show how information about the inflow is materially realized as a trace of the past
+inflow in the concentrations of the whole. From here we propose a measure of semantic information, and a number of adjacent concepts that enable a formal link between this concept and other traditions such as closure of constraints and autocatalytic networks.}
+\keyword{semantic information; chemical organization theory; reaction networks; viability; affordances; Kantian wholes}
+
+\begin{document}
+%=====================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Semantic information, as defined by Kolchinsky and Wolpert~\cite{KW2018}, is the part of the
+information a system has about its environment that is causally necessary for the system to
+continue existing. One measures the syntactic (mutual) information
+between system and environment, intervenes on the joint distribution so that part of that
+information is destroyed, and measures how much the viability of the system drops. The semantic
+information is the least amount of syntactic information that must be preserved for the viability
+to remain as it is. The definition therefore does not depend on what the information is
+\emph{about} in the eyes of an observer; but on how relevant is {\it for} its viability.
+
+The definition has been applied to various complex systems such as foragers on a lattice~\cite{Sowinski2023}, the biosphere of
+Daisyworld~\cite{Sowinski2025},  synthetic cells and drug delivery systems in molecular
+communication~\cite{Ruzzante2023,Lekic2026} and to organism--environment exchanges~\cite{Berera2024}, and it
+has been generalized to a causal measure that no longer refers to viability~\cite{Bartlett2024}. In all these
+works the three ingredients that the definition presupposes are supplied from outside, resembling the famous epistemic cut~\cite{Pattee2001}: the cut between system and environment, the viability function and the timescale. Kolchinsky and Wolpert are explicit on this point:
+the viability function ``is exogenously determined by the scientist analysing the system'', and the
+decomposition into system and environment, the timescale and the initial distribution ``generally represent
+`subjective' choices of the scientist''~\cite{KW2018}. Other lines of research obtain one of these ingredients
+from the model: viability from the organization of the
+system~\cite{Beer2004,Beer2015,Agmon2016,Egbert2011,Barandiaran2014,EgbertPM2018}, the cut from information
+flows~\cite{Bertschinger2006,Krakauer2020} or from conditional
+independence~\cite{Friston2013,Kirchhoff2018,Biehl2021,Aguilera2022}, and the value of information from the
+growth rate of a population~\cite{DonaldsonMatasci2010,Rivoire2011}. None supplies the three together from the
+structure of a given system.
+
+A system that supplies them together is a Kantian whole. Kant characterized a natural purpose as a whole whose
+parts are reciprocally cause and effect of one another, so that each part exists through the others and for
+the sake of the whole~\cite[\S65]{Kant1790}; Kauffman called a system with this property a Kantian whole and
+proposed collectively autocatalytic sets as its chemical form~\cite{Kauffman2000,KaufmannRoli2025}. Several communities have
+since given the idea a formal content: autocatalytic, food-generated (RAF) sets~\cite{HordijkSteel2004}, the
+organizations of chemical organization theory (COT)~\cite{DSdF2007}, the closure of constraints of
+Montévil, Mossio and Moreno~\cite{MontevilMossio2015,MorenoMossio2015}, Deacon's teleodynamic
+systems~\cite{Deacon2011}, and the autopoietic and adaptive systems of the enactive tradition, whose viability
+Di Paolo, Egbert and Barandiaran made operational~\cite{DiPaolo2005,Egbert2010,Barandiaran2014}. Self-producing
+wholes have also been shown to arise spontaneously in computational substrates~\cite{AgueraYArcas2024}, and
+Levin has argued for treating goal-directed competencies in unconventional substrates as an experimental
+question~\cite{Levin2022}. 
+
+In this article, we use COT as a methodological choice for a model of a Kantian whole for
+three technical reasons: its definition applies to any reaction network with inflow; its organizations form a
+lattice, in which the sub-organizations of a whole are themselves Kantian wholes; and organizations are
+related to the long-term dynamics of the network~\cite{DSdF2007,PD2011}. In the simplest case an organization is instantiated as a fix point in a dynamical system. This means the self-maintainance timescale is infinitesimal. However, in more complex situations, the system's dynamics is never doing full self-production: some species are decreasing their concentration while others increase. Therefore, the process that effectively self-maintains all the species of the reaction network can only be identified by integrating the flux over a period of time. This period of time directly defines a viability time-scale that can be intervened by modulating the inflow rates. For this reason we work with periodic inflow rates here as it provides a simple and direct link between the inflow period and the viability time-scale that emerges from it.  
+
+The third notion that becomes relevant to analyze at this point is the affordance. Gibson introduced it as what the environment offers an
+animal~\cite{Gibson1979}; Chemero read it as a relation between the abilities of an organism and features of
+its situation~\cite{Chemero2003}; Walsh placed the affordances of organisms at the centre of
+evolution~\cite{Walsh2015}; and Roli, Jaeger and Kauffman argued that organisms come to know their world by
+identifying and exploiting affordances, and that the affordances of an organism cannot be listed in
+advance~\cite{Roli2022,KauffmanRoli2021}. We take a narrower and formal view, suited to a given reaction
+network. An affordance of an organization is a process of its reactions whose outcome regenerates part of the
+organization, as a mode of operation does in the reaction-network models of Veloz, Bruin and de Coning~\cite{VelozBruinDeConing2026}:
+using the inflow to regenerate a component, or transforming material of one kind into material of another kind on which other reactions
+depend. An affordance is \emph{viability-critical} in a time interval if the organization is lost when the affordance is prevented
+during it. We refer to such a time interval as an episode, because it is a time-scale that has meaning for viability: affordances are or are not implemented. Episodes are shorter than the timescale over which an organization maintains itself, which is close to the period (Section~\ref{sec:ensemble});
+within an episode it does not maintain itself, and this is why an affordance can be viability-critical in one episode and not in another.
+The general study of affordances is left for future work; here we study two affordances of modular reaction networks and measure the
+extent to which they are viability-critical. This is close to the
+organizational account of biological function~\cite{Mossio2009}, in which a trait is functional when it
+contributes to the maintenance of the organization that produces it.
+
+The aim of this article is technical: to give semantic information, viability and affordances exact definitions
+in dynamical systems built from reaction networks. Two notions must be kept apart
+for this: viability, the probability that the organization is still present after a horizon, and information, the
+statistical dependence between the concentrations of the organization and the state of its inflow. From here we answer a sequence of questions that enable the formalization of semantic information in reaction networks:
+
+\begin{enumerate}[leftmargin=2.6em]\setlength\itemsep{0pt}
+\item[Q1.] Do the trajectories of the network spend their time in organizations, so that the organized system of an
+organization is an identity at a timescale, and what is that timescale?
+\item[Q2.] When does an organization \emph{need} information about its inflow?
+\item[Q3.] What does the needed information serve: which affordances of the organization are viability-critical, and in which
+episodes?
+\item[Q4.] How different organizations have different information needs?
+\item[Q5.] In which part of the system or of its inflow is the needed information materially realized?
+\end{enumerate}
+Sections~\ref{sec:cot}--\ref{sec:affordance} construct the framework: the cut and the timescale from the network
+(Sections~\ref{sec:cot} and~\ref{sec:viability}, where Q1 is made precise and answered for periodic solutions), the
+viability value of information and its characterization, which answers Q2 in general (Section~\ref{sec:semantic}), and
+affordances, which make Q3 precise (Section~\ref{sec:affordance}). Section~\ref{sec:modular} answers Q1--Q5 in modular reaction networks, and
+Section~\ref{sec:conclusion} states the conclusions, the methodological choices and the lines of future work. The notions are collected in Table~\ref{tab:terms}.
+
+%=====================================================================
+\section{From Reaction networks to Kantian wholes}
+\label{sec:cot}
+
+\subsection{Organizations}
+A reaction network is a pair $(\M,\R)$ of species and reactions. A reaction $r$ consumes the
+multiset $\mathrm{supp}(r)$ and produces the multiset $\mathrm{prod}(r)$; the stoichiometric
+matrix $\bS\in\mathbb R^{\M\times\R}$ collects the net production of each species by each reaction.
+The inflow of the network is represented by reactions with empty support, $\emptyset\to s$. For a
+set $X\subseteq\M$, $\R_X$ denotes the reactions whose support lies in $X$: the reactions that can
+occur when exactly the species of $X$ are present.
+\begin{definition}\label{def:flux}
+A \emph{process} is a nonzero vector $\bp\in\mathbb R_{\ge0}^{\R}$, where $p_r$ is the amount of reaction $r$; its
+\emph{support} is the set of reactions $\mathrm{supp}(\bp)=\{r\in\R:\ p_r>0\}$ and its \emph{outcome} is $\bS\bp$.
+Given a kinetics, the \emph{flux} at concentrations $\bx\in\mathbb R_{\ge0}^{\M}$ and time $t$ is the vector
+$\bv(\bx,t)\in\mathbb R_{\ge0}^{\R}$ of the reaction rates, and the concentrations follow $\dot\bx=\bS\bv(\bx,t)$.
+\end{definition}
+The flux in reaction networks represents how the kinetics specifies reaction rates instantaneously; it is nonzero whenever an inflow rate is positive, and its outcome is
+the rate of change of the concentrations. A process is a more general notion that states which reactions occur and in which proportions without specifying a priori time.  
+
+In particular, the integral of the flux over a time interval is a process whose outcome is the change of the concentrations over the interval (Definition~\ref{def:process}), and the processes that certify self-maintenance in Definition~\ref{def:org} (solving equation $\bS\bv\geq 0$ using linear programming). We therefore use \emph{flux} only for the instantaneous rates $\bv(\bx,t)$, and \emph{process} for any such vector $\bv$, the flux included.
+\begin{definition}[\cite{DSdF2007}]\label{def:org}
+A set $X\subseteq\M$ is \emph{closed} if $\mathrm{prod}(r)\subseteq X$ for every $r\in\R_X$. The
+\emph{closure} $\Cl(X)$ is the smallest closed set containing $X$. The set $X$ is
+\emph{self-maintaining} if there is a process $\bp$ with $\mathrm{supp}(\bp)=\R_X$ and $(\bS\bp)_i\ge0$ for every
+$i\in X$, a \emph{self-maintaining process} of $X$. A closed and
+self-maintaining set is an \emph{organization}.
+\end{definition}
+A set that is not closed is enlarged by the products of its own reactions, and a set that is not
+self-maintaining cannot operate its reactions without losing some of its species. Indeed, Dittrich and Speroni di Fenizio showed that
+the set of species with positive concentration at a fixed point of the mass-action dynamics is an
+organization~\cite{DSdF2007}, and Peter and Dittrich extended the relation to more general limit
+sets~\cite{PD2011}. Organizations ordered by inclusion form a lattice $\mathcal L$, in which the
+join $O\vee O'$ is the smallest organization containing $O\cup O'$. Closure says that an organization
+produces nothing outside itself and self-maintenance that it regenerates what it consumes; together they
+are our model of a Kantian whole. Since the sub-organizations of an organization are organizations, the lattice describes
+wholes made of wholes. The species are its basis and are not themselves organized; but in general the
+species could be organizations of an underlying chemistry that is not modelled. Therefore, the philosophical foundations of this approach are not reductionistic and compatible with a process ontology~\cite{VelozLeijnen}.
+
+\subsection{Environment, organized system and relevant inputs}
+Since inflow reactions have empty support, they belong to $\R_X$ for every $X$, and every closed
+set contains $\Ez=\Cl(\emptyset)$: the species that the inflow produces, together with whatever
+these species produce among themselves. $\Ez$ is present whatever the rest of the network does;
+no organization regulates it. We take it as the environment, and call
+\[
+\Sigma(O)=O\setminus\Ez
+\]
+the \emph{organized system} of an organization $O$. The cut between system and environment is
+therefore not chosen: it follows from the network and its inflow. The organized system is our model of identity: $\Ez$ is
+there whatever happens, so what an organization produces and maintains beyond its environment is $\Sigma(O)$. In particular
+$\Sigma(\Ez)=\emptyset$: a network reduced to its environment is in an organization, but has no identity.
+An organization does not use all of the environment. Its reactions consume some environmental
+species, and these may in turn be produced from other environmental species.
+\begin{definition}\label{def:relenv}
+The \emph{relevant environment} $E(O)\subseteq\Ez$ of an organization $O$ is the smallest set that
+contains every environmental species in the support of a reaction $r\in\R_O$ with
+$(\mathrm{supp}(r)\cup\mathrm{prod}(r))\cap\Sigma(O)\neq\emptyset$, and that contains the support
+of every reaction $r\in\R_{\Ez}$ producing a species of $E(O)$. The \emph{relevant inputs} $C(O)$
+are the inflow reactions that produce a species of $E(O)$.
+\end{definition}
+Note that if an inflow is not in $C(O)$, a change in its rate changes cannot change the dynamics of $\Sigma(O)$.
+
+\subsection{A running example: two modules}
+\label{sec:example}
+We will illustrate the notions introduced in this paper on a small reaction network model, called $\modAB$, of two modules, and will expand it whenever necessary. In $\modAB$ we consider two modules $A$ and $B$. Module $A$ consists of the reactions
+\begin{align*}
+&r_A^1:\ \emptyset\xrightarrow{\ k_a(t)\ }R_a, && r_A^2:\ R_a\xrightarrow{\ \mu\ }\emptyset, &&
+r_A^3:\ R_a+2A\xrightarrow{\ g\ }3A, && r_A^4:\ A\xrightarrow{\ \delta\ }\emptyset,\\
+&r_A^5:\ 2A+B\xrightarrow{\ s\ }2A+B+K_a, && r_A^6:\ K_a\xrightarrow{\ \kappa\ }\emptyset, &&
+r_A^7:\ B+K_a\xrightarrow{\ \gamma\ }A+K_a, &&
+\end{align*}
+where the symbol over each arrow is the mass-action rate constant of the reaction and the inflow rate $k_a(t)$
+depends on time (Section~\ref{sec:inflow}). Module $B$ consists of the reactions $r_B^1,\dots,r_B^7$ obtained by
+exchanging $a\leftrightarrow b$ and $A\leftrightarrow B$, with the same constants; thus
+$r_B^5:\ A+2B\to A+2B+K_b$ and $r_B^7:\ A+K_b\to B+K_b$. The reactions $r_A^5$--$r_A^7$ are \emph{cross reactions} because since $K_a$ is made only in the presence of $A$ and $B$.
+
+The environment is $\Ez=\{R_a,R_b\}$, and the relevant inputs of every organization containing an autocatalyst are
+$r_A^1$ and $r_B^1$. The lattice has three non-trivial organizations (Figure~\ref{fig:modular}a): the \emph{parts}
+$O_A=\Ez\cup\{A\}$ and $O_B=\Ez\cup\{B\}$, and the \emph{whole} $W=O_A\vee O_B=\Ez\cup\{A,B,K_a,K_b\}$. Note that
+the cross reactions belong to $\R_W$ and not to the part organizations. 
+
+In our dynamical model of the reaction network, the inflows of $R_a$ and $R_b$ oscillate in antiphase, so that each module is
+scarce when the other is abundant. Therefore, parts survival depends on
+$\mu$, $g$, $\delta$ and the inflow; for given $\mu$, $g$ and inflow there is a critical decay $\delta^*$ above which
+each part alone is lost. Figure~\ref{fig:modular}b) shows how the parts exist only through the whole when  $\delta>\delta^*$. 
+
+Two affordances of $W$, and their mirror images, will be studied (Section~\ref{sec:affordance}): the \emph{regeneration} of $A$ from its resource, a process supported on $\{r_A^3\}$, and the \emph{transfer} of $B$ into $A$, a process supported on $\{r_A^5,r_A^7\}$.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=0.72\linewidth]{fig_m1_modular}
+\caption{The reaction network $\modAB$. (a) Lattice of organizations; the cross reactions exist only in the whole $W$.
+(b) One simulation instance under periodic inflow (setting III of Section~\ref{sec:networks}, $\delta>\delta^*$):
+inflow rates above; concentrations below, for the whole (solid) and for each part prepared alone (dashed); dotted:
+threshold $\varepsilon$ of the $\varepsilon$-abstraction.}
+\label{fig:modular}\end{figure}
+
+%=====================================================================
+\section{From Dynamics to viability, semantic information and affordances}
+\label{sec:viability}
+\subsection{Inflow regime}
+\label{sec:inflow}
+Semantic information is defined over an ensemble: an organization must be exposed to inflows that vary from
+one simulation instance to another, so that its concentrations can carry information about the inflow they
+received. The inflow regime is the stochastic model of this variation. In it, the inflow of each resource
+follows a cycle of fixed period and amplitude, the predictable part of the environment, and two quantities
+are random: the moment of the cycle at which an instance starts, drawn once, and a slow, irregular change of
+the mean level of the inflow. All other reactions follow deterministic mass-action kinetics,
+$\dot\bx=\bS\bv(\bx,t)$ with the flux $\bv$ of Definition~\ref{def:flux}.
+\begin{definition}\label{def:inflow}
+Let $\R_{\mathrm{in}}$ be the inflow reactions. The \emph{inflow regime} is the stochastic process of their rates
+\begin{equation}\label{eq:inflow}
+k_c(t)=\ell_c(t)\,\bigl(1+a_c\cos(2\pi t/P-\varphi_c)\bigr),\qquad \ell_c(t)=\bar k_c\,e^{\sigma\xi_c(t)},\qquad c\in\R_{\mathrm{in}},
+\end{equation}
+where
+\begin{itemize}\setlength\itemsep{0pt}
+\item the period $P$, the amplitudes $a_c\in[0,1)$, the nominal levels $\bar k_c$, the noise level $\sigma\ge0$ and the
+correlation time $\theta$ are constants;
+\item the phases are $\varphi_c=\varphi+o_c$, with $\varphi$ uniformly distributed on $[0,2\pi)$ and fixed offsets $o_c$;
+\item the $\xi_c$ are independent stationary Ornstein--Uhlenbeck processes of unit variance and correlation time
+$\theta P$.
+\end{itemize}
+The \emph{inflow state} at time $t$ is $\by(t)=(\ell_c(t),\varphi_c)_{c\in\R_{\mathrm{in}}}$. The inflow is
+\emph{periodic} if $\sigma=0$.
+\end{definition}
+In $\modAB$, $r_B^1$ has offset $\pi$ relative to $r_A^1$, so that the two inflows alternate. The phase is random
+in each simulation instance and constant in time; the level is random and changes in time, and with $\sigma=0$ the
+phase is the only random quantity. Since $\xi_c$ is Markov, $\by(t_0)$ determines the distribution of the inflow
+after $t_0$.
+
+\subsection{Organizations along trajectories, ensemble and viability}
+\label{sec:ensemble}
+The following definition relates the dynamics of concentrations with its active set of species, over a time window.
+\begin{definition}\label{def:process}
+Let $\bx(t)$ be a solution of the kinetics, with flux $\bv(t)=\bv(\bx(t),t)$, let $\varepsilon>0$ and $T=[t,t+\Delta]$.
+\begin{itemize}\setlength\itemsep{0pt}
+\item The \emph{integrated process} over $T$ is $\bw(T)=\int_T\bv(s)\,ds$, the process whose outcome is $\bx(t+\Delta)-\bx(t)=\bS\bw(T)$.
+\item The \emph{$\varepsilon$-abstraction} of $T$ is $\alpha_\varepsilon(T)=\{i\in\M\setminus\Ez:\ \bar x_i(T)>\varepsilon\}$,
+with $\bar x_i(T)$ the time average of $x_i$ over $T$.
+\item An organization $O$ is \emph{occupied} over $T$ if $\Ez\cup\alpha_\varepsilon(T)=O$, and \emph{present} over $T$ if
+$O\subseteq\Cl(\Ez\cup\alpha_\varepsilon(T))$.
+\item $O$ is \emph{self-maintained} over $T$ if it is occupied over $T$ and the restriction of $\bw(T)$ to $\R_O$ is a
+self-maintaining process of $O$ (Definition~\ref{def:org}); it is self-maintained \emph{at timescale} $\Delta$ over an interval
+$I$ if it is self-maintained over every window of length $\Delta$ contained in $I$.
+\item The \emph{occupation ratio} of the solution over $I$ at timescale $\Delta$ is the fraction of the time in $I$ for which
+$\Ez\cup\alpha_\varepsilon([t,t+\Delta])$ is an organization; at timescale $0$ the abstraction is taken from $\bx(t)$.
+\end{itemize}
+\end{definition}
+The flux is in general not a self-maintaining process. When the resource $R_a$ is scarce, $A$ decays faster
+than it grows, $(\bS\bv(t))_A<0$, and the whole is regenerated only because other phases of the cycle produce more
+$A$ than they consume. Self-maintenance can nevertheless hold for the integrated process, and under periodic inflow
+it holds exactly over the period.
+\begin{proposition}\label{prop:periodic}
+Let the inflow be periodic with period $P$ and $a_c<1$ for every inflow reaction, and let $\bx(t)$ be a $P$-periodic solution
+of the mass-action kinetics. Then $O=\{i\in\M:\ x_i(t)>0\}$ does not depend on $t$, $O$ is an organization, and, for every
+$\varepsilon<\min_{i\in O\setminus\Ez}\bar x_i$, $O$ is self-maintained at timescale $P$ over the whole time axis, and the
+occupation ratio of the solution at timescale $P$ is $1$ over every interval.
+\end{proposition}
+\begin{proof}
+Under mass-action kinetics $\dot x_i\ge-c_i(t)\,x_i$ for a bounded $c_i$, so a species that is positive at some time stays positive
+afterwards; by periodicity it is positive at all times, and $O$ does not depend on $t$. Every inflow rate is at least
+$\bar k_c(1-a_c)>0$, and a reaction has positive rate exactly when all the species of its support are positive, that is, when it
+belongs to $\R_O$. Closure: if $r\in\R_O$ produced a species $i\notin O$, then $i\notin\mathrm{supp}(r)$, and at $x_i=0$ every reaction
+consuming $i$ has rate zero, so $\dot x_i\ge v_r>0$, contradicting $x_i\equiv0$. Self-maintenance: over any window $T$ of length $P$,
+$w_r(T)>0$ for $r\in\R_O$, $w_r(T)=0$ otherwise, and $\bS\bw(T)=\bx(t+P)-\bx(t)=0$. Hence $O$ is an organization, and for the stated
+$\varepsilon$ the $\varepsilon$-abstraction of every such window is $O\setminus\Ez$, so $O$ is self-maintained over it and
+occupied over it, which gives the occupation ratio.
+\end{proof}
+The proposition is the periodic case of the relation between limit sets and organizations established by Peter and
+Dittrich~\cite{PD2011}; we include the proof because it shows that self-maintenance can hold for the integrated process over a period while it
+fails for the flux at some instants. This gives the organized
+system $\Sigma(O)$ an identity at a timescale: what persists through the cycle is neither a state nor a flux, but a fixed
+set of species whose integrated process is self-maintaining over the timescale. Under periodic inflow the timescale is the period,
+so abstractions are taken over periods and horizons are counted in periods. Peter, Ibrahim and Dittrich have extended this idea to distributed organizations in space on reaction diffusion systems~\cite{PID2021}, opening a promising extension to viability spatial scales. 
+
+
+Note a shorter window than the period may suffice as well for verifying self-maintainance. Let $\bS^+$ be the
+positive part of $\bS$, so that $(\bS^+\bw(T))_i$ is the gross production of species $i$ over $T$.
+\begin{definition}\label{def:idscale}
+Let $O$ be occupied over an interval $I$ and let $\eta\in[0,1)$.
+\begin{itemize}\setlength\itemsep{0pt}
+\item The integrated process over $T\subseteq I$ is \emph{$\eta$-self-maintaining} for $\Sigma(O)$ if
+$(\bS\bw(T))_i\ge-\eta\,(\bS^+\bw(T))_i$ for every $i\in\Sigma(O)$.
+\item The \emph{identity timescale} $\Delta_\eta(O)$ of the solution over $I$ is the infimum of the $\Delta>0$ such that the integrated
+process is $\eta$-self-maintaining for $\Sigma(O)$ over every window of length $\Delta$ contained in $I$.
+\end{itemize}
+\end{definition}
+For $\eta=0$ no species of the organized system has a net loss over the window; for $\eta>0$ each may lose at most the fraction
+$\eta$ of what it produced. The tolerance is relative to production, so a short window does not pass merely because little happens
+in it.
+\begin{proposition}\label{prop:idscale}
+Under the hypotheses of Proposition~\ref{prop:periodic}, the integrated process is $0$-self-maintaining for $\Sigma(O)$ over every
+window of length $\Delta$ if and only if $\Delta$ is a common period of the $x_i$, $i\in\Sigma(O)$. Hence $\Delta_0(O)$ is the least
+common period of the concentrations of the organized system, and $\Delta_\eta(O)\le\Delta_{\eta'}(O)$ for $\eta\ge\eta'$.
+\end{proposition}
+\begin{proof}
+Over $T=[t,t+\Delta]$, $(\bS\bw(T))_i=x_i(t+\Delta)-x_i(t)=:g_i(t)$. If $\Delta$ is a common period, $g_i\equiv0$. Conversely, if $g_i(t)\ge0$
+for every $t$, then, since $x_i$ is $P$-periodic, $\int_0^Pg_i(t)\,dt=0$, and the continuous non-negative $g_i$ vanishes identically, so
+$\Delta$ is a period of $x_i$. Since $\bS^+\bw(T)\ge0$, a process that is $\eta'$-self-maintaining is $\eta$-self-maintaining for $\eta\ge\eta'$,
+which gives the monotonicity.
+\end{proof}
+An episode shorter than $\Delta_\eta(O)$ is an interval over which the organized system does not maintain itself: some of its species decline and are restored in other episodes. We will use such episodes to study the occupation ratio as well as measuring affordances of organizations.
+
+\begin{definition}\label{def:ensemble}
+Let $O$ be an organization, let an inflow regime be given, and let $t_0>0$.
+\begin{itemize}\setlength\itemsep{0pt}
+\item A \emph{simulation instance} is a solution of the kinetics under one sample path of the inflow regime.
+\item An instance is \emph{prepared} in $O$ if it starts with positive concentrations of the inflow species and of
+the species that generate $O$, and zero concentrations of all other species.
+\item An instance prepared in $O$ is \emph{established} if $O$ is present over the period ending at $t_0$. The
+established instances form the set $G_O$, and $\Pest(O)=\Pr[G_O]$ is the \emph{establishment probability} of $O$.
+\item The \emph{concentration state} of an established instance is $\bx=(x_i(t_0))_{i\in\Sigma(O)}$ and its \emph{inflow
+state} is $\by=(\ell_c(t_0),\varphi_c)_{c\in C(O)}$. Their joint distribution over $G_O$ is $p_O$, with marginals $p_O^X$
+and $p_O^Y$ and supports $\X_O$ and $\Y_O$.
+\end{itemize}
+\end{definition}
+The interval $[0,t_0]$ is the simulation \emph{transient}. During it the concentration state becomes dependent on the inflow;
+with deterministic kinetics every such dependence is produced by the inflow, and under periodic inflow the
+concentration state is a function of the phase. 
+
+\begin{definition}\label{def:viab}
+Let $O$ be an organization and $h>0$ a horizon.
+\begin{itemize}\setlength\itemsep{0pt}
+\item The \emph{viability function} of $O$ is the probability, over the inflow after $t_0$,
+\[v_{O,h}(\bx,\by)=\Pr\bigl[\,O\text{ present over the period ending at }t_0+h\ \big|\ \bx(t_0)=\bx,\ \by(t_0)=\by\,\bigr].\]
+\item The \emph{viability} of $O$ is $V_h(O)=\mathbb E_{p_O}[v_{O,h}]$.
+\item The \emph{occupation probability} of $O$ is $\Pi_h(O)=\Pest(O)\,V_h(O)$.
+\end{itemize}
+\end{definition}
+The viability is a survival probability conditional on establishment, and the occupation probability is the
+probability over the whole ensemble that $O$ is present at $t_0+h$; the latter compares organizations whose sets of
+established instances differ. The occupation ratio of Definition~\ref{def:process} concerns one trajectory and any
+organization; the occupation probability concerns the ensemble and one organization. With deterministic kinetics and periodic inflow, $v_{O,h}$ takes only the values $0$
+and $1$.
+
+%=====================================================================
+\section{The viability value of information}
+\label{sec:semantic}
+
+\subsection{Interventions and semantic information}
+\label{sec:interventions}
+The syntactic information of an organization about its relevant environment is the mutual
+information $I(\bx;\by)$ under $p_O$. Kolchinsky and Wolpert~\cite{KW2018} separate the
+part of it that is necessary for viability by intervening on the joint distribution.
+\begin{definition}\label{def:scr}
+Let $O$ be an organization, $h>0$, and $\chi$ a function on $\Y_O$, a \emph{coarse-graining} of the inflow state.
+\begin{itemize}\setlength\itemsep{0pt}
+\item The \emph{intervention} by $\chi$ replaces $p_O$ by $p_O^\chi(\bx,\by)=p_O^Y(\by)\,p_O\bigl(\bx\mid\chi(\by)\bigr)$, and
+gives the viability $V_h^\chi(O)=\mathbb E_{p_O^\chi}[v_{O,h}]$.
+\item The \emph{scrambling} is the intervention by a constant $\chi$: it replaces $p_O$ by $p_O^X\otimes p_O^Y$ and gives
+the viability $V_h^{\mathrm{scr}}(O)$.
+\item The \emph{viability value of information} is $\Delta V_h(O)=V_h(O)-V_h^{\mathrm{scr}}(O)$.
+\item A \emph{targeted scrambling} makes independent of all the rest only the concentrations of a subset of
+$\Sigma(O)$, or only the inflow state of a subset of $C(O)$; it gives the viability $V_h^{\mathrm{targ}}(O)$, and
+$V_h(O)-V_h^{\mathrm{targ}}(O)$ is the \emph{loss of viability} under it.
+\end{itemize}
+\end{definition}
+The intervention keeps the information that the concentration state has about $\chi(\by)$, since the joint
+distribution of $\bx$ and $\chi(\by)$ is unchanged and destroys the rest:  the scrambling
+exchanges inflows between instances drawn at random.
+\begin{definition}\label{def:S}
+The \emph{semantic information} of $O$ at horizon $h$, with respect to a family $\mathcal F$ of coarse-grainings
+and at resolution $\tau\ge0$, is
+\[
+S_{\mathcal F,h}(O)=\min\bigl\{\,I_{p_O}\bigl(\bx;\chi(\by)\bigr):\ \chi\in\mathcal F,\ V_h(O)-V_h^{\chi}(O)\le\tau\,\bigr\}.
+\]
+\end{definition}
+With $\tau=0$ this is the definition of Kolchinsky and Wolpert; with finite samples a resolution $\tau>0$ is needed.
+The identity always qualifies, so that $S_{\mathcal F,h}(O)\le I(\bx;\by)$. If $\mathcal F$ contains a constant,
+$S_{\mathcal F,h}(O)>0$ if and only if $\Delta V_h(O)>\tau$. Under periodic inflow we take for $\mathcal F$ the
+partitions of the phase into $m=2^k$ equal sectors. Then $I(\bx;\chi_m(\by))=\log_2m$ provided two conditions hold:
+the phase is uniform over the established instances, so that the $m$ sectors are equally likely, and the concentration
+state determines the phase, so that it determines the sector. The second condition is the converse of the dependence
+produced by the transient, and does not follow from it: if the concentrations of $\Sigma(O)$ had period $P/2$, phases half
+a period apart would give the same concentration state. Both conditions hold in all our settings
+(Section~\ref{sec:protocol}), and $S_{\mathcal F,h}(O)$ is then the number of bits of information about the phase that the concentration
+state must carry for the viability to remain unchanged.
+
+\paragraph{Information and its material realization.} Two things must be kept apart. \emph{Information} is a property of the
+ensemble: the statistical dependence between the concentration state and the inflow state, measured in bits by $I(\bx;\chi(\by))$. Its
+\emph{material realization} is a property of each instance: the concentrations, or the reactions, whose values differ between instances
+in a way that produces the dependence. We say that the concentration state \emph{carries} information about the phase when the
+dependence is positive, and that the information is \emph{materially realized} in the concentrations or reactions that produce it; the realization of an
+affordance (Section~\ref{sec:affordance}) is a different notion, and the qualifier \emph{material} is kept to avoid confusion. An organization
+\emph{needs} information about the phase when $\Delta V_h(O)>0$: destroying the dependence while keeping every concentration state and
+every inflow lowers the viability. It never needs the phase itself, which the inflow supplies to every instance, but the information
+about it: that the concentration state be matched to the phase of the inflow that follows.
+
+\subsection{The viability value of information is an interaction}
+\label{sec:identity}
+In this subsection and the next we fix $O$ and $h$, and abbreviate $v=v_{O,h}$, $p=p_O$, $p_X=p_O^X$, $p_Y=p_O^Y$,
+$V=V_h(O)$ and $V^{\mathrm{scr}}=V^{\mathrm{scr}}_h(O)$. The functional ANOVA (Hoeffding)
+decomposition~\cite{Hoeffding1948} of $v$ relative to $p_X\otimes p_Y$ is
+\begin{equation}\label{eq:anova}
+v(\bx,\by)=\bar v+v_X(\bx)+v_Y(\by)+v_{XY}(\bx,\by),
+\end{equation}
+with $\bar v=\mathbb E_{p_X\otimes p_Y}[v]$, $v_X(\bx)=\mathbb E_{p_Y}[v(\bx,\cdot)]-\bar v$ and
+$v_Y(\by)=\mathbb E_{p_X}[v(\cdot,\by)]-\bar v$. The \emph{main effect} $v_X$ is the part of viability that depends on
+the concentration state alone, $v_Y$ the part that depends on the inflow state alone, and the \emph{interaction}
+$v_{XY}$ the part that depends on the two jointly; $v_{XY}$ has zero mean over each argument.
+\begin{proposition}\label{prop:identity}
+$\Delta V=\mathbb E_{p}[v_{XY}]=\sum_{\bx,\by}\bigl(p(\bx,\by)-p_X(\bx)p_Y(\by)\bigr)\,v_{XY}(\bx,\by)$. In
+particular $\Delta V=0$ if $v_{XY}\equiv0$, whatever the dependence between concentration state and inflow state,
+and $\Delta V=0$ if they are independent, whatever $v$.
+\end{proposition}
+\begin{proof}
+$V=\mathbb E_p[v]$ and $V^{\mathrm{scr}}=\bar v$. The marginals of $p$ are $p_X$ and $p_Y$, so $\mathbb
+E_p[v_X]=\mathbb E_{p_X}[v_X]=0$ and $\mathbb E_p[v_Y]=0$; hence $V-V^{\mathrm{scr}}=\mathbb E_p[v_{XY}]$. Since $v_{XY}$
+has zero means over each marginal, $\mathbb E_{p_X\otimes p_Y}[v_{XY}]=0$, which gives the second form.
+\end{proof}
+The proposition gives the first, general answer to Q2. Information is the dependence $p-p_X\otimes p_Y$; the need
+for information is the interaction $v_{XY}$; the viability value of information is their product. An organization
+can therefore carry much information about its inflow and need none of this information, and an interaction in viability creates
+no value unless the transient has produced a dependence that matches it. The distinction is the one between
+genotype--environment correlation and genotype--environment interaction in quantitative
+genetics~\cite{Falconer1996}, applied to viability.
+
+\subsection{Viability sets and material viability}
+\label{sec:material}
+When $v$ takes the values $0$ and $1$, viability is described by a set.
+\begin{definition}\label{def:kernel}
+Let $v$ take the values $0$ and $1$. The \emph{viability set} of $O$ is $\K=\{(\bx,\by)\in\X_O\times\Y_O:\ v(\bx,\by)=1\}$,
+and the \emph{kernel} of an inflow state $\by$ is $\K(\by)=\{\bx:\ (\bx,\by)\in\K\}$.
+\end{definition}
+The kernel of $\by$ is the set of concentration states from which the organization structure keeps $O$ under the
+inflow that follows $\by$: the viability kernel of viability theory~\cite{Aubin1991}, restricted to the states that
+the ensemble reaches. Then $V=p(\K)$ and $V^{\mathrm{scr}}=(p_X\otimes p_Y)(\K)$.
+\begin{definition}\label{def:matsem}
+$O$ has \emph{material viability} at horizon $h$ if $v_{O,h}(\bx,\by)$ depends on one of its arguments only, that is,
+if there is a function $u$ with $v_{O,h}(\bx,\by)=u(\bx)$ on $\X_O\times\Y_O$, or one with $v_{O,h}(\bx,\by)=u(\by)$ on
+$\X_O\times\Y_O$. $O$ has \emph{semantic viability} at horizon $h$ if $\Delta V_h(O)>0$.
+\end{definition}
+Material viability is the case in which survival is fixed either by the matter the organization holds or by the
+matter it is supplied, never by their relation. For binary $v$ it takes three forms. If $v\equiv1$, every reached
+concentration state survives under every inflow state under which $O$ was established: the organization structure
+keeps $O$ under the whole inflow regime. If $v=u(\bx)$, the kernel is the same for every inflow state, and survival
+is decided by the concentration state alone; since that state was produced by the past inflow, the inflow acts only
+through the trace it left, and an exchange of future inflows cannot change who survives. If $v=u(\by)$, every kernel
+is either all of $\X_O$ or empty, and survival is decided by the future inflow alone.
+\begin{proposition}\label{prop:material}
+Let $v$ take the values $0$ and $1$, with $\X_O$ and $\Y_O$ finite. The following are equivalent:
+\begin{enumerate}\setlength\itemsep{0pt}
+\item $V=V^{\mathrm{scr}}$ for every joint distribution on $\X_O\times\Y_O$ with marginals $p_X$ and $p_Y$;
+\item $v_{XY}\equiv0$;
+\item $O$ has material viability.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(3)$\Rightarrow$(2): if $v=u(\bx)$ then $v_Y=0$ and $v=\bar v+v_X$, so $v_{XY}=0$; the other case is symmetric.
+(2)$\Rightarrow$(1) is Proposition~\ref{prop:identity}. (1)$\Rightarrow$(2): $q=p_X\otimes p_Y$ is positive on
+$\X_O\times\Y_O$. For $\bx\ne\bx'$ and $\by\ne\by'$, the distribution
+$q+\eta(\delta_{\bx\by}+\delta_{\bx'\by'}-\delta_{\bx\by'}-\delta_{\bx'\by})$ has the same marginals for small $\eta>0$, and its
+viability exceeds that of $q$ by $\eta\,\bigl(v_{XY}(\bx,\by)+v_{XY}(\bx',\by')-v_{XY}(\bx,\by')-v_{XY}(\bx',\by)\bigr)$, since the
+main effects cancel. By (1) every such contrast vanishes, so $v_{XY}(\bx,\by)=f(\bx)+f'(\by)$; the zero means of $v_{XY}$
+give $f$ and $f'$ constant and then $v_{XY}=0$. (2)$\Rightarrow$(3): if $v_{XY}=0$ then $v=\bar v+v_X(\bx)+v_Y(\by)$. If
+$v_X$ and $v_Y$ were both non-constant, with $v_X(\bx_1)<v_X(\bx_2)$ and $v_Y(\by_1)<v_Y(\by_2)$, then
+$v(\bx_1,\by_1)<v(\bx_2,\by_1)<v(\bx_2,\by_2)$ would be three distinct values. Hence $v_Y$ or $v_X$ is constant, and $v$
+depends on one argument only.
+\end{proof}
+For binary viability, then, Q2 has a structural answer: an organization can need information only if its kernels
+depend on the inflow state in a way that is neither constant nor all-or-nothing, and it does need it if, in addition,
+the transient places the instances in the kernels of their own inflow states more often than independent pairs fall
+in the viability set.
+
+\subsection{Scrambled pairs}
+\label{sec:pairs}
+The scrambling is carried out on pairs of established instances that exchange their inflows. The outcomes of a pair
+show which of the cases of Section~\ref{sec:material} it belongs to.
+\begin{definition}\label{def:pair}
+Let $(i,j)$ be a pair of established instances, with $v$ binary.
+\begin{itemize}\setlength\itemsep{0pt}
+\item $F_{kl}\in\{0,1\}$, for $k,l\in\{i,j\}$, is the outcome at $t_0+h$ of the concentration state of instance $k$
+continued under the inflow of instance $l$; $F_{ii}$ and $F_{jj}$ are the \emph{controls}, $F_{ij}$ and $F_{ji}$ the
+\emph{exchanges}.
+\item The \emph{score} of the pair is $d_{ij}=F_{ii}+F_{jj}-F_{ij}-F_{ji}$.
+\item The pair is a \emph{crossover} if $d_{ij}=2$, \emph{non-crossover} if $d_{ij}=1$, \emph{neutral} if $d_{ij}=0$ and
+\emph{negative} if $d_{ij}<0$.
+\end{itemize}
+\end{definition}
+\begin{corollary}\label{cor:pairs}
+(i) With $n$ established instances matched in pairs, $n\,(\hat V-\hat V^{\mathrm{scr}})=\sum_{\text{pairs}}d_{ij}$ for
+the sample estimates. (ii) A pair is neutral if and only if its four outcomes are all $1$ or all $0$, depend on the
+concentration state only ($F_{ii}=F_{ij}\ne F_{jj}=F_{ji}$), or depend on the inflow state only
+($F_{ii}=F_{ji}\ne F_{jj}=F_{ij}$).
+\end{corollary}
+\begin{proof}
+(i) $n\hat V=\sum_k F_{kk}$ and $n\hat V^{\mathrm{scr}}$ is the sum of the exchanged outcomes, pair by pair. (ii)
+$d_{ij}=0$ means that the controls and the exchanges have the same sum; enumerating the binary tables with this property
+gives the listed cases, which are the forms of material viability restricted to the pair.
+\end{proof}
+A crossover pair is one in which each concentration state survives under its own inflow and is lost under the
+other. In a non-crossover pair exactly one of the four combinations differs from the other three: one inflow state
+is harder for one concentration state, but no inflow state is better for one concentration state and worse for the
+other. A negative pair is one in which the exchanges do better than the controls; it lowers $\Delta V$. Neutral pairs
+contribute nothing, and they include the pairs in which one side decides survival.
+\begin{proposition}\label{prop:crossover}
+If $(i,j)$ is a crossover pair, then $\bx_i\in\K(\by_i)\setminus\K(\by_j)$ and $\bx_j\in\K(\by_j)\setminus\K(\by_i)$, so the
+kernels $\K(\by_i)$ and $\K(\by_j)$ are not ordered by inclusion. Consequently, if the kernels of all inflow states are
+totally ordered by inclusion, there is no crossover pair, and every pair with positive score is non-crossover.
+\end{proposition}
+\begin{proof}
+$F_{ii}=1$ and $F_{ji}=0$ give $\bx_i\in\K(\by_i)$ and $\bx_j\notin\K(\by_i)$; $F_{jj}=1$ and $F_{ij}=0$ give $\bx_j\in\K(\by_j)$
+and $\bx_i\notin\K(\by_j)$.
+\end{proof}
+The proposition distinguishes two ways of needing information. When the kernels are ordered by inclusion, the
+inflow states can be ranked from harsh to mild for every concentration state at once, and information is valuable
+only because some instances meet the harsh states. A crossover pair shows that no such ranking exists: each of two
+inflow states keeps concentration states that the other does not, so the organization structure and the inflow
+select the viable states jointly, and each concentration state is fitted to the inflow that produced it. Ecologists
+call this pattern, measured between populations, local adaptation~\cite{KaweckiEbert2004}. Here the fit is produced
+without variation and selection, by the transient dynamics alone, which writes a trace of the inflow into the concentrations of
+the organization; it is adaptation in the sense of fit, as in Ashby's adaptive systems~\cite{Ashby1952}, and in the
+sense in which organisms come to know their world through their own dynamics~\cite{Roli2022}. Under noise $v$ takes
+intermediate values and kernels are not defined; the score of a pair is still defined on its observed outcomes.
+
+%=====================================================================
+\subsection{Affordances}
+\label{sec:affordance}
+
+We have observed that viability sets a timescale, but the mechanisms that sustain it might correspond to processes within shorter intervals.
+\begin{definition}\label{def:procO}
+Let $O$ be an organization.
+An \emph{episode} is a finite union $T$ of disjoint time intervals; $\bw(T)$ is the sum of the integrated processes over its
+intervals, and, for $P\subseteq\R$, the restriction $\bw_P(T)$ of $\bw(T)$ to $P$ is the process that $P$ \emph{realizes} in $T$.
+\end{definition}
+A realized process restricted to a specific set of reactions records how often each reaction in that set fire in the time interval $T$. Such restricted process might  representing a particular mechanism that is not visible in the instantaneous concentration or the flux, but only in the integrated process over the time interval. Therefore, we can reveal its role by an intervention that blocks its happening.
+
+\begin{definition}\label{def:affordance}
+Let $O$ be an organization.
+\begin{itemize}\setlength\itemsep{0pt}
+\item An \emph{affordance} of $O$ is a process $\bp$ with $\mathrm{supp}(\bp)\subseteq\R_O$ whose outcome produces a species of the
+organized system: $(\bS\bp)_i>0$ for some $i\in\Sigma(O)$.
+\item The \emph{realization} of $\bp$ over an episode $T$ is $\bw_P(T)$, the process that $P=\mathrm{supp}(\bp)$ realizes in $T$.
+\end{itemize}
+\end{definition}
+An affordance is a mode of operation in the sense of Veloz, Bruin and de Coning~\cite{VelozBruinDeConing2026}: a process of given
+proportions against which the integrated process of a system can be compared, for instance by projection, to decide which modes
+dominate at a given timescale. A mode of operation may describe any tendency of a system, including its destruction or its interaction
+with another system; an affordance is a mode of operation of an organization whose outcome regenerates part of its organized system,
+and it is therefore related to viability by its outcome. Since $\mathrm{supp}(\bp)\subseteq\R_O$ and $O$ is closed, an affordance can
+run whenever $O$ is present and produces nothing outside $O$; since $\R_O\subseteq\R_{O'}$ and $\Sigma(O)\subseteq\Sigma(O')$ whenever
+$O\subseteq O'$, every affordance of an organization is an affordance of every larger organization. In $\modAB$ the
+\emph{regeneration} of $A$ is the affordance $\be_{r_A^3}$, with outcome $\be_A-\be_{R_a}$, and the \emph{transfer} of $B$ into $A$ is
+the affordance $\be_{r_A^5}+n\,\be_{r_A^7}$, $n>0$, with outcome $\be_{K_a}+n(\be_A-\be_B)$; their mirror images are affordances of $W$
+as well, and the regenerations are also affordances of the parts. Under mass-action kinetics every reaction of $\R_O$ has a positive
+rate while $O$ is present, so every affordance is realized in every episode; what varies is the amount realized, and whether the
+organization can do without it.
+\begin{definition}\label{def:critical}
+Let $\bp$ be an affordance of $O$ and $T\subseteq[t_0,t_0+h]$ an episode.
+\begin{itemize}\setlength\itemsep{0pt}
+\item The \emph{blocked} instance of an established instance has the same initial condition and inflow, and the rates of the reactions
+of $\mathrm{supp}(\bp)$ set to zero during $T$.
+\item $\bp$ is \emph{viability-critical in $T$} for an established instance if $O$ is present at $t_0+h$ in the instance and not in its
+blocked instance.
+\item The \emph{criticality} $\crit_O(\bp,T)$ is the probability that $\bp$ is viability-critical in $T$ for an established instance,
+and $\bp$ is \emph{viability-critical for $O$ in $T$} if $\crit_O(\bp,T)\ge1/2$.
+\end{itemize}
+\end{definition}
+A viability-critical affordance is essential to obtain self-maintainance in an episode. An
+affordance that is not viability-critical may still contribute to viability, but its role may be taken over by another affordance when it is blocked. Blocking acts on the support, so all affordances with the same support, such as the transfers $\be_{r_A^5}+n\,\be_{r_A^7}$ for different $n$, have the same criticality, while their realizations
+differ in amount. 
+
+\begin{table}[!t]\centering\small
+\caption{The notions of the construction in section~\ref{sec:viability}, with the place where each is defined. Standard notions are used where they
+exist.}
+\label{tab:terms}
+\begin{tabular}{@{}>{\raggedright}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}l@{}}
+\toprule
+notion & meaning & defined in\\
+\midrule
+Inflow regime; inflow state $\by$ & stochastic model of the inflow rates; levels and phases & Def.~\ref{def:inflow}\\
+Integrated process $\bw(T)$; presence of $O$ & integrated flux over a window; $O$ generated by the species above $\varepsilon$ & Def.~\ref{def:process}\\
+Simulation instance; established; concentration state $\bx$ & one solution; $O$ present at $t_0$; concentrations of $\Sigma(O)$ at $t_0$ & Def.~\ref{def:ensemble}\\
+$v_{O,h}$; $V_h(O)$; $\Pi_h(O)$ & survival probability given $(\bx,\by)$; its mean; $\Pest(O)\,V_h(O)$ & Def.~\ref{def:viab}\\
+Scrambling; $\Delta V_h(O)$; $S_{\mathcal F,h}(O)$ & exchange of inflows; viability value of information; semantic information & Defs.~\ref{def:scr},~\ref{def:S}\\
+Kernel $\K(\by)$; material, semantic viability & viable concentration states under $\by$; $v_{O,h}$ depends on one state only; $\Delta V_h(O)>0$ & Defs.~\ref{def:kernel},~\ref{def:matsem}\\
+Crossover pair & each concentration state survives only under its own inflow & Def.~\ref{def:pair}\\
+Episode; affordance; criticality $\crit_O(\bp,T)$ & finite union of time intervals; process of $\R_O$ whose outcome produces a species of $\Sigma(O)$; probability that blocking the affordance in $T$ loses $O$ & Defs.~\ref{def:procO}--\ref{def:critical}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=====================================================================
+\section{Analysis of modular reaction networks}
+\label{sec:modular}
+This section answers Q1--Q5 in three families of reaction networks built from the modules of Section~\ref{sec:example}. 
+
+\subsection{The reaction networks}
+\label{sec:networks}
+We name each network $\mathrm{mod}_X^Y$, where $X$ lists its modules and $Y$ the features added to them: \emph{path} or
+\emph{complete} for the coupling graph, omitted when $X$ admits a single graph; \emph{cue} for the cue reactions; and \emph{rm} for the
+removal reactions of the cues. Rate constants are not part of the name: networks with the same name have the same reactions and the
+same lattice, and differ only in their \emph{setting}, the values of the rate constants (Appendix~\ref{app:rates}).
+
+\paragraph{$\modAB$.} This is the network of Section~\ref{sec:example}: two modules whose resources alternate, in dynamical conditions where each part cannot be sustained ($\delta>\delta^*$), so the parts are viable through the whole $W$. It is the smallest network in which a whole sustains
+parts that cannot sustain themselves. The question it poses is whether the whole needs information about the timing of the alternation, and where that information is
+materially realized. The settings vary the
+cross reactions: a \emph{slow coupling}, in which the coupling species decay ten times more slowly than the resources are washed out
+($\kappa=0.1$); six settings I--VI with $\kappa=0.5$--$4$; and a family in which module $B$ grows $r$ times faster than $A$, with its
+decay rescaled (Appendix~\ref{app:rates}).
+
+\paragraph{$\mods{ABC}{path}$ and $\mods{ABC}{complete}$.} A third module $C$, with resource $R_c$ and reactions $r_C^1$--$r_C^4$, is added, and the three inflows peak at
+phases $0$, $2\pi/3$ and $4\pi/3$. Two modules $X$ and $Y$ are \emph{coupled} if the network contains the cross reactions
+$2X+Y\to2X+Y+K_{xy}$, $K_{xy}\to\emptyset$ and $Y+K_{xy}\to X+K_{xy}$, which transfer $Y$ into $X$, and their mirror images with $K_{yx}$.
+In $\mods{ABC}{path}$ $A$ is coupled with $B$ and $B$ with $C$; in $\mods{ABC}{complete}$ every module is coupled with the other
+two. The lattice contains the parts, the \emph{pair wholes} $W_{XY}=O_X\vee O_Y$ of coupled modules, the whole
+$W_{ABC}=O_A\vee O_B\vee O_C$ and, in $\mods{ABC}{path}$, $O_A\vee O_C=\Ez\cup\{A,C\}$, in which $A$ and $C$ coexist without interacting.
+The pair whole $W_{AB}$ is the whole of $\modAB$ under a three-phase inflow; it has the same reactions in both networks. In
+$\mods{ABC}{complete}$ a module has two donors whose
+resources peak at different phases, so at every phase one of them is abundant: a redundancy of supply, the common means by which a
+system makes a supply independent of its timing. The two networks test what happens to the need for information of a whole when it
+becomes a sub-organization of a larger whole (Q4).
+
+\paragraph{$\mods{AB}{cue}$ and $\mods{AB}{cue,rm}$.} Two inflow species, $Q_a$ and $Q_b$, act only as catalysts of the cross reactions:
+\begin{align*}
+&r_{Q_a}^1:\ \emptyset\xrightarrow{\ k_{Q_a}(t)\ }Q_a, && r_{Q_a}^2:\ Q_a\xrightarrow{\ \mu\ }\emptyset,\\
+&r_{Q_a}^3:\ Q_a+A+B\xrightarrow{\ q\ }Q_a+A+B+K_a, && r_{Q_a}^4:\ Q_a+K_b\xrightarrow{\ q_2\ }Q_a,
+\end{align*}
+and $r_{Q_b}^1$--$r_{Q_b}^4$ are obtained by exchanging $a\leftrightarrow b$ and $A\leftrightarrow B$. The network $\mods{AB}{cue}$
+contains the reactions $r_{Q_x}^1$--$r_{Q_x}^3$, and $\mods{AB}{cue,rm}$ also the removal reactions $r_{Q_x}^4$, by which a cue clears the
+coupling species of the transfer it does not catalyse. The inflow $r_{Q_a}^1$ follows
+Eq.~(\ref{eq:inflow}) and peaks $\lambda$ periods before the onset of the scarcity of $R_a$, and $r_{Q_b}^1$ is in antiphase with it,
+so that the mean effects of the two cues cancel. We call $Q_a$ and $Q_b$ cues and not signals, since in biology a signal is produced
+by a sender for its effect on a receiver~\cite{MaynardSmith2003}, and no part of the network produces them. Since $Q_a,Q_b\in\Ez$, the
+lattice of both networks is that of $\modAB$, and only the relevant inputs $C(W)$ grow, to $\{r_A^1,r_B^1,r_{Q_a}^1,r_{Q_b}^1\}$. Instead of \emph{materially} realizing the
+information about the timing of the alternation as a trace in its concentrations, the whole could respond, through its reactions, to a
+feature of the environment that precedes the scarcity, as organisms anticipate a seasonal change from a cue that comes before it. The
+two networks test whether the needed information can be materially realized in the inflow itself, in the relation between cues and resources, and
+act on viability through reactions of the organization (Q5).
+
+\subsection{Protocol}
+\label{sec:protocol}
+\paragraph{Constants and ensembles.} All networks have $\mu=g=1$ and inflow with $\bar k_c=1$, $a_c=0.95$ and $P=10$ for every
+inflow reaction; for these values the critical decay of a part alone is $\delta^*=0.432$, computed with an implicit solver. The kinetics
+is integrated by a fourth-order Runge--Kutta scheme with step $0.02$; steps $0.02$ and $0.004$ gave identical outcomes in $450$
+instances. The inflow is periodic ($\sigma=0$) or noisy, with $\sigma=0.05$ and $\theta=100$ periods. Instances
+are prepared with the generating species at concentration $2$ and the inflow species at $1$, with $t_0=20P$, $h=5P$ and
+$\varepsilon=10^{-2}$, and every organization is prepared under the same inflows.
+
+\paragraph{Estimators of information.} Under periodic inflow the scrambling is a phase shift of the inflow, uniformly distributed and
+independent of the instance. We integrate $48$ established instances under $64$ shifts $\Delta$ of their inflow at $t_0$; the
+\emph{phase-shift survival curve} $V_h(\Delta)$, the share that survives the shift $\Delta$, gives $V_h^{\mathrm{scr}}(O)$ as its mean over
+$\Delta$. The coarse-graining into $m$ sectors exchanges inflows between phases in the same sector, which differ by a shift with
+triangular density on $(-2\pi/m,2\pi/m)$; the curve thus gives $V_h^{\chi_m}(O)$ for $m=2^k$, $k=0,\dots,6$, and $S_{\mathcal F,h}(O)$ at
+$\tau=0.02$. The two conditions under which $I(\bx;\chi_m(\by))=\log_2m$ were checked on a grid of $256$ phases: every prepared
+instance is established, so the phase is uniform over $G_O$, and concentration states at phases at least $1/64$ of the cycle apart are
+separated by at least $0.9$ times the distance between neighbouring grid points, so the concentration state determines the phase at the
+finest resolution used. Pairs and targeted scrambling are estimated from a random matching of $300$ instances ($150$ pairs). The matching estimates the same $\Delta V_h$ as the curve up to a
+sampling error of about $0.05$; the values reported are those of the curve.
+
+\paragraph{Affordances.} The affordances measured are the regenerations and the transfers of Section~\ref{sec:affordance} in every
+module and every coupling, and in the networks with cues also the catalyses by the cues, supported on $\{r_{Q_a}^3,r_{Q_a}^4\}$ and $\{r_{Q_b}^3,r_{Q_b}^4\}$
+in $\mods{AB}{cue,rm}$ and on $\{r_{Q_a}^3\}$ and $\{r_{Q_b}^3\}$ in $\mods{AB}{cue}$. The
+episodes are eight phase windows of the cycle measured from the peak of the inflow $r_A^1$ (window $0$ starts at the peak, window $4$
+at the trough), and each affordance is blocked in each window at every recurrence in $[t_0,t_0+h]$, in $48$ established instances.
+
+\paragraph{Occupation and identity timescale.} Every $0.1$ time units the $\varepsilon$-abstraction of $\bx(t)$, and at the end of
+every period the abstraction of the mean over the period, is tested for closure and for self-maintenance, in $200$ instances prepared
+in each organization, under periodic inflow and under noisy inflow with $\sigma=0.05$ and $\theta=100$ periods, at
+$\varepsilon=10^{-2}$ and $10^{-3}$. The identity timescale is estimated in the same instances, restricted to those that occupy the
+organization throughout $[t_0,t_0+h]$: the gross production is integrated from the rates by the trapezoidal rule, window lengths run
+from $0.1$ to $2P$ in steps of $0.1$, $\eta\in\{0.01,0.05,0.1,0.2\}$, and episodes are windows of length $P/8$.
+
+\paragraph{Software.} The networks are written in the text format of the pyCOT library, \url{https://github.com/tveloz/pyCOT}, and all files of this
+study are in its folder \url{https://github.com/tveloz/pyCOT/tree/master/projects/RN_Semantic_Information}. Their
+lattices were obtained by testing every set of species for closure and for self-maintenance, the latter as the feasibility of the
+linear conditions of Definition~\ref{def:org}, which is exhaustive at these sizes. The simulations, interventions and estimators, and the
+scripts that produce every table and figure, are part of the same repository.
+
+\subsection{Time spent in organizations}
+\label{sec:occupation}
+Figure~\ref{fig:occupation} gives the occupation ratio at timescale $0$ in every setting, as the least value over the organizations in
+which instances were prepared, over the observation window and over the whole instance, under periodic and noisy inflow. It tests
+whether the identity that Proposition~\ref{prop:periodic} establishes for periodic solutions extends to finite and noisy trajectories
+(Q1). The test is not trivial, because most sets of species are not organizations: of the sixteen sets formed by the autocatalysts and
+coupling species of $\modAB$, only four are organizations together with $\Ez$; $\{A,B\}$ is not closed, since $r_A^5$ produces $K_a$,
+and $\{A,K_a\}$ is not self-maintaining, since no reaction of the set produces $K_a$.
+
+Under periodic inflow the occupation ratio over the window is $1$ in every setting, and over the whole instance it is at least $0.95$;
+the lowest values belong to pair wholes of $\mods{ABC}{path}$ and $\mods{ABC}{complete}$ that are not viable, whose loss, a passage of about one period, falls in the
+transient. Under noisy inflow it is at least $0.988$ over the window and $0.954$ over the whole instance; at timescale $P$ and at
+$\varepsilon=10^{-3}$ the values change by at most $0.01$. The remaining time is spent only in sets that are not closed, such as
+$\{A,B\}$, which appear when a whole forms from a part or is lost. The answer to Q1 is therefore affirmative along finite and noisy
+trajectories, where neither Proposition~\ref{prop:periodic} nor the theorems on limit sets~\cite{PD2011} apply: the dynamics stays in
+organizations and moves between them by short passages, so that viability, the presence of an organization, is well defined.
+
+\begin{figure}[!t]\centering\includegraphics[width=0.62\linewidth]{fig_m0_occupation}
+\caption{Occupation ratio at timescale $0$, $\varepsilon=10^{-2}$ (Definition~\ref{def:process}): least value over the
+organizations in which instances were prepared ($200$ instances each), over the window $[t_0,t_0+h]$ and over the whole instance
+$[0,t_0+h]$. Noisy inflow: $\sigma=0.05$, $\theta=100$ periods, with the cue inflows periodic.}
+\label{fig:occupation}\end{figure}
+
+\subsection{Timescale of identity}
+\label{sec:idscale}
+Table~\ref{tab:idscale} gives the identity timescale of the viable organizations and the share of their episodes over which they
+maintain themselves, and tests Proposition~\ref{prop:idscale}. Under periodic inflow every window of one period is
+$\eta$-self-maintaining with $\eta<0.001$, except in $W$ at $r=2$ ($0.012$): the organized systems maintain themselves over the period.
+With $\eta=0.1$ the identity timescale is $0.83$--$0.98P$ in every whole with semantic viability, and at most $26\%$ of their episodes
+are self-maintaining; within an episode some species declines and is restored in other episodes, which is the condition for an
+affordance to be viability-critical in one episode and not in another. The wholes with material viability show that the condition is
+not sufficient. With slow coupling $\Delta_{0.1}(W)=0.61P$ and $71\%$ of the episodes are self-maintaining, since the coupling species
+buffer the alternation; $W_{ABC}$ of $\mods{ABC}{complete}$ at $\kappa=0.5$ has $\Delta_{0.1}=0.88P$ and no self-maintaining episode, but
+the block of any of its transfers is compensated by the transfer from the other donor (Section~\ref{sec:affresults}). Under noisy inflow exact self-maintenance is lost, a
+median tolerance of $0.004$--$0.027$ suffices at the period, and $\Delta_{0.1}$ changes by at most $0.12P$. The organized system is thus
+an identity at a timescale close to the period of the inflow, and not over shorter episodes.
+
+\begin{table}[!t]
+\begin{adjustwidth}{-\extralength}{0cm}\centering\small
+\caption{Identity timescale of the viable organizations (Definition~\ref{def:idscale}), in periods. Periodic inflow: tolerance
+$\eta_P$ at which every window of one period is self-maintaining; $\Delta_\eta$ for $\eta=0.1,0.2$; share of the episodes of length
+$P/8$ that are $0.1$-self-maintaining. Noisy inflow ($\sigma=0.05$, $\theta=100$ periods): median $\Delta_{0.1}$ over the instances that
+occupy the organization throughout $[t_0,t_0+h]$. $\Delta V_h$ from Table~\ref{tab:modular}. $W_{AB}$ has the same reactions,
+and under periodic inflow the same dynamics, in $\mods{ABC}{path}$ and $\mods{ABC}{complete}$.}
+\label{tab:idscale}
+\setlength\tabcolsep{4pt}\begin{tabular}{lllrrrrrr}
+\toprule
+ & & & & \multicolumn{4}{c}{periodic inflow} & noisy\\
+\cmidrule(lr){5-8}
+network & organization & setting & $\Delta V_h$ & $\eta_P$ & $\Delta_{0.1}$ & $\Delta_{0.2}$ & episodes & $\Delta_{0.1}$\\
+\midrule
+$\modAB$ & $W$ & slow coupling & 0.00 & $<$0.001 & 0.61 & 0.01 & 0.71 & 0.73\\
+ & $W$ & III & 0.49 & $<$0.001 & 0.95 & 0.91 & 0.00 & 0.94\\
+ & $W$ & VI & 0.56 & $<$0.001 & 0.85 & 0.68 & 0.11 & 0.84\\
+ & $W$ & $r=0.25$ & 0.09 & $<$0.001 & 0.69 & 0.33 & 0.38 & 0.57\\
+ & $W$ & $r=2$ & 0.65 & 0.012 & 0.98 & 0.95 & 0.00 & 0.95\\
+$\mods{ABC}{path}$ & $W_{AB}$ & $\kappa=0.5$ & 0.32 & $<$0.001 & 0.95 & 0.90 & 0.04 & 0.95\\
+ & $W_{ABC}$ & $\kappa=0.5$ & 0.20 & $<$0.001 & 0.94 & 0.88 & 0.00 & 0.94\\
+ & $W_{ABC}$ & $\kappa=1$ & 0.28 & $<$0.001 & 0.91 & 0.82 & 0.00 & 0.90\\
+$\mods{ABC}{complete}$ & $W_{ABC}$ & $\kappa=0.5$ & 0.00 & $<$0.001 & 0.88 & 0.77 & 0.00 & 0.89\\
+ & $W_{ABC}$ & $\kappa=2$ & 0.41 & $<$0.001 & 0.83 & 0.59 & 0.00 & 0.82\\
+$\mods{AB}{cue,rm}$ & $W$ & VI, $\delta=0.56$ & 0.54 & $<$0.001 & 0.94 & 0.89 & 0.00 & 0.96\\
+ & $W$ & slow coupling, $\delta=0.56$ & 0.38 & $<$0.001 & 0.95 & 0.90 & 0.00 & 0.96\\
+$\mods{AB}{cue}$ & $W$ & VI, $\delta=0.6$ & 0.27 & $<$0.001 & 0.89 & 0.79 & 0.26 & 0.91\\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+\begin{table}[!t]
+\begin{adjustwidth}{-\extralength}{0cm}\centering\small
+\caption{Viability value of information, semantic information and affordances under periodic inflow: $\Delta V_h$ and $S$
+(bits) from the phase-shift survival curve; crossover / non-crossover pairs among $150$ scrambled pairs; losses of viability $V_h-V_h^{\mathrm{targ}}$ under targeted
+scrambling of the concentrations (autocatalysts; coupling species) and of the inflows (cue; resources); affordances: pairs of an
+affordance and a phase window in which the affordance is viability-critical / all pairs. $W_{AB}$: as in Table~\ref{tab:idscale}.}
+\label{tab:modular}
+\setlength\tabcolsep{4pt}\begin{tabular}{lllrrrrrr}
+\toprule
+network & organization & setting & $\Delta V_h$ & $S$ & pairs & concentrations & inflows & affordances\\
+\midrule
+$\modAB$ & $W$ & slow coupling & 0.00 & 0 & 0/0 & 0.00; 0.00 & & 0/32\\
+ & $W$ & I & 0.25 & 2 & 22/18 & 0.00; 0.00 & & 17/32\\
+ & $W$ & II & 0.18 & 2 & 19/3 & 0.00; 0.00 & & 26/32\\
+ & $W$ & III & 0.49 & 4 & 52/25 & 0.53; 0.00 & & 16/32\\
+ & $W$ & IV & 0.44 & 3 & 44/27 & 0.45; 0.00 & & 24/32\\
+ & $W$ & V & 0.34 & 3 & 42/12 & 0.05; 0.05 & & 22/32\\
+ & $W$ & VI & 0.56 & 3 & 69/8 & 0.17; 0.33 & & 26/32\\
+\addlinespace[2pt]
+ & $W$ & $r=0.25$ & 0.09 & 2 & 0/25 & 0.00; 0.00 & & 21/32\\
+ & $W$ & $r=0.5$ & 0.54 & 4 & 60/22 & 0.53; 0.00 & & 19/32\\
+ & $W$ & $r=2$ & 0.65 & 5 & 63/56 & 0.68; 0.00 & & 21/32\\
+ & $W$ & $r=4$ & 0.48 & 4 & 36/54 & 0.57; 0.00 & & 20/32\\
+\addlinespace[2pt]
+$\mods{ABC}{path}$ & $W_{AB}$ & $\kappa=0.5$ & 0.32 & 3 & & & & 16/32\\
+ & $W_{ABC}$ & $\kappa=0.5$ & 0.20 & 2 & 0/59 & 0.11; 0.00 & & 10/56\\
+ & $W_{ABC}$ & $\kappa=1$ & 0.28 & 3 & 0/76 & 0.15; 0.00 & & 32/56\\
+$\mods{ABC}{complete}$ & $W_{ABC}$ & $\kappa=0.5$ & 0.00 & 0 & 0/0 & 0.00; 0.00 & & 0/72\\
+ & $W_{ABC}$ & $\kappa=1$ & 0.19 & 2 & 2/41 & 0.00; 0.00 & & 17/72\\
+ & $W_{ABC}$ & $\kappa=2$ & 0.41 & 2 & 42/38 & 0.00; 0.00 & & 32/72\\
+\addlinespace[2pt]
+$\mods{AB}{cue,rm}$ & $W$ & VI, $\delta=0.56$ & 0.54 & 3 & 53/40 & 0.22; 0.19 & 0.53; 0.55 & 12/48\\
+ & $W$ & slow coupling, $\delta=0.56$ & 0.38 & 2 & 40/27 & 0.07; 0.14 & 0.54; 0.53 & 4/48\\
+$\mods{AB}{cue}$ & $W$ & VI, $\delta=0.6$ & 0.27 & 2 & 32/27 & 0.09; 0.07 & 0.73; 0.70 & 10/48\\
+\bottomrule
+\end{tabular}
+\end{adjustwidth}
+\end{table}
+
+\subsection{Semantic and material viability}
+\label{sec:semmat}
+\paragraph{$\modAB$: information materially realized as a trace.} In every setting every instance prepared in $W$ is established and keeps $W$ under
+its own inflow, $\Pest(W)=V_h(W)=1$, so the whole can fail only under an inflow other than the one that formed it.
+Figure~\ref{fig:matching} gives the phase-shift survival curve, and Table~\ref{tab:modular} the viability value of information, the
+semantic information, the crossover pairs and the targeted scrambling; they test Propositions~\ref{prop:identity}--\ref{prop:crossover}
+(Q2). With slow coupling the curve is flat at $1$, $\Delta V_h(W)=0$ and the whole survives in the four combinations of every scrambled pair: the first form of material
+viability. The concentration state nevertheless determines the phase, so it carries $\log_2m$ bits of information about the phase at every
+resolution $m$ used; by Proposition~\ref{prop:identity} the whole needs none of this information, since destroying the dependence
+leaves every instance viable. In settings I--VI the whole survives under its own phase and fails under most others,
+$\Delta V_h(W)=0.18$--$0.56$, with $2$--$4$ bits, and $19$--$69$ of $150$ pairs are crossovers, so by Proposition~\ref{prop:crossover} the
+kernels are not ordered by inclusion: each concentration state is fitted to the phase in which it was formed. The cause is the timescale of
+the coupling species. With slow coupling they integrate the cross reactions over many periods, and the capacity for transfer is available
+whenever a module becomes scarce; when $1/\kappa$ is of the order of the endurance of a module, $K_a$ is made when both autocatalysts are
+abundant and is gone a period later, so the transfer into $A$ is available only at the phase that the past cycle prepared. With faster
+module $B$ the whole keeps semantic viability, with $\Delta V_h(W)=0.48$--$0.65$ and $4$--$5$ bits for $r=0.5$--$4$; at $r=0.25$ the slow
+module buffers most of the alternation, $\Delta V_h(W)=0.09$ and no pair is a crossover. The targeted scrambling locates the material realization of the needed information. In III and IV, making the concentrations of the
+autocatalysts independent of the rest lowers the viability of the whole by $0.53$ and $0.45$, and doing so for the coupling species does not
+lower it; in VI the targeted scrambling of the coupling species lowers it by $0.33$; in I and II neither targeted scrambling lowers it,
+although the scrambling of the whole inflow state does, so the needed information is materially realized only in the joint
+concentration state. The answer to Q2 in this network is that the whole needs information about the phase when its cross reactions follow,
+rather than average, the alternation of its parts.
+
+\paragraph{$\mods{ABC}{path}$ and $\mods{ABC}{complete}$: semantic turned into material viability.} In a scan of $48$ settings with $\delta=1.05\,\delta^*$ the parts are lost
+in every setting, $W_{AB}$ survives in $9$, $W_{ABC}$ of $\mods{ABC}{path}$ in $15$ and of $\mods{ABC}{complete}$ in $33$. At the setting in which
+the pair wholes have semantic viability ($\kappa=0.5$), $\Delta V_h(W_{AB})=0.32$ ($3$ bits) and $\Delta V_h(W_{ABC})=0.20$ ($2$ bits) in
+$\mods{ABC}{path}$, while in $\mods{ABC}{complete}$ $\Delta V_h(W_{ABC})=0$ and the whole survives in the four combinations of every scrambled pair: $W_{ABC}$ has material
+viability. The answer to Q4 is that embedding a whole in a larger one can turn semantic into material viability. The effect depends on the
+rates as well as on the coupling graph: at $\kappa=1$ and $2$ the whole of $\mods{ABC}{complete}$ has semantic viability again, with the needed
+information materially realized only in the joint concentration state of the whole, since no targeted scrambling of a block of
+concentrations lowers its viability. The change from semantic to material viability is therefore produced by the coupling graph
+together with the rates: at $\kappa=0.5$ the second donor of every module removes the need for information about the phase that the pair
+wholes have, and at larger $\kappa$ it does not.
+
+\paragraph{$\mods{AB}{cue}$ and $\mods{AB}{cue,rm}$: information materially realized in the inflow.} Without cue the whole of $\modAB$ is lost at $\delta\ge0.56$ in every setting.
+With $q=0.3$ it is established at $\delta=0.56$ and $0.6$, with the parts lost, for $\lambda$ in a single window of $0.25$--$0.45$ of the
+period (Figure~\ref{fig:signal}a); the removal reactions of $\mods{AB}{cue,rm}$ widen the window. Three controls separate the contributions of the cue to the occupation probability of the whole
+(Figure~\ref{fig:signal}b): without cue $\Pi_h(W)=0$; with the cue at a random phase $\Pi_h(W)=0.21$--$0.47$, the part that does not
+depend on the timing of the cue; and timing the cue raises $\Pi_h(W)$ by a further $0.53$--$0.72$. The targeted scrambling of the cue
+inflows lowers the viability of the whole by $0.53$--$0.73$, as much as or more than the scrambling of the whole inflow state, which
+exchanges cues and resources together and preserves their relation, while the targeted scrambling of a block of concentrations lowers
+it by $0.07$--$0.22$. The answer to Q5 is that the needed information can be materially realized in the concentration
+state of the organized system, as a trace of the past inflow, or in a relation within the inflow, the timing of the cues relative to the
+resources, which acts on viability through the cue reactions; in the second case the concentration state carries little of the needed
+information. Level noise on the cue inflows lowers $\Pi_h(W)$ to $0.17$--$0.48$ when it is independent on $Q_a$ and $Q_b$ ($\sigma_Q=0.2$), and
+leaves it at $0.90$--$0.95$ when it is common to both ($\sigma_Q=0.5$). The cue reactions add to the production of $K_a$ and $K_b$ in
+proportion to $Q_a$ and $Q_b$, so the relative production of the two coupling species is set by the ratio $Q_a/Q_b$; common noise
+multiplies both cues by the same factor and preserves the ratio, and independent noise changes it. Under periodic inflow the ratio has a
+fixed phase relation to the resources: it exceeds $1$ during the half cycle centred $\lambda$ periods before the onset of the scarcity of
+$R_a$. The information about the phase that the whole needs is therefore materially realized in the phase relation between the ratio of
+the cues and the resources, and the cue reactions turn it, in every cycle, into the timing of the transfers.
+
+\begin{figure}[!t]\centering\includegraphics[width=0.48\linewidth]{fig_m2_matching}
+\caption{Material and semantic viability of the whole $W$ of $\modAB$: phase-shift survival curve, share of the
+established wholes present at $t_0+h$ when their inflow is shifted by a phase at $t_0$ (periodic inflow).}
+\label{fig:matching}\end{figure}
+
+\begin{figure}[!t]
+\begin{adjustwidth}{-\extralength}{0cm}\centering\includegraphics[width=0.9\linewidth]{fig_m4_signal}
+\caption{$\mods{AB}{cue}$ and $\mods{AB}{cue,rm}$. (a) Establishment of the whole under periodic inflow against the lead $\lambda$ of the cue ($q=0.3$; $q_2=0.3$ in
+$\mods{AB}{cue,rm}$). (b) Occupation probability of the whole of $\mods{AB}{cue,rm}$ at $\delta=0.56$ with slow coupling: no cue, cue at random phase,
+timed cue, and timed cue with independent or common level noise on the two cue inflows.}
+\label{fig:signal}
+\end{adjustwidth}
+\end{figure}
+
+\subsection{Viability-critical affordances}
+\label{sec:affresults}
+Figure~\ref{fig:affordances}a gives, for every organization of Table~\ref{tab:modular} and every affordance, the number of the eight
+phase windows in which the affordance is viability-critical, together with $\Delta V_h$ and $S$, and Figure~\ref{fig:affordances}b the
+windows themselves for three wholes. They test Definition~\ref{def:critical} (Q3). Every affordance is realized in every window, so realization does not distinguish the wholes;
+criticality does.
+
+\paragraph{$\modAB$.} With slow coupling no affordance is viability-critical: blocking any of them during one eighth of every period
+loses no instance. In setting III the critical pairs divide the cycle: the regeneration of $A$ is critical except around the trough of
+its resource, the transfer of $B$ into $A$ at that trough, and the mirror affordances half a period later. The amount realized does not
+measure criticality: the regeneration of $A$ is critical in a window that carries $2\%$ of its outcome over the cycle, and the transfer
+runs throughout the cycle but is critical in two windows only. Across the $20$ organizations of Table~\ref{tab:modular}, the two with $\Delta V_h=0$ have no viability-critical affordance, and no
+block loses any of their instances, while each of the $18$ with $\Delta V_h>0$ has at least four critical pairs and a block that loses
+every instance, so the threshold $1/2$ of Definition~\ref{def:critical} plays no role.
+
+\paragraph{$\mods{ABC}{path}$ and $\mods{ABC}{complete}$.} In $\mods{ABC}{path}$ the end modules have a single donor, $B$, and the transfers from $B$ are critical in the
+windows in which the resource of $B$ peaks: the critical episode of a transfer is set by its donor. In $\mods{ABC}{complete}$ no affordance
+is critical, since every module has two donors, one of which is abundant at every phase.
+
+\paragraph{$\mods{AB}{cue}$ and $\mods{AB}{cue,rm}$.} The catalysis by a cue is an affordance of $W$, since its outcome produces a coupling species. In $\mods{AB}{cue,rm}$ with setting VI it
+is critical in the window just after the trough of $R_a$, and the transfer of $B$ into $A$ in the two windows that follow
+(Figure~\ref{fig:affordances}b): the cue determines which of the two transfers, each of which drains the module that the other feeds,
+runs ahead of the scarcity. With slow coupling only the regenerations are critical, although the cue as a whole is necessary, because
+its effect is spread over several windows.
+
+\paragraph{What the affordances show.} The three networks give one answer to Q3. In all of them the need for information about the
+phase coincides with the presence of viability-critical affordances: an organization needs that information when some of its
+affordances cannot be prevented in some episode without losing it. Where each affordance can be prevented in any episode without losing the organization, because a slow
+coupling buffers the alternation or because a second donor supplies the same outcome at every phase, the organization has material
+viability, whatever information about the phase its concentration state carries. What the needed information is about is therefore
+the episodes in which the viability-critical affordances can be realized, and it is materially realized in one of two ways: as a trace of the past
+inflow in the concentrations of the whole, which sets the phases at which its transfers are available, or in the timing of the cues,
+which acts through reactions that regulate the realization of the transfers. In both cases the information has value for viability
+only through the affordances whose realization it times.
+
+The presence of semantic information is thus fixed by the presence of viability-critical affordances, but its amount is not. Among
+the $18$ organizations with $\Delta V_h>0$, neither $\Delta V_h$ nor $S$ is ordered by the number of critical pairs (Spearman
+$\rho=0.08$ and $0.15$) or by the number of changes of the set of critical affordances between consecutive windows ($\rho=0.33$ and
+$0.40$, $p\ge0.10$); setting II, for instance, has $26$ critical pairs and $S=2$ bits, and setting III $16$ pairs and $S=4$ bits. The two
+measures answer different questions. The criticality of affordances, read at the resolution of an eighth of the period, says in which
+episodes the timing matters; $S$ says how precisely the concentration state must match the phase, which is set by how far the inflow can
+be shifted before instances are lost, the width of the top of the phase-shift survival curve (Figure~\ref{fig:matching}). With $S$ up to
+$5$ bits, that precision is finer than the windows in which criticality was measured.
+
+\begin{figure}[!t]
+\begin{adjustwidth}{-\extralength}{0cm}\centering\includegraphics[width=\linewidth]{fig_m6_affordances}
+\caption{Viability-critical affordances under periodic inflow. An affordance is blocked in one of eight phase windows,
+measured from the peak of the inflow of $R_a$, at every recurrence in the horizon, and is viability-critical in that window if the block
+loses at least half of $48$ established instances. (a) For each organization of Table~\ref{tab:modular} (columns; $W_{ABC}$ in the
+networks $\mathrm{mod}_{ABC}$ unless marked) and each affordance (rows; grey: not an affordance of the organization), the number of
+windows in which the affordance is viability-critical; above, $\Delta V_h$ with $S$ in bits. (b) The windows in which affordances are
+viability-critical for three wholes.}
+\label{fig:affordances}
+\end{adjustwidth}
+\end{figure}
+
+
+%=====================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+We set out to show that semantic information can be defined and measured within the dynamics of a reaction network, without
+the choices that its definition usually leaves to the observer. Three results support this. First, once a model of a Kantian
+whole is fixed, the network supplies the cut, the viability function and the timescale: the organized system is the unit of
+identity, its viability is the persistence of its organization, and the timescale is the one over which the organization
+maintains itself, which the trajectories respect by spending almost all their time in organizations. Second, the viability
+value of information is an interaction between the state of the whole and the state of its environment; carrying information
+and needing it are therefore distinct properties, and only the second is semantic. Third, the needed information is about the
+conditions under which the whole can realize the processes on which its viability depends: it has value only through
+viability-critical affordances, and it is materially realized either in the whole, as a trace of its past environment, or in
+the environment itself, through reactions of the whole that respond to it. These two distinctions, between information and its
+material realization and between an affordance and its criticality, make semantic information a measurable property of the
+dynamics of a whole, and they set the terms for its study in larger networks. It is of special interest exploring how affordances of an organization can be identified from the reaction network's structure. In what follows we present our specific conclusions and propose some lines for extension of this work.
+
+In the networks studied the trajectories rarely cross the cut drawn by an organization (Sections~\ref{sec:occupation}
+and~\ref{sec:idscale}), so a Kantian whole is identified not with a state or an attractor but with an organized system $\Sigma(O)$,
+which the dynamics occupies and maintains through the variation of its inflow, at the timescale over which the maintenance is assessed:
+the temporal form of a distributed organization~\cite{PID2021}. Whether this holds in larger networks, with many organizations close to
+one another, is open. Mutual information is not by itself evidence of semantic information: an organization with material viability
+needs none of the information about its inflow that its concentration state carries, and the scrambling is the experiment that separates
+the two. Where the information is needed, the crossover pairs show a fit of each concentration state to the inflow that formed it,
+produced by the transient dynamics and not by selection, which gives a minimal sense to the claim that an organization's own dynamics
+brings forth the distinctions that matter to it~\cite{Roli2022,DiPaolo2005}.
+
+The needed information concerns the timing of viability-critical affordances. For the reaction networks with cue, the cue species concentrations can be interpreted as a minimal form of memory; that regulate the amounts in which affordances are realized in terms of what can happen to the inflows. This dynamics is a precursor of adaptivity~\cite{DiPaolo2005} and of norm-following~\cite{Barandiaran2014}, a precursor
+because the cue is supplied by the environment and not produced by the whole. Where no block of concentrations materially realizes it
+alone, the needed information is materially realized by the whole, in agreement with the view that the functions
+of an organization are defined relative to the whole that maintains them~\cite{Mossio2009,MontevilMossio2015}.
+
+The construction uses of COT only a family of species sets ordered by inclusion and a set $\Ez$ maintained independently of them; RAF
+sets~\cite{HordijkSteel2004} provide the same, with the food set as $\Ez$, and comparing the two on the same networks would test how much
+the results depend on this choice. Periodic inflow makes the needed information about timing; random switching
+environments~\cite{KussellLeibler2005} would test the fit where the cycle is not predictable, and a free-running ensemble, instead of
+prepared organizations, would weight organizations by how often the dynamics reaches them. The results did not change with
+$\varepsilon$ or the integration step, $t_0$ and $h$ were not varied, and the settings were selected from scans, so the results show
+which structures produce semantic information, not how common they are. The affordances were chosen from the mechanism and the episodes
+as eighths of the period; finer episodes may change the counts of viability-critical affordances, but not the separation between
+material and semantic viability, which rests on the absence of any viability-critical affordance. Finally, the kinetics was
+deterministic. Making the reaction events random, for instance in the chemical Langevin approximation~\cite{Gillespie2000}, with
+extrinsic and intrinsic noise separated~\cite{Swain2002}, would test how each material realization of the needed information withstands
+the variability of the system and of its environment; in runs not reported here both kinds of noise lowered the occupation probability
+of the wholes whose needed information is materially realized as a trace, and not that of the wholes of the cue networks.
+
+As future work, a systematic study would
+enumerate the affordances of an organization, for instance from its elementary flux modes or from its modes of
+operation~\cite{VelozBruinDeConing2026}, compare criticality with the projection of the integrated process on each affordance, and study
+the relations between affordances: antagonism, as between the two transfers of $\modAB$ that the cue resolves, and synergy, affordances
+critical only jointly, which blocking pairs of affordances would detect. Proposition~\ref{prop:identity} also locates the semantic
+information reported in other models in an interaction between the state of the system and its environment in viability. A sensor that
+gates a movement worth something only where the resource is~\cite{Sowinski2023}, a target molecule that triggers the synthesis of a
+drug~\cite{Ruzzante2023} and metabolism-based chemotaxis~\cite{Egbert2010} respond to the environment through a channel, as the cue
+reactions do, while in Exo-Daisy World~\cite{Sowinski2025} a composition formed under one luminosity is mismatched to another, as the
+trace is; rate constants drawn anew in each instance can mimic such effects, but the measure then concerns the ensemble and not a Kantian
+whole. Finally, the criticality of affordances is a measurable competency in Levin's sense~\cite{Levin2022}, and the viability function a
+viability indicator in the sense of Egbert and P\'erez-Mercader~\cite{EgbertPM2018}; self-producing programs~\cite{AgueraYArcas2024} and
+teleodynamic systems~\cite{Deacon2011} are settings in which the definitions could be applied to wholes that arise rather than being
+given; growing networks would turn the change of viability under embedding into a dynamics on the lattice~\cite{Veloz2023}; and the
+relation of the interaction to synergy in partial information decomposition~\cite{Williams2010} is open.
+
+The construction in this paper brings a novel relation between the information a whole needs and the matter that realizes it. Exploring this relation for networks of increasing complexity would describe, starting from the organization of matter alone, how a system comes to be informed by the conditions of its own persistence using increasingly more elaborated forms of information processing, and we hope it this approach enables a path to develop a minimal model of perception and cognition as a matter-information interplay.
+
+
+\funding{%MDPI: Please add: ``This research received no external funding'' or ``This research was funded by NAME OF FUNDER grant number XXX.'' and and ``The APC was funded by XXX''. Check carefully that the details given are accurate and use the standard spelling of funding agency names at \url{https://search.crossref.org/funding}, any errors may affect your future funding
+T.V is supported by Project 11241020 Fondecyt Iniciacion (2024--2027) {\it Modeling multidimensional disturbances and stability in ecology with reaction networks.} and John Templeton Foundation project ID 63840 entitled {\it AMIGO}.} 
+%AUTHOR: Added
+
+\dataavailability{%MDPI: We encourage all authors of articles published in MDPI journals to share their research data. In~this section, please provide details regarding where data supporting reported results can be found, including links to publicly archived datasets analyzed or generated during the study. Where no new data were created, or~where data are unavailable due to privacy or ethical restrictions, a~statement is still required. Suggested Data Availability Statements are available in section ``MDPI Research Data Policies'' at \url{https://www.mdpi.com/ethics}.
+All data can be accessed from \url{https://github.com/tveloz/pyCOT/tree/master/projects/RN_Semantic_Information}}
+%AUTHOR: Added
+
+\acknowledgments{\hl{} %MDPI: Attention Assigned Editor: please confirm whether the funding information in the Acknowledgments section should be moved to the Funding section.
+We thank David Wolpert, Wim Hordijk and Marco Moreno for insightful discussions.}
+%AUTHOR: Adapted
+
+\conflictsofinterest{The authors declare no conflicts of interest.}
+%=====================================================================
+
+
+
+\appendixtitles{yes}
+\appendixstart
+\appendix
+\section{Rate constants and settings}
+\label{app:rates}
+All networks have $\mu=g=1$ and $\bar k_c=1$ for every resource and cue. The settings of $\modAB$ are, as $(\delta,s,\kappa,\gamma)$: slow
+coupling $(0.46,0.1,0.1,1)$, I $(0.46,0.1,1,1)$, II $(0.50,0.1,0.5,1)$, III $(0.44,0.03,1,1)$, IV $(0.44,0.3,4,2)$, V $(0.48,0.1,1,2)$, VI
+$(0.52,0.1,0.5,2)$; a second slow setting, $(0.46,0.1,0.2,1)$, gives the same results. For module $B$ with growth constant $r\,g$, the constants
+$(\delta_A,\kappa,s,\gamma)$ are $(0.44,4,0.3,2)$ for $r=0.25$, $(0.44,2,0.1,1)$ for $r=0.5$, $(0.44,2,0.3,0.5)$ for $r=2$ and $(0.44,2,0.1,2)$ for $r=4$,
+and $\delta_B=\delta_B^*(r)\,\delta_A/\delta^*$ with critical decays $\delta_B^*=0.243$, $0.329$, $0.432$, $0.547$, $0.669$ for $r=0.25$, $0.5$, $1$, $2$, $4$.
+$\mods{ABC}{path}$ and $\mods{ABC}{complete}$ have $\delta=1.05\,\delta^*$ ($\delta^*=0.432$ under the three-phase inflow) and the same $(\kappa,s,\gamma)$ on every
+coupling: $(0.5,0.03,1)$, $(1,0.1,2)$ (path), $(1,0.03,2)$ and $(2,0.1,2)$ (complete). $\mods{AB}{cue,rm}$ uses the slow coupling
+$(\kappa,s,\gamma)=(0.2,0.1,1)$ or VI at $\delta=0.56$, with $(\lambda,q,q_2)=(-0.25,0.3,0.3)$, and $\mods{AB}{cue}$ uses VI at $\delta=0.6$, with
+$(\lambda,q)=(0.5,0.3)$; in Figure~\ref{fig:signal}a both networks are run at both decays.
+
+
+\begin{adjustwidth}{-\extralength}{0cm}
+\reftitle{References}
+\begin{thebibliography}{999}
+\bibitem{KW2018} A.~Kolchinsky, D.~H.~Wolpert. Semantic information, autonomous agency and
+non-equilibrium statistical physics. \emph{Interface Focus} \textbf{8}, 20180041 (2018).
+\bibitem{Sowinski2023} D.~R.~Sowinski, J.~Carroll-Nellenback, R.~N.~Markwick, J.~Pi\~nero,
+M.~Gleiser, A.~Kolchinsky, G.~Ghoshal, A.~Frank. Semantic information in a model of resource
+gathering agents. \emph{PRX Life} \textbf{1} (2), 023003 (2023).
+\bibitem{Sowinski2025} D.~R.~Sowinski, G.~Ghoshal, A.~Frank. Exo-Daisy World: revisiting Gaia
+theory through an informational architecture perspective. \emph{Planet. Sci. J.} \textbf{6}(7), 176
+(2025).
+\bibitem{Ruzzante2023} B.~Ruzzante, L.~Del~Moro, M.~Magarini, P.~Stano. Synthetic cells extract
+semantic information from their environment. \emph{IEEE Trans. Mol. Biol. Multi-Scale Commun.}
+\textbf{9}, 23--27 (2023).
+\bibitem{Lekic2026} M.~Leki\'c, M.~Zoofaghari, I.~Balasingham, M.~Veleti\'c. On drug delivery system
+parameter optimization via semantic information theory. \emph{IEEE Trans. Mol. Biol. Multi-Scale
+Commun.} \textbf{12}, 11--21 (2025).
+\bibitem{Berera2024} M.~Berera. Efficiency in organism--environment information exchanges: a
+semantic hierarchy of logical types based on the trial-and-error strategy behind the emergence of
+knowledge. \emph{Biosemiotics} \textbf{17}, 131--160 (2024).
+\bibitem{Bartlett2024} S.~J.~Bartlett. Causal leverage density: a general approach to semantic
+information. arXiv:2407.07335 (2024).
+\bibitem{Beer2004} R.~D.~Beer. Autopoiesis and cognition in the game of life. \emph{Artif. Life}
+\textbf{10}, 309--326 (2004).
+\bibitem{Beer2015} R.~D.~Beer. Characterizing autopoiesis in the game of life. \emph{Artif. Life}
+\textbf{21}, 1--19 (2015).
+\bibitem{Agmon2016} E.~Agmon, A.~J.~Gates, V.~Churavy, R.~D.~Beer. Exploring the space of viable
+configurations in a model of metabolism--boundary co-construction. \emph{Artif. Life} \textbf{22},
+153--171 (2016).
+\bibitem{Egbert2011} M.~D.~Egbert, X.~E.~Barandiaran. Quantifying normative behaviour and
+precariousness in adaptive agency. In \emph{Advances in Artificial Life, ECAL 2011}, pp. 210-217, MIT Press
+(2011).
+\bibitem{Barandiaran2014} X.~E.~Barandiaran, M.~D.~Egbert. Norm-establishing and norm-following in
+autonomous agency. \emph{Artif. Life} \textbf{20}, 5--28 (2014).
+\bibitem{EgbertPM2018} M.~D.~Egbert, J.~P\'erez-Mercader. Methods for measuring viability and evaluating
+viability indicators. \emph{Artif. Life} \textbf{24}, 106--118 (2018).
+\bibitem{Bertschinger2006} N.~Bertschinger, E.~Olbrich, N.~Ay, J.~Jost. Information and closure in
+systems theory. In \emph{Explorations in the Complexity of Possible Life}, Proceedings of the 7th German Workshop of Artificial Life, 9--19 (2006).
+\bibitem{Krakauer2020} D.~Krakauer, N.~Bertschinger, E.~Olbrich, J.~C.~Flack, N.~Ay. The
+information theory of individuality. \emph{Theory Biosci.} \textbf{139}, 209--223 (2020).
+\bibitem{Friston2013} K.~Friston. Life as we know it. \emph{J. R. Soc. Interface} \textbf{10},
+20130475 (2013).
+\bibitem{Kirchhoff2018} M.~Kirchhoff, T.~Parr, E.~Palacios, K.~Friston, J.~Kiverstein. The Markov
+blankets of life: autonomy, active inference and the free energy principle. \emph{J. R. Soc.
+Interface} \textbf{15}, 20170792 (2018).
+\bibitem{KaufmannRoli2025}Kauffman, S., \& Roli, A. (2025). Is the emergence of life and of agency expected?. \emph{Philosophical Transactions of the Royal Society B: Biological Sciences}, 380(1936).
+\bibitem{Biehl2021} M.~Biehl, F.~A.~Pollock, R.~Kanai. A technical critique of some parts of the
+free energy principle. \emph{Entropy} \textbf{23}, 293 (2021).
+\bibitem{Aguilera2022} M.~Aguilera, B.~Millidge, A.~Tschantz, C.~L.~Buckley. How particular is the
+physics of the free energy principle? \emph{Phys. Life Rev.} \textbf{40}, 24--50 (2022).
+\bibitem{DonaldsonMatasci2010} M.~C.~Donaldson-Matasci, C.~T.~Bergstrom, M.~Lachmann. The fitness
+value of information. \emph{Oikos} \textbf{119}, 219--230 (2010).
+\bibitem{Rivoire2011} O.~Rivoire, S.~Leibler. The value of information for populations in varying
+environments. \emph{J. Stat. Phys.} \textbf{142}, 1124--1166 (2011).
+\bibitem{Kant1790} I.~Kant. \emph{Critique of the Power of Judgment} (1790). Transl. P.~Guyer,
+E.~Matthews. Cambridge University Press, Cambridge (2000).
+\bibitem{Kauffman2000} S.~A.~Kauffman. \emph{Investigations}. Oxford University Press, New York (2000).
+\bibitem{HordijkSteel2004} W.~Hordijk, M.~Steel. Detecting autocatalytic, self-sustaining sets in chemical
+reaction systems. \emph{J. Theor. Biol.} \textbf{227}, 451--461 (2004).
+\bibitem{MontevilMossio2015} M.~Mont\'evil, M.~Mossio. Biological organisation as closure of constraints.
+\emph{J. Theor. Biol.} \textbf{372}, 179--191 (2015).
+\bibitem{MorenoMossio2015} A.~Moreno, M.~Mossio. \emph{Biological Autonomy: A Philosophical and Theoretical
+Enquiry}. Springer, Dordrecht (2015).
+\bibitem{Deacon2011} T.~W.~Deacon. \emph{Incomplete Nature: How Mind Emerged from Matter}. W.~W.~Norton, New York
+(2011).
+\bibitem{Egbert2010} M.~D.~Egbert, X.~E.~Barandiaran, E.~A.~Di~Paolo. A minimal model of metabolism-based
+chemotaxis. \emph{PLoS Comput. Biol.} \textbf{6}, e1001004 (2010).
+\bibitem{AgueraYArcas2024} B.~Ag\"uera y Arcas, J.~Alakuijala, J.~Evans, B.~Laurie, A.~Mordvintsev, E.~Niklasson,
+E.~Randazzo, L.~Versari. Computational life: how well-formed, self-replicating programs emerge from simple
+interaction. arXiv:2406.19108 (2024).
+\bibitem{Levin2022} M.~Levin. Technological approach to mind everywhere: an experimentally-grounded framework for
+understanding diverse bodies and minds. \emph{Front. Syst. Neurosci.} \textbf{16}, 768201 (2022).
+\bibitem{DSdF2007} P.~Dittrich, P.~Speroni di Fenizio. Chemical organisation theory.
+\emph{Bull. Math. Biol.} \textbf{69}, 1199--1231 (2007).
+\bibitem{Pattee2001}Pattee, H. H. (2001). The physics of symbols: bridging the epistemic cut. \emph{Biosystems}, 60(1-3), 5-21.
+\bibitem{PD2011} S.~Peter, P.~Dittrich. On the relation between organizations and limit sets
+in chemical reaction systems. \emph{Adv. Complex Syst.} \textbf{14}, 77--96 (2011).
+\bibitem{PID2021} S.~Peter, B.~Ibrahim, P.~Dittrich. Linking network structure and dynamics to describe the set of
+persistent species in reaction diffusion systems. \emph{SIAM J. Appl. Dyn. Syst.} \textbf{20}, 2037--2076 (2021).
+\bibitem{Veloz2017a} T.~Veloz, P.~Razeto-Barry. Reaction networks as a language for systemic
+modeling: fundamentals and examples. \emph{Systems} \textbf{5}, 11 (2017).
+\bibitem{VelozLeijnen} T.~Veloz, S.~Leijnen. Immergence and the nature of novelty. Submitted to \emph{Found. Sci.}; preprint at \url{https://philpapers.org/rec/VELIAT} (2026).
+\bibitem{VelozBruinDeConing2026} T.~Veloz, D.~Bruin, C.~de~Coning. Modeling and simulating complex conflict management using reaction networks. \emph{Entropy} (2026), accepted.
+\bibitem{Murata1989} T.~Murata. Petri nets: properties, analysis and applications. \emph{Proc. IEEE} \textbf{77}, 541--580 (1989).
+\bibitem{Reddy1993} V.~N.~Reddy, M.~L.~Mavrovouniotis, M.~N.~Liebman. Petri net representations in metabolic pathways. In
+\emph{Proc. Int. Conf. Intell. Syst. Mol. Biol.} \textbf{1}, 328--336 (1993).
+\bibitem{Veloz2023} T.~Veloz, S.~Hegele, P.~Maldonado. A Markovian framework to study the evolution
+of complexity and resilience in chemical organizations. In \emph{Artificial Life Conference
+Proceedings} \textbf{35}, 60 (MIT Press, 2023).
+\bibitem{Gibson1979} J.~J.~Gibson. \emph{The Ecological Approach to Visual Perception}. Houghton Mifflin, Boston (1979).
+\bibitem{Chemero2003} A.~Chemero. An outline of a theory of affordances. \emph{Ecol. Psychol.} \textbf{15}, 181--195 (2003).
+\bibitem{Walsh2015} D.~M.~Walsh. \emph{Organisms, Agency, and Evolution}. Cambridge University Press, Cambridge
+(2015).
+\bibitem{Roli2022} A.~Roli, J.~Jaeger, S.~A.~Kauffman. How organisms come to know the world: fundamental limits on
+artificial general intelligence. \emph{Front. Ecol. Evol.} \textbf{9}, 806283 (2022).
+\bibitem{KauffmanRoli2021} S.~A.~Kauffman, A.~Roli. The world is not a theorem. \emph{Entropy} \textbf{23}, 1467
+(2021).
+\bibitem{Mossio2009} M.~Mossio, C.~Saborido, A.~Moreno. An organizational account of biological functions.
+\emph{Br. J. Philos. Sci.} \textbf{60}, 813--841 (2009).
+\bibitem{Angeli2007} D.~Angeli, P.~De~Leenheer, E.~D.~Sontag. A Petri net approach to the study of
+persistence in chemical reaction networks. \emph{Math. Biosci.} \textbf{210}, 598--618 (2007).
+\bibitem{Hoeffding1948} W.~Hoeffding. A class of statistics with asymptotically normal distribution.
+\emph{Ann. Math. Stat.} \textbf{19}, 293--325 (1948).
+\bibitem{Falconer1996} D.~S.~Falconer, T.~F.~C.~Mackay. \emph{Introduction to Quantitative Genetics}, 4th ed.
+Longman, Harlow (1996).
+\bibitem{Aubin1991} J.-P.~Aubin. \emph{Viability Theory}. Birkh\"auser, Boston (1991).
+\bibitem{KaweckiEbert2004} T.~J.~Kawecki, D.~Ebert. Conceptual issues in local adaptation. \emph{Ecol. Lett.}
+\textbf{7}, 1225--1241 (2004).
+\bibitem{Ashby1952} W.~R.~Ashby. \emph{Design for a Brain}. Chapman \& Hall, London (1952).
+\bibitem{MaynardSmith2003} J.~Maynard Smith, D.~Harper. \emph{Animal Signals}. Oxford University Press, Oxford
+(2003).
+\bibitem{Swain2002} P.~S.~Swain, M.~B.~Elowitz, E.~D.~Siggia. Intrinsic and extrinsic contributions to
+stochasticity in gene expression. \emph{Proc. Natl. Acad. Sci. USA} \textbf{99}, 12795--12800 (2002).
+\bibitem{Gillespie2000} D.~T.~Gillespie. The chemical Langevin equation. \emph{J. Chem. Phys.} \textbf{113},
+297--306 (2000).
+\bibitem{DiPaolo2005} E.~A.~Di~Paolo. Autopoiesis, adaptivity, teleology, agency. \emph{Phenomenol. Cogn. Sci.}
+\textbf{4}, 429--452 (2005).
+\bibitem{KussellLeibler2005} E.~Kussell, S.~Leibler. Phenotypic diversity, population growth, and information
+in fluctuating environments. \emph{Science} \textbf{309}, 2075--2078 (2005).
+\bibitem{Williams2010} P.~L.~Williams, R.~D.~Beer. Nonnegative decomposition of multivariate information.
+arXiv:1004.2515 (2010).
+\end{thebibliography}
+\end{adjustwidth}
+\end{document}

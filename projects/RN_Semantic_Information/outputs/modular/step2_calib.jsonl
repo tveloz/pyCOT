@@ -1,0 +1,6 @@
+{"key": "b|0.25", "which": "b", "r": 0.25, "result": {"threshold": 0.24253234863281253}}
+{"key": "b|0.5", "which": "b", "r": 0.5, "result": {"threshold": 0.32854309082031247}}
+{"key": "b|1.0", "which": "b", "r": 1.0, "result": {"threshold": 0.43170166015625006}}
+{"key": "a|1.0", "which": "a", "r": 1.0, "result": {"threshold": 0.43170166015625006}}
+{"key": "b|2.0", "which": "b", "r": 2.0, "result": {"threshold": 0.5465332031249999}}
+{"key": "b|4.0", "which": "b", "r": 4.0, "result": {"threshold": 0.668707275390625}}

@@ -1,0 +1,14 @@
+ia: => Ra;
+ib: => Rb;
+oa: Ra => ;
+ob: Rb => ;
+ga: Ra + 2A => 3A;
+da: A => ;
+gb: Rb + 2B => 3B;
+db: B => ;
+sa: 2A + B => 2A + B + Ka;
+sb: A + 2B => A + 2B + Kb;
+ka: Ka => ;
+kb: Kb => ;
+ta: B + Ka => A + Ka;
+tb: A + Kb => B + Kb;
