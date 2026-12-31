@@ -41,7 +41,7 @@ python make_tables.py --check      # Tables 2 and 3 and the statistics of Sectio
 python make_modular_figures.py     # Figures 1-5, written to paper/figures/
 ```
 
-## 2. Rerun all simulations (about 4 hours on 8 cores)
+## 2. Rerun all simulations (about 2.5 hours on 8 cores)
 
 ```bash
 mv outputs/modular outputs/modular_included    # keep the included outputs for comparison
@@ -51,7 +51,9 @@ bash scripts/modular/run_all.sh
 `run_all.sh` runs the steps below in order, writes a log per step to `outputs/modular/logs/`, and ends with
 `make_tables.py --check`, which reports whether the recomputed tables agree with the paper. Every job appends its
 result to the output file as soon as it finishes and is skipped if its key is already there, so an interrupted run
-continues where it stopped. The random numbers of every job are seeded from its parameters.
+continues where it stopped. The random numbers of every job are seeded from its parameters, so the results do not
+depend on the order or the number of workers: a run from empty outputs reproduced every value of the included
+outputs, every cell of Tables 2-3 and every pixel of Figures 1-5.
 
 | step | script | output (`outputs/modular/`) | used in |
 |---|---|---|---|
